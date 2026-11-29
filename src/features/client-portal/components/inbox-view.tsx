@@ -5,6 +5,7 @@ import { useFormatter, useLocale, useTranslations } from 'next-intl';
 import { useMemo, useState } from 'react';
 import { toast } from 'sonner';
 import * as z from 'zod';
+import { DonaFace } from '@/components/dona-face';
 import { Icons } from '@/components/icons';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
@@ -317,7 +318,7 @@ export function InboxView({
                   </span>
                   {c.ai_need && (
                     <span className='text-primary mt-0.5 flex items-start gap-1 text-xs'>
-                      <Icons.sparkles className='mt-0.5 size-3 shrink-0' aria-hidden />
+                      <DonaFace className='mt-0.5 size-3' />
                       <span className='line-clamp-1'>{c.ai_need}</span>
                     </span>
                   )}

@@ -5,6 +5,7 @@ import { useFormatter, useTranslations } from 'next-intl';
 import { useMemo, useState } from 'react';
 import { toast } from 'sonner';
 import * as z from 'zod';
+import { DonaFace } from '@/components/dona-face';
 import { Icons } from '@/components/icons';
 import {
   AlertDialog,
@@ -113,7 +114,7 @@ export function AssistantPanel() {
             <Empty className='border'>
               <EmptyHeader>
                 <EmptyMedia variant='icon'>
-                  <Icons.sparkles />
+                  <DonaFace className='size-6' />
                 </EmptyMedia>
                 <EmptyTitle>{t('notes.emptyTitle')}</EmptyTitle>
                 <EmptyDescription>{t('notes.emptyDescription')}</EmptyDescription>
@@ -251,7 +252,7 @@ function SettingsCard({ data }: { data: PortalAssistant }) {
     <Card>
       <CardHeader>
         <div className='flex flex-wrap items-center gap-2'>
-          <Icons.sparkles className='size-5' aria-hidden />
+          <DonaFace className='size-5' />
           <CardTitle>{t('title')}</CardTitle>
           <Badge variant={data.enabled ? 'default' : 'secondary'}>
             {data.enabled ? t('on') : t('off')}

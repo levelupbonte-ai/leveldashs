@@ -858,3 +858,71 @@
     animation: none;
   }
 }
+
+/* Dona, the face of LevelUp's AI (components/dona-face.tsx). */
+@layer components {
+  .dona-face {
+    position: relative;
+    display: inline-block;
+    flex-shrink: 0;
+    overflow: hidden;
+    border-radius: 9999px;
+    container-type: size;
+    width: 1rem;
+    height: 1rem;
+    box-shadow: 0 0 0 1px rgb(14 63 126 / 0.08);
+  }
+  .dona-face-aura {
+    position: absolute;
+    inset: -20%;
+    background:
+      radial-gradient(circle at 26% 30%, rgb(158 159 239 / 0.7) 0 16%, transparent 46%),
+      radial-gradient(circle at 78% 30%, rgb(196 113 236 / 0.5) 0 12%, transparent 40%),
+      radial-gradient(circle at 34% 82%, rgb(155 199 97 / 0.5) 0 12%, transparent 40%),
+      radial-gradient(circle at 80% 80%, rgb(244 114 182 / 0.55) 0 10%, transparent 38%), #dcf4f6;
+    filter: blur(8cqw);
+    animation: dona-face-hue 8s linear infinite;
+  }
+  .dona-face-active .dona-face-aura {
+    animation-duration: 2.6s;
+  }
+  .dona-face-eyes {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15cqw;
+  }
+  .dona-face-eye {
+    width: 10cqw;
+    min-width: 1.6px;
+    height: 18cqw;
+    min-height: 3px;
+    border-radius: 9999px;
+    background:
+      radial-gradient(circle at 35% 25%, rgb(255 255 255 / 0.85) 0 18%, transparent 24%), #0b0b14;
+    animation: dona-face-blink 5.5s ease-in-out infinite;
+  }
+  @keyframes dona-face-hue {
+    to {
+      filter: blur(8cqw) hue-rotate(360deg);
+    }
+  }
+  @keyframes dona-face-blink {
+    0%,
+    93%,
+    100% {
+      transform: scaleY(1);
+    }
+    96% {
+      transform: scaleY(0.12);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .dona-face-aura,
+    .dona-face-eye {
+      animation: none;
+    }
+  }
+}

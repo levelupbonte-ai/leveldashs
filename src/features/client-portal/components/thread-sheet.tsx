@@ -6,6 +6,7 @@ import { useFormatter, useTranslations } from 'next-intl';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { toast } from 'sonner';
 import * as z from 'zod';
+import { DonaFace } from '@/components/dona-face';
 import { Icons } from '@/components/icons';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
@@ -200,7 +201,7 @@ export function PortalThread({
               >
                 {m.via === 'assistant' && (
                   <p className='mb-1 flex items-center gap-1 text-[11px] font-medium opacity-80'>
-                    <Icons.sparkles className='size-3' aria-hidden />
+                    <DonaFace className='size-3' />
                     {t('viaAssistant')}
                   </p>
                 )}
@@ -235,7 +236,7 @@ export function PortalThread({
       >
         {replyTo && (
           <div className='bg-muted flex items-start gap-2 rounded-md px-3 py-2 text-xs'>
-            <Icons.sparkles className='mt-0.5 size-3.5 shrink-0' aria-hidden />
+            <Icons.reply className='mt-0.5 size-3.5 shrink-0' aria-hidden />
             <p className='line-clamp-2 min-w-0 flex-1'>
               {t('answering', { question: replyTo.body })}
             </p>
