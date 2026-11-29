@@ -1,6 +1,7 @@
 'use client';
 import { useFormatter, useTranslations } from 'next-intl';
 import type { ComponentType } from 'react';
+import { DonaFace } from '@/components/dona-face';
 import { Icons } from '@/components/icons';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { cn } from '@/lib/utils';
@@ -9,7 +10,7 @@ import { meterPercent, meterState, storageParts } from '../lib/format';
 
 const LIMIT_ICON: Record<LimitKey, ComponentType<{ className?: string }>> = {
   team_members: Icons.teams,
-  assistant_requests_month: Icons.starMark,
+  assistant_requests_month: DonaFace,
   media_mb: Icons.storage,
   websites: Icons.world,
   emails_month: Icons.mail
@@ -139,7 +140,7 @@ export function UsagePanel({ usage }: { usage: BillingUsage }) {
     },
     {
       key: 'assistant',
-      icon: Icons.starMark,
+      icon: DonaFace,
       label: t('assistant'),
       value: format.number(usage.assistant_requests_month)
     },

@@ -2,6 +2,7 @@
 import { useMutation } from '@tanstack/react-query';
 import { useTranslations } from 'next-intl';
 import { Fragment } from 'react';
+import { DonaFace } from '@/components/dona-face';
 import { Icons } from '@/components/icons';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
@@ -89,7 +90,7 @@ export function WeeklySummaryCard() {
           {summary.isPending ? (
             <Icons.spinner className='size-4 animate-spin' aria-hidden />
           ) : (
-            <Icons.starMark className='size-4' aria-hidden />
+            <DonaFace className='size-4' />
           )}
           {summary.data ? t('refresh') : t('generate')}
         </Button>

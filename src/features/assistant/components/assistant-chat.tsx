@@ -3,6 +3,7 @@ import { useMutation } from '@tanstack/react-query';
 import { useTranslations } from 'next-intl';
 import { useEffect, useRef, useState } from 'react';
 import { toast } from 'sonner';
+import { DonaFace } from '@/components/dona-face';
 import { Icons } from '@/components/icons';
 import { Markdown } from '@/components/markdown';
 import { CharCounter } from '@/components/forms/char-counter';
@@ -226,9 +227,7 @@ export function AssistantChat() {
       {turns.length === 0 && (
         <div className='rounded-2xl border p-4 sm:p-5'>
           <div className='flex items-center gap-2 font-medium'>
-            <span className='bg-primary/10 text-primary flex size-8 items-center justify-center rounded-lg'>
-              <Icons.starMark className='size-4' aria-hidden />
-            </span>
+            <DonaFace className='size-8' />
             {t('title', { name: website.name })}
           </div>
           <p className='text-muted-foreground mt-2 text-sm'>{t('intro')}</p>
@@ -272,9 +271,7 @@ export function AssistantChat() {
             </div>
           ) : (
             <div key={i} className='flex gap-2.5'>
-              <span className='bg-primary/10 text-primary mt-1 hidden size-7 shrink-0 items-center justify-center rounded-lg sm:flex'>
-                <Icons.starMark className='size-4' aria-hidden />
-              </span>
+              <DonaFace className='mt-1 hidden size-7 sm:inline-block' />
               <div className='min-w-0 flex-1'>
                 {turn.triage && <TriageChip triage={turn.triage} />}
                 <div className='bg-muted rounded-2xl rounded-tl-md px-4 py-3 text-sm'>
@@ -292,7 +289,7 @@ export function AssistantChat() {
         )}
         {ask.isPending && (
           <div className='text-muted-foreground flex items-center gap-2 text-sm'>
-            <Icons.spinner className='size-4 animate-spin' aria-hidden />
+            <DonaFace className='size-6' active />
             {turns.at(-1)?.files?.length ? t('readingFiles') : t('thinking')}
           </div>
         )}

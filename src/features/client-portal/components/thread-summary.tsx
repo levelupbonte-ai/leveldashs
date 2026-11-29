@@ -3,6 +3,7 @@
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { useTranslations } from 'next-intl';
 import { useState } from 'react';
+import { DonaFace } from '@/components/dona-face';
 import { Icons } from '@/components/icons';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
@@ -61,7 +62,7 @@ export function ThreadSummary({
   return (
     <div className='bg-primary/5 border-primary/20 rounded-xl border px-3 py-2.5 text-sm'>
       <div className='flex items-start gap-2'>
-        <Icons.sparkles className='text-primary mt-0.5 size-4 shrink-0' aria-hidden />
+        <DonaFace className='mt-0.5 size-4' />
         <div className='min-w-0 flex-1'>
           <p className='text-muted-foreground text-[11px] font-medium tracking-wide uppercase'>
             {t('title')}
