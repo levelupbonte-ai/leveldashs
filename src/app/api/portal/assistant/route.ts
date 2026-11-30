@@ -8,6 +8,7 @@ import {
   prepareHandoff
 } from '@/features/client-portal/server/assistant';
 import type { AssistantContext } from '@/features/client-portal/server/assistant-prompt';
+import { portalBrain } from '@/lib/ai/brain';
 
 // Members' AI assistant of a client portal, called by the client website's
 // SERVER (never a browser): `Authorization: Bearer <portal key>` plus the
@@ -86,7 +87,10 @@ export async function POST(request: NextRequest) {
       p_images: images.length
     });
     if (begin.error) return dbError(begin.error);
-    const ctx = begin.data as AssistantContext;
+    const ctx: AssistantContext = {
+      ...(begin.data as AssistantContext),
+      brain: await portalBrain(db, key, body.session)
+    };
     let answer: { text: string; sources: { url: string; title: string }[] };
     try {
       answer = await answerQuestion(

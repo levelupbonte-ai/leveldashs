@@ -82,7 +82,8 @@
   "nav": {
     "groups": {
       "mySite": "My website",
-      "overview": "Overview"
+      "overview": "Overview",
+      "levelup": "LevelUp"
     },
     "items": {
       "siteOverview": "Overview",
@@ -5080,5 +5081,48 @@
       "save": "Save",
       "saved": "Value saved"
     }
+  },
+  "aiBrain": {
+    "title": "Title",
+    "description": "Instructions every LevelUp AI follows first.",
+    "intro": "Write here what the AIs must know or do: a new feature to explain, how to use an app after an update, a rule to follow. Dona (LevelStudio), the dashboard assistant and the client-portal assistant read these instructions before every answer and put them first.",
+    "noSecrets": "The AIs may repeat these instructions to users: never write a password, a key or private information here.",
+    "new": "New instruction",
+    "newTitle": "New instruction",
+    "editTitle": "Edit the instruction",
+    "sheetDescription": "Taken into account from the AI's next message.",
+    "emptyTitle": "No instruction yet",
+    "emptyDescription": "Add one to tell the AIs about an update, a new feature or a rule to follow.",
+    "titlePlaceholder": "E.g. New: version arrows in LevelStudio",
+    "body": "Instruction",
+    "bodyHint": "Write it as you would brief a colleague: what is new, what to tell users, how to explain it.",
+    "bodyPlaceholder": "E.g. LevelStudio now has arrows above the preview to go back to an earlier version. When a user asks how to undo a change, tell them to use these arrows, or to write “go back to the previous version”.",
+    "scope": "Which AI",
+    "priority": "Priority",
+    "enabled": "Active",
+    "enabledHint": "Turned off, the AIs ignore it (it stays saved).",
+    "scopes": {
+      "all": "All the AIs",
+      "studio": "Dona (LevelStudio)",
+      "dashboard": "Dashboard assistant",
+      "portal": "Client-portal assistant"
+    },
+    "priorities": {
+      "normal": "Normal",
+      "high": "High",
+      "max": "Top priority"
+    },
+    "updated": "Updated {date}",
+    "edit": "Edit",
+    "delete": "Delete",
+    "confirmDelete": "Delete for good",
+    "cancel": "Cancel",
+    "save": "Save",
+    "saved": "Instruction saved",
+    "deleted": "Instruction deleted",
+    "turnedOn": "Instruction turned on",
+    "turnedOff": "Instruction turned off",
+    "mfaTitle": "Two-step verification needed",
+    "pageTitle": "AI brain"
   }
 }

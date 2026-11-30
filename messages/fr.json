@@ -82,7 +82,8 @@
   "nav": {
     "groups": {
       "mySite": "Mon site",
-      "overview": "Aperçu"
+      "overview": "Aperçu",
+      "levelup": "LevelUp"
     },
     "items": {
       "siteOverview": "Vue d’ensemble",
@@ -5080,5 +5081,48 @@
       "save": "Enregistrer",
       "saved": "Valeur enregistrée"
     }
+  },
+  "aiBrain": {
+    "title": "Titre",
+    "description": "Les instructions que toutes les IA LevelUp suivent en priorité.",
+    "intro": "Écris ici ce que les IA doivent savoir ou faire : une nouveauté à expliquer, comment utiliser une application après une mise à jour, une règle à suivre. Dona (LevelStudio), l’assistant du tableau de bord et l’assistant de l’espace client lisent ces instructions avant chaque réponse et les font passer en premier.",
+    "noSecrets": "Les IA peuvent répéter ces instructions aux utilisateurs : n’écris jamais ici de mot de passe, de clé ou d’information privée.",
+    "new": "Nouvelle instruction",
+    "newTitle": "Nouvelle instruction",
+    "editTitle": "Modifier l’instruction",
+    "sheetDescription": "Prise en compte dès le prochain message de l’IA.",
+    "emptyTitle": "Aucune instruction pour l’instant",
+    "emptyDescription": "Ajoutes-en une pour parler aux IA d’une mise à jour, d’une nouveauté ou d’une règle à suivre.",
+    "titlePlaceholder": "Ex. : Nouveau : flèches de versions dans LevelStudio",
+    "body": "Instruction",
+    "bodyHint": "Écris-la comme si tu briefais un collègue : ce qui est nouveau, ce qu’il faut dire aux utilisateurs, comment l’expliquer.",
+    "bodyPlaceholder": "Ex. : LevelStudio a maintenant des flèches au-dessus de l’aperçu pour revenir à une version précédente. Quand un utilisateur demande comment annuler une modification, dis-lui d’utiliser ces flèches, ou d’écrire « reviens à la version d’avant ».",
+    "scope": "Quelle IA",
+    "priority": "Priorité",
+    "enabled": "Active",
+    "enabledHint": "Désactivée, les IA l’ignorent (elle reste enregistrée).",
+    "scopes": {
+      "all": "Toutes les IA",
+      "studio": "Dona (LevelStudio)",
+      "dashboard": "Assistant du tableau de bord",
+      "portal": "Assistant de l’espace client"
+    },
+    "priorities": {
+      "normal": "Normale",
+      "high": "Haute",
+      "max": "Priorité maximale"
+    },
+    "updated": "Modifiée le {date}",
+    "edit": "Modifier",
+    "delete": "Supprimer",
+    "confirmDelete": "Supprimer définitivement",
+    "cancel": "Annuler",
+    "save": "Enregistrer",
+    "saved": "Instruction enregistrée",
+    "deleted": "Instruction supprimée",
+    "turnedOn": "Instruction activée",
+    "turnedOff": "Instruction désactivée",
+    "mfaTitle": "Vérification en deux étapes requise",
+    "pageTitle": "Cerveau de l’IA"
   }
 }

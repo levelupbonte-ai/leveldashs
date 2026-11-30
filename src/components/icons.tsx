@@ -1,5 +1,6 @@
 import {
   IconActivity,
+  IconBrain,
   IconAdjustmentsHorizontal,
   IconApps,
   IconArchive,
@@ -274,6 +275,7 @@ export const Icons = {
 
   // Layout
   dashboard: IconLayoutDashboard,
+  brain: IconBrain,
   template: IconTemplate,
   briefcase: IconBriefcase,
   layoutRows: IconLayoutRows,
