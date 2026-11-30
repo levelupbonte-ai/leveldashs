@@ -705,6 +705,27 @@ BEGIN
   EXECUTE 'SET LOCAL ROLE authenticated';
   SELECT count(*) INTO n FROM public.form_submissions WHERE organization_id = orgs[2];
   results := results || (CASE WHEN n = 1 THEN 'PASS' ELSE 'FAIL' END || ' control: platform admin on aal2 keeps staff access (' || n || ')');
+  -- The AI brain: written by platform admins on aal2 only.
+  INSERT INTO public.ai_brain (title, body, scope) VALUES ('zz brain', 'zz instruction', 'studio');
+  SELECT count(*) INTO n FROM public.ai_brain WHERE title = 'zz brain';
+  results := results || (CASE WHEN n = 1 THEN 'PASS' ELSE 'FAIL' END || ' control: platform admin on aal2 writes the AI brain (' || n || ')');
+  EXECUTE 'RESET ROLE';
+
+  PERFORM set_config('request.jwt.claims', json_build_object('sub', owners[1], 'role', 'authenticated', 'aal', 'aal2')::text, true);
+  EXECUTE 'SET LOCAL ROLE authenticated';
+  SELECT count(*) INTO n FROM public.ai_brain;
+  results := results || (CASE WHEN n = 0 THEN 'PASS' ELSE 'FAIL' END || ' client owner cannot read the AI brain table (' || n || ')');
+  results := results || pg_temp.judge('client owner cannot write the AI brain', pg_temp.try('INSERT INTO public.ai_brain (title, body) VALUES (''x'', ''x'') RETURNING id::text'), true, NULL);
+  SELECT count(*) INTO n FROM public.ai_brain_for('studio');
+  results := results || (CASE WHEN n >= 1 THEN 'PASS' ELSE 'FAIL' END || ' signed-in AI caller reads its enabled instructions (' || n || ')');
+  SELECT count(*) INTO n FROM public.ai_brain_for('dashboard') WHERE title = 'zz brain';
+  results := results || (CASE WHEN n = 0 THEN 'PASS' ELSE 'FAIL' END || ' AI brain scope respected (' || n || ')');
+  EXECUTE 'RESET ROLE';
+
+  PERFORM set_config('request.jwt.claims', json_build_object('sub', p1, 'role', 'authenticated', 'aal', 'aal1')::text, true);
+  EXECUTE 'SET LOCAL ROLE authenticated';
+  SELECT count(*) INTO n FROM public.ai_brain;
+  results := results || (CASE WHEN n = 0 THEN 'PASS' ELSE 'FAIL' END || ' platform admin on aal1 cannot read the AI brain table (' || n || ')');
   EXECUTE 'RESET ROLE';
 
   -- ================================================================ report

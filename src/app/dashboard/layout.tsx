@@ -16,6 +16,7 @@ import { createClient } from '@/lib/supabase/server';
 import { requireDashboardSession } from '@/lib/auth/session';
 import { SessionProvider } from '@/lib/auth/session-context';
 import type { Metadata } from 'next';
+import type { NavGroup } from '@/types';
 import { cookies } from 'next/headers';
 import { redirect } from 'next/navigation';
 import { getTranslations } from 'next-intl/server';
@@ -49,13 +50,32 @@ export default async function DashboardLayout({ children }: { children: React.Re
   const cookieStore = await cookies();
   const defaultOpen = cookieStore.get('sidebar_state')?.value === 'true';
   const t = await getTranslations('common');
+  // LevelUp staff get their own menu entry (the pages check again, the database decides).
+  const { data: staff } = await (await createClient()).rpc('billing_viewer_is_staff');
+  const tn = await getTranslations('aiBrain');
+  const adminNav: NavGroup | null =
+    staff === true
+      ? {
+          label: 'levelup',
+          items: [
+            {
+              title: tn('pageTitle'),
+              rawTitle: true,
+              url: '/dashboard/ai-brain',
+              icon: 'brain',
+              items: [],
+              access: { whenLocked: true }
+            }
+          ]
+        }
+      : null;
   return (
     <SessionProvider session={session}>
       <RecordLastMethod />
       <RegisterServiceWorker />
       <NotificationsPrompt />
       <IdleTimeout />
-      <KBar>
+      <KBar adminNav={adminNav}>
         <SidebarProvider defaultOpen={defaultOpen}>
           <a
             href='#main-content'
@@ -63,7 +83,7 @@ export default async function DashboardLayout({ children }: { children: React.Re
           >
             {t('skipToContent')}
           </a>
-          <AppSidebar />
+          <AppSidebar adminNav={adminNav} />
           <SidebarInset id='main-content' tabIndex={-1} className='min-w-0 scroll-mt-16'>
             <Header />
             <SetupChecklist />

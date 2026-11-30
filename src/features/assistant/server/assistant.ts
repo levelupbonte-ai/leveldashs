@@ -36,6 +36,7 @@ import {
   type SupportUrgency
 } from '../types';
 import type { AppointmentStatus, SubmissionStatus } from '@/features/site/api/types';
+import { brainFor } from '@/lib/ai/brain';
 
 // Dashboard assistant. Every tool runs with the signed-in user's Supabase client,
 // so Row Level Security limits it to what that user can already see. Tools never
@@ -761,7 +762,9 @@ export async function runAssistant(input: AssistantInput): Promise<{
       input.canEdit,
       input.locale,
       await dashboardGuide(input.locale)
-    ) + (looksLikeInjection(latest) ? INJECTION_REMINDER : '');
+    ) +
+    (await brainFor(input.db, 'dashboard')) +
+    (looksLikeInjection(latest) ? INJECTION_REMINDER : '');
   let lastError: unknown = new Error('No AI provider configured');
   for (const target of aiRoute('agents')) {
     const ctx: Ctx = {

@@ -35,7 +35,7 @@ export async function answerQuestion(
   site: SiteContext = {},
   images: AssistantImage[] = []
 ): Promise<{ text: string; sources: AssistantSource[] }> {
-  const system = assistantSystemPrompt(ctx);
+  const system = assistantSystemPrompt(ctx) + (ctx.brain ?? '');
   const prompt = assistantUserPrompt(ctx, site);
 
   for (const model of GROUNDED_MODELS) {

@@ -27,6 +27,8 @@ export interface AssistantContext {
   items: { title: string; body: string; kind: string; published_at: string }[];
   messages: { from: 'customer' | 'owner'; body: string; at: string }[];
   history: { role: 'user' | 'assistant' | 'owner'; body: string }[];
+  /** Instructions from the LevelUp team (AI brain), followed first. */
+  brain?: string;
 }
 
 /** What the client website's server adds: how its app works, the dossier in words. */
