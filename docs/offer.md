@@ -1,6 +1,47 @@
 # The LevelUp offer
 
 One sentence: **LevelUp builds and runs the websites of small businesses.**
+
+## What we sell: two things, nothing else
+
+| # | Product | Price | For whom |
+| --- | --- | --- | --- |
+| 1 | **A website built by the team** | from 500 USD, once | no site yet, or a site to redo |
+| 2 | **The dashboard subscription** | Free · 39 · 99 · 199 USD / month | **any** site: the ones we built **and existing sites** (Wix, WordPress, Shopify, Webflow, HTML) connected with the LevelUp tag |
+
+Not products (owner decision, 2026-12-03):
+
+- **LevelStudio** is the free front door (an AI draft of the site), not a second
+  business. Credits (5 USD / 50) are a convenience.
+- **Dona** is the name and face of our AI everywhere (LevelStudio, the dashboard,
+  client portals). It is part of the products, never sold on its own.
+- **Black Pater, Final Stop…** are clients and showcases.
+- **Templates and portfolio projects** (Aurelia, House of Vahn, ELIKIA…) show what
+  we can build.
+
+### Existing sites (product 2 without product 1)
+
+- The owner of an existing site pastes **one line** (the LevelUp tag, `docs/ecosystem-api.md`)
+  in their site builder's custom-code field. The `ws_…` id in it is public, never a
+  secret; it only works on the site's own domain.
+- At installation the team marks the zones the client should be able to change
+  (logo, hero image, hours, contact…) with `data-lu` attributes. After that the
+  client edits them from the dashboard. Everything else stays in their own tool:
+  we run the site, we don't replace it.
+- Selling it needs: a self-serve "Connect your site" page, the free-plan limits,
+  and per-site statistics.
+
+### Connections page (dashboard)
+
+One card per service, the client connects their own accounts:
+
+- **Square**: "Connect Square" (OAuth). We never see their password.
+- **Stripe**: an API key for now (restricted key), stored server-side, encrypted,
+  never shown again.
+- **GitHub**: "Connect GitHub", for sites we build or host.
+- **Their website**: the tag line with a "Connected" light.
+- Later: Google Business Profile, Instagram.
+
 Everything else serves that:
 
 - **LevelStudio** (studio.levelup-ecosystem.com) is how people discover us: a
