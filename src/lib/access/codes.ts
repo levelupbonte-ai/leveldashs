@@ -110,5 +110,9 @@ export function inviteTokenFromNext(next: string | null | undefined): string | n
 
 /** Destinations that finish an access flow (skip the access request form). */
 export function isAccessFlowPath(path: string): boolean {
-  return path.startsWith('/auth/accept-invite') || path.startsWith('/auth/activate');
+  return (
+    path.startsWith('/auth/accept-invite') ||
+    path.startsWith('/auth/activate') ||
+    path.startsWith('/auth/connect')
+  );
 }

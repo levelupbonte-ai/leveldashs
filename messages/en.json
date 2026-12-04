@@ -100,6 +100,7 @@
       "faq": "FAQ",
       "media": "Media library",
       "seo": "SEO",
+      "connect": "Connect your site",
       "developers": "Developers",
       "siteSettings": "Website settings",
       "organizations": "Organizations",
@@ -1699,7 +1700,9 @@
       "signedInAs": "Signed in as {email}.",
       "switchAccount": "Switch account",
       "tooMany": "Too many attempts. Please wait a few minutes and try again.",
-      "haveCode": "LevelUp gave you an activation code? Enter it instead."
+      "haveCode": "LevelUp gave you an activation code? Enter it instead.",
+      "connectSelf": "Connect my website myself",
+      "connectSelfHint": "Free, in two minutes: you paste one line in your site and it’s linked to your dashboard."
     },
     "pending": {
       "metaTitle": "Account under review",
@@ -1918,6 +1921,10 @@
       "settings": {
         "title": "Website settings",
         "description": "Contact details, hours and texts"
+      },
+      "connect": {
+        "title": "Connect your site",
+        "description": "Link the website you already have to your dashboard"
       },
       "developers": {
         "title": "Developers",
@@ -2756,6 +2763,102 @@
         "faq": "FAQ",
         "question": "Question",
         "answer": "Answer"
+      }
+    },
+    "connect": {
+      "form": {
+        "metaTitle": "Connect your website",
+        "title": "Connect your website",
+        "description": "Your site stays as it is. Add it here, paste one line in it, and its messages, Google settings and promotions are managed from your dashboard.",
+        "name": "Business or website name",
+        "namePlaceholder": "e.g. Maison Aurore",
+        "nameRequired": "Enter a name (2 to 80 characters)",
+        "domain": "Website address",
+        "domainHint": "The address people type, e.g. monsite.com",
+        "domainInvalid": "Enter a website address like monsite.com",
+        "submit": "Connect my website",
+        "free": "Free to start. You choose a plan only when you need more.",
+        "signedInAs": "Signed in as {email}",
+        "back": "Back"
+      },
+      "status": {
+        "connectedTitle": "Your website is connected",
+        "connectedBody": "We received a visit from {domain}. Messages, Google settings and promotions now go through your dashboard.",
+        "waitingTitle": "Waiting for your website",
+        "waitingBody": "Paste the line below in {domain}, then open your site once. This light turns green on its own.",
+        "badgeOn": "Connected",
+        "check": "Check again"
+      },
+      "copy": {
+        "title": "1. Copy this line",
+        "body": "It is the same on every page of your site.",
+        "safe": "This line only identifies your site. It contains no password or key, and it only works on your own address."
+      },
+      "paste": {
+        "title": "2. Paste it in your site",
+        "body": "Choose the tool your website is built with."
+      },
+      "platforms": {
+        "wordpress": {
+          "name": "WordPress",
+          "step1": "In your WordPress admin, open Plugins → Add New and install the free “WPCode” plugin.",
+          "step2": "Open Code Snippets → Header & Footer.",
+          "step3": "Paste the line in the “Footer” box.",
+          "step4": "Click “Save Changes”."
+        },
+        "wix": {
+          "name": "Wix",
+          "step1": "In your Wix dashboard, open Settings.",
+          "step2": "Under Advanced, open “Custom Code” and click “Add Custom Code”.",
+          "step3": "Paste the line, choose “All pages” and “Body – end”.",
+          "step4": "Click “Apply”.",
+          "note": "Wix only allows custom code on sites with a paid Wix plan and a connected domain."
+        },
+        "shopify": {
+          "name": "Shopify",
+          "step1": "In your Shopify admin, open Online Store → Themes.",
+          "step2": "Next to your theme, click “…” then “Edit code”.",
+          "step3": "Open layout/theme.liquid and paste the line just before </body>.",
+          "step4": "Click “Save”."
+        },
+        "webflow": {
+          "name": "Webflow",
+          "step1": "Open your Site settings, then “Custom code”.",
+          "step2": "Paste the line in “Footer code”.",
+          "step3": "Save, then publish your site.",
+          "note": "Webflow only runs custom code on sites with a paid site plan."
+        },
+        "squarespace": {
+          "name": "Squarespace",
+          "step1": "Open Settings, then “Code injection” (in Developer tools or Advanced).",
+          "step2": "Paste the line in the “Footer” box.",
+          "step3": "Click “Save”.",
+          "note": "Code injection is only available on Squarespace plans that include it."
+        },
+        "html": {
+          "name": "HTML",
+          "step1": "Open each page of your site, or the shared footer file if you have one.",
+          "step2": "Paste the line just before </body>, then put the files back online."
+        }
+      },
+      "visit": {
+        "title": "3. Open your site once",
+        "body": "The first visit tells us the line is in place. The light at the top turns green within a few seconds.",
+        "open": "Open {domain}"
+      },
+      "help": {
+        "title": "Prefer that we do it?",
+        "body": "Send us a message: we connect your site for you and make your logo, photos and hours editable from the dashboard.",
+        "cta": "Ask the LevelUp team"
+      },
+      "forms": {
+        "title": "Get your forms here",
+        "body": "To receive a form’s messages in your dashboard, add data-lu-form=\"contact\" to it. Fields named name, email, phone and message are recognised."
+      },
+      "plan": {
+        "title": "Free to start",
+        "body": "Your site is on the free plan. Move to Essential, Pro or Premium when you need more.",
+        "cta": "See the plans"
       }
     }
   },

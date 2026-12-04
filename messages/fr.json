@@ -100,6 +100,7 @@
       "faq": "FAQ",
       "media": "Médiathèque",
       "seo": "SEO",
+      "connect": "Connecter le site",
       "developers": "Développeurs",
       "siteSettings": "Paramètres du site",
       "organizations": "Organisations",
@@ -1699,7 +1700,9 @@
       "signedInAs": "Connecté en tant que {email}.",
       "switchAccount": "Changer de compte",
       "tooMany": "Trop de tentatives. Patientez quelques minutes, puis réessayez.",
-      "haveCode": "LevelUp vous a donné un code d’activation ? Saisissez-le plutôt."
+      "haveCode": "LevelUp vous a donné un code d’activation ? Saisissez-le plutôt.",
+      "connectSelf": "Connecter mon site moi-même",
+      "connectSelfHint": "Gratuit, en deux minutes : vous collez une ligne dans votre site et il est relié à votre tableau de bord."
     },
     "pending": {
       "metaTitle": "Compte en cours de vérification",
@@ -1918,6 +1921,10 @@
       "settings": {
         "title": "Paramètres du site",
         "description": "Coordonnées, horaires et textes"
+      },
+      "connect": {
+        "title": "Connecter votre site",
+        "description": "Reliez le site que vous avez déjà à votre tableau de bord"
       },
       "developers": {
         "title": "Développeurs",
@@ -2756,6 +2763,102 @@
         "faq": "FAQ",
         "question": "Question",
         "answer": "Réponse"
+      }
+    },
+    "connect": {
+      "form": {
+        "metaTitle": "Connecter votre site",
+        "title": "Connecter votre site",
+        "description": "Votre site reste tel quel. Ajoutez-le ici, collez une ligne dedans, et ses messages, ses réglages Google et ses promotions se gèrent depuis votre tableau de bord.",
+        "name": "Nom de l’entreprise ou du site",
+        "namePlaceholder": "ex. Maison Aurore",
+        "nameRequired": "Entrez un nom (2 à 80 caractères)",
+        "domain": "Adresse du site",
+        "domainHint": "L’adresse que les gens tapent, ex. monsite.com",
+        "domainInvalid": "Entrez une adresse de site comme monsite.com",
+        "submit": "Connecter mon site",
+        "free": "Gratuit pour commencer. Vous choisissez un plan seulement quand il vous faut plus.",
+        "signedInAs": "Connecté en tant que {email}",
+        "back": "Retour"
+      },
+      "status": {
+        "connectedTitle": "Votre site est connecté",
+        "connectedBody": "Nous avons reçu une visite de {domain}. Les messages, les réglages Google et les promotions passent maintenant par votre tableau de bord.",
+        "waitingTitle": "En attente de votre site",
+        "waitingBody": "Collez la ligne ci-dessous dans {domain}, puis ouvrez votre site une fois. Ce voyant passe au vert tout seul.",
+        "badgeOn": "Connecté",
+        "check": "Vérifier"
+      },
+      "copy": {
+        "title": "1. Copiez cette ligne",
+        "body": "C’est la même sur toutes les pages de votre site.",
+        "safe": "Cette ligne identifie seulement votre site. Elle ne contient ni mot de passe ni clé, et ne marche que sur votre propre adresse."
+      },
+      "paste": {
+        "title": "2. Collez-la dans votre site",
+        "body": "Choisissez l’outil avec lequel votre site est fait."
+      },
+      "platforms": {
+        "wordpress": {
+          "name": "WordPress",
+          "step1": "Dans l’administration WordPress, ouvrez Extensions → Ajouter et installez l’extension gratuite « WPCode ».",
+          "step2": "Ouvrez Code Snippets → Header & Footer.",
+          "step3": "Collez la ligne dans la case « Footer ».",
+          "step4": "Cliquez sur « Save Changes »."
+        },
+        "wix": {
+          "name": "Wix",
+          "step1": "Dans votre tableau de bord Wix, ouvrez Paramètres.",
+          "step2": "Dans Avancé, ouvrez « Code personnalisé » et cliquez sur « Ajouter du code personnalisé ».",
+          "step3": "Collez la ligne, choisissez « Toutes les pages » et « Corps – fin ».",
+          "step4": "Cliquez sur « Appliquer ».",
+          "note": "Wix n’autorise le code personnalisé que sur les sites avec un abonnement Wix payant et un domaine connecté."
+        },
+        "shopify": {
+          "name": "Shopify",
+          "step1": "Dans l’administration Shopify, ouvrez Boutique en ligne → Thèmes.",
+          "step2": "À côté de votre thème, cliquez sur « … » puis « Modifier le code ».",
+          "step3": "Ouvrez layout/theme.liquid et collez la ligne juste avant </body>.",
+          "step4": "Cliquez sur « Enregistrer »."
+        },
+        "webflow": {
+          "name": "Webflow",
+          "step1": "Ouvrez les paramètres du site, puis « Custom code ».",
+          "step2": "Collez la ligne dans « Footer code ».",
+          "step3": "Enregistrez, puis publiez votre site.",
+          "note": "Webflow n’exécute le code personnalisé que sur les sites avec un plan payant."
+        },
+        "squarespace": {
+          "name": "Squarespace",
+          "step1": "Ouvrez Paramètres, puis « Injection de code » (dans Outils de développement ou Avancé).",
+          "step2": "Collez la ligne dans la case « Pied de page ».",
+          "step3": "Cliquez sur « Enregistrer ».",
+          "note": "L’injection de code n’existe que sur les abonnements Squarespace qui l’incluent."
+        },
+        "html": {
+          "name": "HTML",
+          "step1": "Ouvrez chaque page de votre site, ou le fichier de pied de page commun si vous en avez un.",
+          "step2": "Collez la ligne juste avant </body>, puis remettez les fichiers en ligne."
+        }
+      },
+      "visit": {
+        "title": "3. Ouvrez votre site une fois",
+        "body": "La première visite nous indique que la ligne est en place. Le voyant en haut passe au vert en quelques secondes.",
+        "open": "Ouvrir {domain}"
+      },
+      "help": {
+        "title": "Vous préférez qu’on s’en occupe ?",
+        "body": "Écrivez-nous : nous connectons votre site pour vous et rendons votre logo, vos photos et vos horaires modifiables depuis le tableau de bord.",
+        "cta": "Écrire à l’équipe LevelUp"
+      },
+      "forms": {
+        "title": "Recevoir vos formulaires ici",
+        "body": "Pour recevoir les messages d’un formulaire dans votre tableau de bord, ajoutez-lui data-lu-form=\"contact\". Les champs name, email, phone et message sont reconnus."
+      },
+      "plan": {
+        "title": "Gratuit pour commencer",
+        "body": "Votre site est sur le plan gratuit. Passez à Essentiel, Pro ou Premium quand il vous faut plus.",
+        "cta": "Voir les plans"
       }
     }
   },

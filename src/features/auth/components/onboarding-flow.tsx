@@ -169,6 +169,17 @@ export default function OnboardingFlow({
             {t('alreadyPending')}
           </p>
         )}
+        <Link
+          href='/auth/connect'
+          className='border-primary/30 bg-primary/5 hover:bg-primary/10 flex items-start gap-3 rounded-lg border p-3 text-sm'
+        >
+          <Icons.plug className='text-primary mt-0.5 size-4 shrink-0' aria-hidden />
+          <span className='flex-1'>
+            <span className='block font-medium'>{t('connectSelf')}</span>
+            <span className='text-muted-foreground block text-xs'>{t('connectSelfHint')}</span>
+          </span>
+          <Icons.chevronRight className='mt-0.5 size-4' aria-hidden />
+        </Link>
         <p className='text-muted-foreground text-sm'>{t('accessIntro')}</p>
         <Link
           href='/auth/activate'
