@@ -7,7 +7,7 @@ import {
   storedFileName,
   thumbPathFor
 } from '@/lib/media/paths';
-import { rpc } from '@/lib/supabase/rpc-error';
+import { rpc, toAppError } from '@/lib/supabase/rpc-error';
 import { AppError, isMfaError } from '@/lib/errors';
 import { PlanLimitError, planLimitFromDb } from '@/lib/plan-limit';
 import { fields } from '@/lib/validation/fields';
@@ -666,4 +666,42 @@ export async function getSeoSettings(db: SupabaseClient, websiteId: string): Pro
     .maybeSingle();
   if (error) fail(error);
   return (data?.value as SeoSettings) ?? {};
+}
+
+/** Result of connecting an existing website ("Connect your site"). */
+export interface ConnectedSite {
+  website_id: string;
+  organization_id: string;
+  domain: string;
+  /** false when the site was already in the person's dashboard. */
+  created: boolean;
+}
+
+/**
+ * Adds a website the person already has (WordPress, Wix, Shopify…) to their
+ * own organization (`connect_my_site`, migration 20261204090000). Known
+ * refusals come back as `AppError` codes, never as database text.
+ */
+export async function connectMySite(
+  db: SupabaseClient,
+  input: { name: string; domain: string }
+): Promise<ConnectedSite> {
+  const { data, error } = await db.rpc('connect_my_site', {
+    p_name: input.name,
+    p_domain: input.domain
+  });
+  if (!error) return data as ConnectedSite;
+  const limit = planLimitFromDb(error);
+  if (limit) throw new PlanLimitError(limit, { cause: error });
+  const known: Record<string, ConstructorParameters<typeof AppError>[0]> = {
+    invalid_name: 'invalidValues',
+    invalid_domain: 'invalidDomain',
+    domain_taken: 'domainTaken',
+    email_unconfirmed: 'emailUnconfirmed',
+    too_many_sites: 'rateLimited',
+    not_authenticated: 'sessionExpired'
+  };
+  const code = known[error.message];
+  if (code) throw new AppError(code, { cause: error });
+  throw toAppError(error);
 }

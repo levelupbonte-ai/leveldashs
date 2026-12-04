@@ -215,6 +215,14 @@ export const navGroups: NavGroup[] = [
         access: { requireWebsite: true }
       },
       {
+        title: 'connect',
+        url: '/dashboard/site/connect',
+        icon: 'plug',
+        isActive: false,
+        items: [],
+        access: { requireWebsite: true }
+      },
+      {
         title: 'developers',
         url: '/dashboard/site/developers',
         icon: 'code',

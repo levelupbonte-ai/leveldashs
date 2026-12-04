@@ -28,7 +28,9 @@ const BY_MESSAGE: Record<string, ErrorCode> = {
   email_pending_elsewhere: 'emailPendingElsewhere',
   too_many_codes: 'tooManyCodes',
   code_not_found: 'requestNotFound',
-  plan_limit_reached: 'planLimitReached'
+  plan_limit_reached: 'planLimitReached',
+  too_many_sites: 'rateLimited',
+  not_authenticated: 'sessionExpired'
 };
 
 /** Every code a route handler of these flows may return as `{ error }`. */
