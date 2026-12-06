@@ -363,6 +363,26 @@ export const COLLECTIONS = {
       { name: 'card_badge_fr', kind: 'text', max: 200 },
       { name: 'card_description_fr', kind: 'textarea', max: 2000 },
       { name: 'card_cta_fr', kind: 'text', max: 120 },
+      {
+        name: 'price_mode',
+        kind: 'select',
+        optionsKey: 'priceMode',
+        options: options(['none', 'fixed', 'quote']),
+        defaultValue: 'none',
+        hint: true,
+        group: 'pricing'
+      },
+      { name: 'price_from', kind: 'number', hint: true },
+      {
+        name: 'recommended_plan',
+        kind: 'select',
+        optionsKey: 'recommendedPlan',
+        options: options(['none', 'starter', 'pro', 'business']),
+        defaultValue: 'none',
+        hint: true
+      },
+      { name: 'price_note_en', kind: 'textarea', max: 300, hint: true },
+      { name: 'price_note_fr', kind: 'textarea', max: 300 },
       { name: 'desktop_image', kind: 'image', required: true, hint: true, group: 'images' },
       { name: 'mobile_image', kind: 'image', hint: true },
       { name: 'cover_image', kind: 'image', hint: true },

@@ -2235,7 +2235,12 @@
           "featured_on_home": "Show on the home page",
           "layout": "Layout",
           "animation": "Animation",
-          "accent": "Accent colour"
+          "accent": "Accent colour",
+          "price_mode": "Price shown",
+          "price_from": "Starting price (USD)",
+          "recommended_plan": "Recommended plan",
+          "price_note_en": "What is included (English)",
+          "price_note_fr": "What is included (French)"
         },
         "hints": {
           "url": "https link of the live site, or a page of this site such as /projects/my-project.",
@@ -2256,7 +2261,11 @@
           "layout": "Spotlight: the large scroll scene on /projects and a large row on the home page. Image left / right: a large row with the picture on that side. Horizontal band: consecutive band projects slide sideways on large screens. Card: a compact card.",
           "animation": "How the picture enters the screen as the visitor scrolls.",
           "accent": "Colour of the badge, dots and links of this item. Automatic: the colour of the page.",
-          "sort_order": "Lower numbers appear first. You can also use the arrows in the list."
+          "sort_order": "Lower numbers appear first. You can also use the arrows in the list.",
+          "price_mode": "“From” shows the starting price; “On quote” asks visitors to request a quote.",
+          "price_from": "Amount in US dollars, no cents. Required with “From”.",
+          "recommended_plan": "The plan we advise for this kind of site. Pro is free for 3 months with every website.",
+          "price_note_en": "One short sentence shown under the price."
         }
       },
       "page-sections": {
@@ -2610,7 +2619,8 @@
       "french": "French text",
       "images": "Images",
       "card": "Card on the projects page",
-      "display": "Display"
+      "display": "Display",
+      "pricing": "Price"
     },
     "fieldOptions": {
       "layout": {
@@ -2684,6 +2694,17 @@
         "faq": "Questions & answers",
         "reviews": "Client reviews",
         "contact": "Contact form & details"
+      },
+      "priceMode": {
+        "none": "No price shown",
+        "fixed": "From (USD)",
+        "quote": "On quote"
+      },
+      "recommendedPlan": {
+        "none": "None",
+        "starter": "Essential",
+        "pro": "Pro",
+        "business": "Premium"
       }
     },
     "fieldBadges": {
