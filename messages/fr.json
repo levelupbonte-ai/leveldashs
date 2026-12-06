@@ -2235,7 +2235,12 @@
           "featured_on_home": "Afficher sur l’accueil",
           "layout": "Mise en page",
           "animation": "Animation",
-          "accent": "Couleur d’accent"
+          "accent": "Couleur d’accent",
+          "price_mode": "Prix affiché",
+          "price_from": "Prix de départ (USD)",
+          "recommended_plan": "Plan recommandé",
+          "price_note_en": "Ce qui est inclus (anglais)",
+          "price_note_fr": "Ce qui est inclus (français)"
         },
         "hints": {
           "url": "Lien https du site, ou une page de ce site comme /projects/mon-projet.",
@@ -2256,7 +2261,11 @@
           "layout": "Mise en avant : la grande scène au défilement sur /projects et une grande rangée sur l’accueil. Image à gauche / à droite : une grande rangée avec l’image de ce côté. Bande horizontale : les projets en bande consécutifs défilent de côté sur grand écran. Carte : une carte compacte.",
           "animation": "La façon dont l’image entre à l’écran pendant le défilement.",
           "accent": "Couleur du badge, des puces et des liens de cet élément. Automatique : la couleur de la page.",
-          "sort_order": "Les plus petits nombres apparaissent en premier. Vous pouvez aussi utiliser les flèches de la liste."
+          "sort_order": "Les plus petits nombres apparaissent en premier. Vous pouvez aussi utiliser les flèches de la liste.",
+          "price_mode": "« À partir de » affiche le prix de départ ; « Sur devis » invite à demander un devis.",
+          "price_from": "Montant en dollars US, sans décimales. Obligatoire avec « À partir de ».",
+          "recommended_plan": "Le plan conseillé pour ce type de site. Pro est offert 3 mois avec chaque site.",
+          "price_note_en": "Une phrase courte, montrée sous le prix."
         }
       },
       "page-sections": {
@@ -2610,7 +2619,8 @@
       "french": "Texte en français",
       "images": "Images",
       "card": "Carte de la page Projets",
-      "display": "Affichage"
+      "display": "Affichage",
+      "pricing": "Prix"
     },
     "fieldOptions": {
       "layout": {
@@ -2684,6 +2694,17 @@
         "faq": "Questions et réponses",
         "reviews": "Avis clients",
         "contact": "Formulaire et coordonnées"
+      },
+      "priceMode": {
+        "none": "Pas de prix affiché",
+        "fixed": "À partir de (USD)",
+        "quote": "Sur devis"
+      },
+      "recommendedPlan": {
+        "none": "Aucun",
+        "starter": "Essential",
+        "pro": "Pro",
+        "business": "Premium"
       }
     },
     "fieldBadges": {
