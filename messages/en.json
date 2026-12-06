@@ -125,7 +125,8 @@
       "marketing": "Marketing",
       "campaigns": "Campaigns",
       "promoCodes": "Promo codes",
-      "siteConfig": "Remote settings"
+      "siteConfig": "Remote settings",
+      "health": "Site health"
     }
   },
   "admin": {
@@ -1977,6 +1978,10 @@
       "siteConfig": {
         "title": "Remote settings",
         "description": "Values your website reads, changed here without touching its code"
+      },
+      "health": {
+        "title": "Site health",
+        "description": "Is your site online? The LevelUp Bot checks it every 10 minutes"
       }
     },
     "unavailable": {
@@ -5227,5 +5232,57 @@
     "turnedOff": "Instruction turned off",
     "mfaTitle": "Two-step verification needed",
     "pageTitle": "AI brain"
+  },
+  "monitor": {
+    "about": "The LevelUp Bot visits your home page every 10 minutes from our servers: it checks that the site answers, how fast, and when its security certificate expires. It does not count as a visitor in your analytics. When the site is down, the LevelUp team is alerted.",
+    "state": {
+      "up": "Online",
+      "slow": "Online, but slow",
+      "down": "Down",
+      "blocked": "Bot blocked",
+      "none": "Not checked yet"
+    },
+    "lastCheck": "Last check {when} · answered in {ms} ms",
+    "notCheckedYet": "The first check runs within 10 minutes.",
+    "blockedHint": "A bot protection on your site refused the LevelUp Bot, so we cannot tell whether the site is up. The LevelUp team has been told and will add our bot to its allow list.",
+    "tiles": {
+      "uptime24h": "Uptime, last 24 hours",
+      "uptime30d": "Uptime, last 30 days",
+      "uptime7d": "7 days: {value}",
+      "checks": "{count, plural, =0 {No check yet} one {# check} other {# checks}}",
+      "speed": "Average answer time",
+      "speedHint": "Last 24 hours, home page",
+      "ms": "{ms} ms",
+      "ssl": "Security certificate",
+      "days": "{count, plural, one {# day left} other {# days left}}",
+      "sslHint": "Renews automatically on most hosts",
+      "sslSoon": "Expires soon: the LevelUp team is on it"
+    },
+    "last24h": {
+      "title": "Last 24 hours",
+      "description": "One bar per hour: the taller, the slower the answer. Red means the site was down.",
+      "noData": "No check",
+      "down": "{count, plural, one {# failed check} other {# failed checks}}",
+      "ago": "24 h ago",
+      "now": "Now"
+    },
+    "incidents": {
+      "title": "Incidents, last 30 days",
+      "description": "Each time the site was down for at least two checks in a row.",
+      "none": "No incident in the last 30 days.",
+      "lasted": "{minutes, plural, one {# minute} other {# minutes}}",
+      "ongoing": "Ongoing · {minutes, plural, one {# minute} other {# minutes}}"
+    },
+    "errors": {
+      "http": "Server answered with error {status}",
+      "timeout": "No answer within 15 seconds",
+      "dns": "Domain name not found",
+      "refused": "Connection refused",
+      "reset": "Connection cut",
+      "tls": "Security certificate problem",
+      "connection": "Could not connect",
+      "redirects": "Too many redirects",
+      "invalid_host": "Invalid site address"
+    }
   }
 }

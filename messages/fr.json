@@ -125,7 +125,8 @@
       "marketing": "Marketing",
       "campaigns": "Campagnes",
       "promoCodes": "Codes promo",
-      "siteConfig": "Réglages à distance"
+      "siteConfig": "Réglages à distance",
+      "health": "Santé du site"
     }
   },
   "admin": {
@@ -1977,6 +1978,10 @@
       "siteConfig": {
         "title": "Réglages à distance",
         "description": "Valeurs lues par votre site, modifiées ici sans toucher à son code"
+      },
+      "health": {
+        "title": "Santé du site",
+        "description": "Votre site est-il en ligne ? Le LevelUp Bot le vérifie toutes les 10 minutes"
       }
     },
     "unavailable": {
@@ -5227,5 +5232,57 @@
     "turnedOff": "Instruction désactivée",
     "mfaTitle": "Vérification en deux étapes requise",
     "pageTitle": "Cerveau de l’IA"
+  },
+  "monitor": {
+    "about": "Le LevelUp Bot visite votre page d'accueil toutes les 10 minutes depuis nos serveurs : il vérifie que le site répond, à quelle vitesse, et quand son certificat de sécurité expire. Il ne compte pas comme un visiteur dans vos statistiques. Quand le site est hors ligne, l'équipe LevelUp est alertée.",
+    "state": {
+      "up": "En ligne",
+      "slow": "En ligne, mais lent",
+      "down": "Hors ligne",
+      "blocked": "Bot bloqué",
+      "none": "Pas encore vérifié"
+    },
+    "lastCheck": "Dernière vérification {when} · réponse en {ms} ms",
+    "notCheckedYet": "La première vérification a lieu d'ici 10 minutes.",
+    "blockedHint": "Une protection anti-bot de votre site a refusé le LevelUp Bot, on ne peut donc pas savoir si le site est en ligne. L'équipe LevelUp est prévenue et va ajouter notre bot à sa liste autorisée.",
+    "tiles": {
+      "uptime24h": "Disponibilité, 24 dernières heures",
+      "uptime30d": "Disponibilité, 30 derniers jours",
+      "uptime7d": "7 jours : {value}",
+      "checks": "{count, plural, =0 {Aucune vérification} one {# vérification} other {# vérifications}}",
+      "speed": "Temps de réponse moyen",
+      "speedHint": "24 dernières heures, page d'accueil",
+      "ms": "{ms} ms",
+      "ssl": "Certificat de sécurité",
+      "days": "{count, plural, one {# jour restant} other {# jours restants}}",
+      "sslHint": "Se renouvelle tout seul chez la plupart des hébergeurs",
+      "sslSoon": "Expire bientôt : l'équipe LevelUp s'en occupe"
+    },
+    "last24h": {
+      "title": "24 dernières heures",
+      "description": "Une barre par heure : plus elle est haute, plus la réponse est lente. Rouge = site hors ligne.",
+      "noData": "Aucune vérification",
+      "down": "{count, plural, one {# vérification échouée} other {# vérifications échouées}}",
+      "ago": "Il y a 24 h",
+      "now": "Maintenant"
+    },
+    "incidents": {
+      "title": "Incidents, 30 derniers jours",
+      "description": "Chaque fois que le site était hors ligne pendant au moins deux vérifications de suite.",
+      "none": "Aucun incident ces 30 derniers jours.",
+      "lasted": "{minutes, plural, one {# minute} other {# minutes}}",
+      "ongoing": "En cours · {minutes, plural, one {# minute} other {# minutes}}"
+    },
+    "errors": {
+      "http": "Le serveur a répondu avec l'erreur {status}",
+      "timeout": "Pas de réponse en 15 secondes",
+      "dns": "Nom de domaine introuvable",
+      "refused": "Connexion refusée",
+      "reset": "Connexion coupée",
+      "tls": "Problème de certificat de sécurité",
+      "connection": "Connexion impossible",
+      "redirects": "Trop de redirections",
+      "invalid_host": "Adresse du site invalide"
+    }
   }
 }
