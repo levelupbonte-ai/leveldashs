@@ -1241,6 +1241,14 @@
   },
   "emails": {
     "buttonFallback": "Le bouton ne fonctionne pas ? Copiez ce lien dans votre navigateur :",
+    "layout": {
+      "signoff": "À bientôt,",
+      "team": "L’équipe LevelUp",
+      "help": "Une question ? Écrivez-nous à {email}",
+      "website": "Site web",
+      "dashboard": "Dashboard",
+      "reason": "Vous recevez cet e-mail parce que vous avez un compte LevelUp."
+    },
     "auth": {
       "signup": {
         "subject": "Confirmez votre compte LevelUp",

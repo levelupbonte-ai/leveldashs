@@ -147,14 +147,14 @@ async function send(
   opts: { link?: string; code?: string; locale?: unknown }
 ) {
   if (NEEDS_LINK.has(type) && !opts.link) throw new Error('missing_link');
-  const { subject, html } = await buildAuthEmail(type, opts);
+  const { subject, html, text } = await buildAuthEmail(type, opts);
   const res = await fetch('https://api.resend.com/emails', {
     method: 'POST',
     headers: {
       Authorization: `Bearer ${RESEND_API_KEY}`,
       'Content-Type': 'application/json'
     },
-    body: JSON.stringify({ from: FROM, to: [to], subject, html }),
+    body: JSON.stringify({ from: FROM, to: [to], subject, html, text }),
     signal: AbortSignal.timeout(8000)
   });
   if (!res.ok) throw new Error(`resend_${res.status}`);
