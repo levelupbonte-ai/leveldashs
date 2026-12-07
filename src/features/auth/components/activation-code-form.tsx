@@ -133,7 +133,7 @@ export function ActivationCodeForm({
         {t('signedInAs', { email })}
       </p>
       <Link
-        href='/auth/pending'
+        href='/auth/onboarding'
         className={buttonVariants({ variant: 'ghost', className: 'text-muted-foreground w-full' })}
       >
         {t('back')}

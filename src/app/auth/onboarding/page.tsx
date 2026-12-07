@@ -17,10 +17,8 @@ export async function generateMetadata(): Promise<Metadata> {
   return { title: t('metaTitle'), description: t('metaDescription') };
 }
 
-export default async function Page(props: {
-  searchParams: Promise<{ next?: string; edit?: string }>;
-}) {
-  const { next, edit } = await props.searchParams;
+export default async function Page(props: { searchParams: Promise<{ next?: string }> }) {
+  const { next } = await props.searchParams;
   const destination = safeNext(next);
   const session = await getDashboardSession();
   if (!session) redirect(`/auth/sign-in?next=${encodeURIComponent('/auth/onboarding')}`);
@@ -39,12 +37,9 @@ export default async function Page(props: {
   const hasAccess = claimed || hasDashboardAccess(session);
   const request = await getAccessRequest(session.user.id);
   const forOtherApp = isExternalNext(destination);
-  const editing = edit === '1' && request?.status === 'pending';
-  // Request already sent (or turned down): the status page, not the profile form
-  // again. Visitors heading back to another LevelUp app keep going there.
-  if (!hasAccess && !forOtherApp && !editing) {
-    if (request?.status === 'pending' || request?.status === 'rejected') redirect(PENDING_PATH);
-  }
+  // Turned down by the team: the status page. Visitors heading back to another
+  // LevelUp app keep going there.
+  if (!hasAccess && !forOtherApp && request?.status === 'rejected') redirect(PENDING_PATH);
 
   // Accounts created without the sign-up checkbox (e.g. Google from the sign-in
   // page) accept the current legal documents here, on the profile step.
@@ -55,30 +50,20 @@ export default async function Page(props: {
     .eq('version', LEGAL_VERSION)
     .maybeSingle();
 
+  // Name and legal terms already saved: straight to "how do you get a site".
+  const { fullName, email } = session.user;
+  const profileDone = !!acceptance && !!fullName && fullName !== email.split('@')[0];
+
   const t = await getTranslations('auth.onboarding');
   return (
-    <AuthShell
-      title={editing ? t('editTitle') : t('title')}
-      description={editing ? t('editDescription') : t('description')}
-    >
+    <AuthShell title={t('title')} description={t('description')}>
       <RecordLastMethod />
       <OnboardingFlow
         user={session.user}
         destination={destination}
         hasAccess={hasAccess}
         needsLegalAcceptance={!acceptance}
-        initialStep={editing ? 'access' : 'profile'}
-        request={
-          request
-            ? {
-                status: request.status,
-                businessName: request.businessName,
-                website: request.website,
-                phone: request.phone,
-                message: request.message
-              }
-            : null
-        }
+        initialStep={profileDone && !hasAccess && !forOtherApp ? 'choose' : 'profile'}
       />
     </AuthShell>
   );

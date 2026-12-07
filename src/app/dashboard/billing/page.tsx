@@ -12,6 +12,7 @@ import {
 import { BillingView } from '@/features/billing/components/billing-view';
 import { requireDashboardSession } from '@/lib/auth/session';
 import { autopayClientConfig, onlinePaymentMethods, onlinePaymentsProblems } from '@/lib/payments';
+import { paidPlanKey } from '@/lib/plan-intent';
 import { getQueryClient } from '@/lib/query-client';
 import { createClient } from '@/lib/supabase/server';
 
@@ -35,7 +36,11 @@ function BillingSkeleton() {
 
 // Every member reaches this page (the database hides the money from editors and
 // viewers); the navigation lists it for owners and admins.
-export default async function BillingPage() {
+export default async function BillingPage(props: {
+  searchParams: Promise<{ plan?: string | string[] }>;
+}) {
+  // ?plan=pro (the plan picked on the pricing page): its payment opens at once.
+  const { plan } = await props.searchParams;
   const { activeOrg } = await requireDashboardSession();
   const t = await getTranslations('billing');
   const queryClient = getQueryClient();
@@ -67,6 +72,7 @@ export default async function BillingPage() {
               onlinePayments={onlinePayments}
               staffPaymentProblems={staffPaymentProblems}
               autopay={autopayClientConfig()}
+              initialPlan={paidPlanKey(typeof plan === 'string' ? plan : null)}
             />
           </Suspense>
         </HydrationBoundary>

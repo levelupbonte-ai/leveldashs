@@ -6,7 +6,6 @@ import { toast } from 'sonner';
 import * as z from 'zod';
 import { BrandImageInput } from '@/components/brand-image-input';
 import { Icons } from '@/components/icons';
-import { Button } from '@/components/ui/button';
 import { FieldGroup } from '@/components/ui/field';
 import Link from 'next/link';
 import { isAccessFlowPath } from '@/lib/access/codes';
@@ -15,24 +14,18 @@ import type { DashboardUser } from '@/lib/auth/types';
 import { useAppForm } from '@/lib/form';
 import { LEGAL_VERSION } from '@/lib/legal';
 import { createClient } from '@/lib/supabase/client';
-import { useFieldMessages, useFields } from '@/lib/validation/use-fields';
-import { accessRequestSchema } from '../lib/access-request-schema';
+import { useFields } from '@/lib/validation/use-fields';
 import { AuthSteps } from './auth-steps';
 import { LegalConsentLabel } from './legal-consent-label';
 
-type Request = {
-  status: 'pending' | 'approved' | 'rejected';
-  businessName: string;
-  website: string;
-  phone: string;
-  message: string;
-};
+// No site connected yet: a free one in LevelStudio, or one built by the team.
+const STUDIO_URL = 'https://studio.levelup-ecosystem.com';
+const BUILD_URL = 'https://levelup-ecosystem.com/start-project';
 
 export default function OnboardingFlow({
   user,
   destination,
   hasAccess,
-  request,
   needsLegalAcceptance = false,
   initialStep = 'profile'
 }: {
@@ -41,16 +34,14 @@ export default function OnboardingFlow({
   hasAccess: boolean;
   /** No acceptance of the current legal documents on record yet. */
   needsLegalAcceptance?: boolean;
-  request: Request | null;
-  /** `access` to edit a pending request straight away ("Edit request"). */
-  initialStep?: 'profile' | 'access';
+  /** `choose` when the profile is already done (how to get a site in the dashboard). */
+  initialStep?: 'profile' | 'choose';
 }) {
   const router = useRouter();
   const t = useTranslations('auth.onboarding');
   const tv = useTranslations('validation');
   const tl = useTranslations('legal');
   const locale = useLocale();
-  const fieldMessages = useFieldMessages();
   const f = useFields();
   const profileSchema = useMemo(
     () =>
@@ -60,12 +51,8 @@ export default function OnboardingFlow({
       }),
     [f, tv, tl]
   );
-  const accessSchema = useMemo(
-    () => accessRequestSchema({ ...fieldMessages, business: t('businessRequired') }),
-    [fieldMessages, t]
-  );
   const forOtherApp = isExternalNext(destination);
-  const [step, setStep] = useState<'profile' | 'access'>(initialStep);
+  const [step, setStep] = useState<'profile' | 'choose'>(initialStep);
   const [avatar, setAvatar] = useState<string | null>(user.avatarUrl);
 
   function goTo(target: string) {
@@ -114,65 +101,18 @@ export default function OnboardingFlow({
       if (hasAccess) goTo(forOtherApp ? destination : destination || '/dashboard/site');
       // Invitation link or activation code: that page finishes the access.
       else if (forOtherApp || isAccessFlowPath(destination)) goTo(destination);
-      else setStep('access');
+      else setStep('choose');
     }
   });
 
-  const accessForm = useAppForm({
-    defaultValues: {
-      businessName: request?.businessName ?? '',
-      website: request?.website ?? '',
-      phone: request?.phone ?? '',
-      message: request?.message ?? '',
-      companyUrl: ''
-    },
-    validators: { onSubmit: accessSchema },
-    onSubmit: async ({ value }) => {
-      const res = await fetch('/api/access/request', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        // The cleaned values (hidden characters removed, whitespace tidied).
-        body: JSON.stringify(accessSchema.parse(value))
-      });
-      const body = (await res.json().catch(() => ({}))) as {
-        status?: string;
-        error?: string;
-      };
-      if (!res.ok) {
-        toast.error(
-          body.error === 'unverified'
-            ? t('unverified')
-            : body.error === 'rate_limited'
-              ? t('tooMany')
-              : t('sendFailed')
-        );
-        return;
-      }
-      if (body.status === 'member') return goTo('/dashboard/site');
-      // Submitted: the dedicated "being reviewed" page takes over.
-      goTo('/auth/pending');
-    }
-  });
-
-  if (step === 'access') {
+  if (step === 'choose') {
+    const option =
+      'hover:bg-muted/60 flex items-start gap-3 rounded-lg border p-4 text-sm transition-colors';
     return (
-      <form
-        className='space-y-4'
-        onSubmit={(e) => {
-          e.preventDefault();
-          accessForm.handleSubmit();
-        }}
-      >
+      <div className='space-y-3'>
         <AuthSteps current={3} />
-        {request?.status === 'pending' && (
-          <p className='bg-muted/50 text-muted-foreground rounded-lg border p-3 text-xs'>
-            {t('alreadyPending')}
-          </p>
-        )}
-        <Link
-          href='/auth/connect'
-          className='border-primary/30 bg-primary/5 hover:bg-primary/10 flex items-start gap-3 rounded-lg border p-3 text-sm'
-        >
+        <p className='text-muted-foreground text-sm'>{t('chooseIntro')}</p>
+        <Link href='/auth/connect' className={`${option} border-primary/30 bg-primary/5`}>
           <Icons.plug className='text-primary mt-0.5 size-4 shrink-0' aria-hidden />
           <span className='flex-1'>
             <span className='block font-medium'>{t('connectSelf')}</span>
@@ -180,82 +120,33 @@ export default function OnboardingFlow({
           </span>
           <Icons.chevronRight className='mt-0.5 size-4' aria-hidden />
         </Link>
-        <p className='text-muted-foreground text-sm'>{t('accessIntro')}</p>
-        <Link
-          href='/auth/activate'
-          className='bg-muted/40 hover:bg-muted flex items-center gap-2 rounded-lg border p-3 text-sm'
-        >
-          <Icons.lock className='size-4 shrink-0' aria-hidden />
-          <span className='flex-1'>{t('haveCode')}</span>
-          <Icons.chevronRight className='size-4' aria-hidden />
+        <Link href='/auth/activate' className={option}>
+          <Icons.key className='mt-0.5 size-4 shrink-0' aria-hidden />
+          <span className='flex-1'>
+            <span className='block font-medium'>{t('builtByLevelUp')}</span>
+            <span className='text-muted-foreground block text-xs'>{t('builtByLevelUpHint')}</span>
+          </span>
+          <Icons.chevronRight className='mt-0.5 size-4' aria-hidden />
         </Link>
-        <FieldGroup>
-          <accessForm.AppField
-            name='businessName'
-            children={(field) => (
-              <field.TextField label={t('business')} autoComplete='organization' maxLength={120} />
-            )}
-          />
-          <accessForm.AppField
-            name='website'
-            children={(field) => (
-              <field.TextField
-                label={t('website')}
-                inputMode='url'
-                placeholder='https://'
-                autoComplete='url'
-                maxLength={200}
-                showCount={false}
-              />
-            )}
-          />
-          <accessForm.AppField
-            name='phone'
-            children={(field) => (
-              <field.TextField label={t('phone')} type='tel' autoComplete='tel' maxLength={40} />
-            )}
-          />
-          <accessForm.AppField
-            name='message'
-            children={(field) => <field.TextareaField label={t('project')} maxLength={1000} />}
-          />
-        </FieldGroup>
-        {/* Honeypot: off-screen and hidden from assistive tech; people leave it
-            empty, form-filling bots do not (the server then ignores the request). */}
-        <div
-          aria-hidden
-          className='pointer-events-none absolute -left-[9999px] h-px w-px overflow-hidden'
-        >
-          <accessForm.Field
-            name='companyUrl'
-            children={(field) => (
-              <input
-                type='text'
-                name='company_url'
-                tabIndex={-1}
-                autoComplete='off'
-                value={field.state.value}
-                onChange={(e) => field.handleChange(e.target.value)}
-              />
-            )}
-          />
+        <div className={`${option} hover:bg-transparent`}>
+          <Icons.world className='mt-0.5 size-4 shrink-0' aria-hidden />
+          <span className='flex-1 space-y-2'>
+            <span className='block font-medium'>{t('noSite')}</span>
+            <a
+              href={STUDIO_URL}
+              className='text-primary block text-xs font-medium underline underline-offset-4'
+            >
+              {t('noSiteStudio')}
+            </a>
+            <a
+              href={BUILD_URL}
+              className='text-primary block text-xs font-medium underline underline-offset-4'
+            >
+              {t('noSiteTeam')}
+            </a>
+          </span>
         </div>
-        <accessForm.AppForm>
-          <accessForm.SubmitButton className='w-full'>
-            {request?.status === 'pending' ? t('update') : t('requestAccess')}
-          </accessForm.SubmitButton>
-        </accessForm.AppForm>
-        {request?.status === 'pending' && (
-          <Button
-            type='button'
-            variant='ghost'
-            className='w-full'
-            onClick={() => goTo('/auth/pending')}
-          >
-            {t('cancel')}
-          </Button>
-        )}
-      </form>
+      </div>
     );
   }
 

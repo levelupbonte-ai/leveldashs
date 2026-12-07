@@ -1,7 +1,7 @@
 'use client';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { useFormatter, useTranslations } from 'next-intl';
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { toast } from 'sonner';
 import * as z from 'zod';
 import { Icons } from '@/components/icons';
@@ -26,6 +26,7 @@ import {
 import { LoadingButton } from '@/components/ui/loading-button';
 import { useErrorMessage } from '@/hooks/use-error-message';
 import { useAppForm } from '@/lib/form';
+import { clearPlanIntent, readPlanIntent } from '@/lib/plan-intent';
 import { cn } from '@/lib/utils';
 import { billingKeys } from '../api/queries';
 import { createClient } from '@/lib/supabase/client';
@@ -47,18 +48,33 @@ import { taglineFor } from './plan-card';
 export function PlanComparison({
   summary,
   organizationId,
-  onlinePayments = []
+  onlinePayments = [],
+  initialPlan = null
 }: {
   summary: BillingSummary;
   organizationId: string;
   onlinePayments?: OnlinePaymentMethod[];
+  /** Plan picked on the pricing page (?plan=): its payment or request opens at once. */
+  initialPlan?: string | null;
 }) {
   const t = useTranslations('billing');
   const format = useFormatter();
-  const [asking, setAsking] = useState<PlanSummary | null>(null);
-  const [paying, setPaying] = useState<PlanSummary | null>(null);
   const payable = (p: PlanSummary) =>
     onlinePayments.length > 0 && p.price_state === 'set' && !!p.price && !!p.currency;
+  const picked =
+    summary.can_manage && initialPlan && initialPlan !== summary.plan.key
+      ? (summary.plans.find((p) => p.key === initialPlan) ?? null)
+      : null;
+  const [asking, setAsking] = useState<PlanSummary | null>(
+    picked && !payable(picked) && summary.pending_request?.plan_key !== picked.key ? picked : null
+  );
+  const [paying, setPaying] = useState<PlanSummary | null>(
+    picked && payable(picked) ? picked : null
+  );
+  // The plan picked on the pricing page is active: nothing left to remind.
+  useEffect(() => {
+    if (readPlanIntent() === summary.plan.key) clearPlanIntent();
+  }, [summary.plan.key]);
   const currentIndex = summary.plans.findIndex((p) => p.key === summary.plan.key);
 
   const limitValue = (key: (typeof LIMIT_KEYS)[number], v: number | null | undefined) => {

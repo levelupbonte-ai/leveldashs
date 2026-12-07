@@ -1687,31 +1687,21 @@
       "metaDescription": "Votre profil et votre accès au tableau de bord LevelUp.",
       "title": "Finaliser votre compte",
       "description": "Quelques informations pour personnaliser votre espace.",
-      "editTitle": "Modifier ma demande",
-      "editDescription": "Mettez à jour les informations transmises à l’équipe LevelUp.",
-      "businessRequired": "Le nom de votre entreprise.",
       "saveFailed": "Enregistrement impossible. Réessayez.",
-      "unverified": "Confirmez d’abord votre adresse e-mail.",
-      "sendFailed": "Envoi impossible. Réessayez.",
-      "alreadyPending": "Votre demande est déjà en cours de vérification : vos modifications la mettent à jour, sans repartir de zéro.",
-      "accessIntro": "Le tableau de bord est réservé aux clients LevelUp. Présentez votre activité : nous validons votre accès rapidement.",
-      "business": "Entreprise",
-      "website": "Site actuel (facultatif)",
-      "phone": "Téléphone (facultatif)",
-      "project": "Votre projet (facultatif)",
-      "update": "Mettre à jour ma demande",
-      "requestAccess": "Demander l’accès",
-      "cancel": "Annuler",
       "photo": "Photo ou logo (facultatif)",
       "fullName": "Nom complet",
       "finish": "Terminer",
       "continue": "Continuer",
       "signedInAs": "Connecté en tant que {email}.",
       "switchAccount": "Changer de compte",
-      "tooMany": "Trop de tentatives. Patientez quelques minutes, puis réessayez.",
-      "haveCode": "LevelUp vous a donné un code d’activation ? Saisissez-le plutôt.",
       "connectSelf": "Connecter mon site moi-même",
-      "connectSelfHint": "Gratuit, en deux minutes : vous collez une ligne dans votre site et il est relié à votre tableau de bord."
+      "connectSelfHint": "Vous avez déjà un site (Wix, WordPress, Shopify…). Gratuit, en deux minutes : vous collez une ligne dans votre site et il est relié à votre tableau de bord.",
+      "chooseIntro": "Dernière étape : comment voulez-vous utiliser votre tableau de bord ?",
+      "builtByLevelUp": "Mon site a été créé par LevelUp",
+      "builtByLevelUpHint": "Saisissez le code LevelUp que l’équipe vous a donné.",
+      "noSite": "Je n’ai pas encore de site",
+      "noSiteStudio": "Créer un site gratuit avec LevelStudio",
+      "noSiteTeam": "Le faire créer par l’équipe LevelUp"
     },
     "pending": {
       "metaTitle": "Compte en cours de vérification",
@@ -5313,5 +5303,11 @@
       "redirects": "Trop de redirections",
       "invalid_host": "Adresse du site invalide"
     }
+  },
+  "planIntent": {
+    "title": "Vous avez choisi le plan {plan}",
+    "description": "Votre site démarre avec le plan gratuit : statistiques et messages. Activez {plan} pour utiliser tout ce qu’il inclut.",
+    "activate": "Activer {plan}",
+    "later": "Plus tard"
   }
 }
