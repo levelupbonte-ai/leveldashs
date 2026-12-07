@@ -1241,6 +1241,14 @@
   },
   "emails": {
     "buttonFallback": "Button not working? Copy this link into your browser:",
+    "layout": {
+      "signoff": "See you soon,",
+      "team": "The LevelUp team",
+      "help": "Questions? Write to us at {email}",
+      "website": "Website",
+      "dashboard": "Dashboard",
+      "reason": "You’re receiving this email because of your LevelUp account."
+    },
     "auth": {
       "signup": {
         "subject": "Confirm your LevelUp account",
