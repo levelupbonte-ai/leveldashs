@@ -38,7 +38,7 @@ non-static route. It uses `auth.getUser()`, which validates the token with Supab
 | `/auth/sign-in` | Email + password, "Continue with Google" (Google Identity Services popup) and "Continue with a passkey" when enabled in Supabase, password reset link |
 | `/auth/sign-up` | Email + password + full name (stored in `user_metadata.full_name`), Google when enabled |
 | `/auth/verified` | Landing page of the sign-up confirmation link: "Congratulations, your email is verified", go back to the first device or "Continue here" (`next`, default `/auth/onboarding`) |
-| `/auth/pending` | "Your account is being reviewed": one paragraph, the request (business name + date), the typical delay, the e-mail to expect, "Edit request", "Sign out", contact link. Rejected requests: "We couldn’t approve your request", "Contact LevelUp", "Sign out" |
+| `/auth/pending` | Only for a request the team rejected (2026-12-07: nobody waits for a review any more; pending accounts go back to onboarding): "We couldn’t approve your request", "Contact LevelUp", "Sign out" |
 | `/auth/mfa` | Second step for accounts with an authenticator app: 6-digit TOTP code (`mfa.challengeAndVerify`), keeps `next` |
 | `/auth/callback` | Route handler: exchanges the OAuth/PKCE `code` (`exchangeCodeForSession`) or verifies e-mail links (`token_hash` + `type` via `verifyOtp`), then redirects to `next` |
 
@@ -341,7 +341,7 @@ the site key is set in production; the dashboard already sends a token with ever
 | Endpoint | Protection |
 |---|---|
 | Sign-in, sign-up, reset, resend, passkey | Turnstile token (enforced once Supabase CAPTCHA is on) + Supabase Auth rate limits (*Authentication → Rate Limits*) |
-| `POST /api/access/request` (access request) | Same-origin check, Zod, honeypot field `companyUrl` (filled → fake success, nothing stored or sent), **10 submissions/edits per account per hour** (`private.hit_rate_limit`, migration `20261011100000_rate_limits.sql`, `PT429` → 429 “Too many attempts”), one team e-mail per new request |
+| ~~`POST /api/access/request`~~ | Removed 2026-12-07 with the access review: onboarding offers connect / LevelUp code / create a site instead |
 | `POST /api/assistant`, `/api/assistant/weekly` | Same-origin + JSON only, signed-in member, daily AI allowance per organization (`assistant_consume`, `PT429`) |
 | `POST /api/access/decision` | Same-origin, strict Zod, platform admin with an aal2 session (database), audited |
 | `POST /api/team/invitations`, `/resend` | Same-origin, strict Zod, admin+ and aal2 (database), 20 invitations per organization per day, re-send 1 per 2 min / 5 per day |
@@ -361,17 +361,14 @@ opens to members of an organization or LevelUp staff (`src/app/dashboard/layout.
 
 - **Invited people** join their organization automatically when they confirm
   their e-mail (`private.accept_invitations`): no approval needed.
-- **Everyone else** lands on `/auth/onboarding`: profile (name, photo), then an
-  access request (`submit_access_request`, table `access_requests`).
-- Once a request exists, `/dashboard` (layout, `getAccessState()` in
-  `src/lib/auth/access.ts`) and `/auth/onboarding` send the account to
-  `/auth/pending` instead: pending or rejected, every sign-in path (password,
-  Google, passkey, e-mail links, a direct visit, an already signed-in visit to
-  `/auth/sign-in`) ends there, never on the profile form again.
-  `/auth/onboarding?edit=1` edits a pending request (button "Modifier ma demande"). The team
-  gets an e-mail; requests show on `/dashboard/exclusive` → *Access requests*. The pending
-  page refreshes itself every 30 s (and when the tab becomes visible), so an approved
-  applicant lands on the dashboard without reloading.
+- **Everyone else** lands on `/auth/onboarding`: profile (name, photo, legal terms),
+  then "how do you get a site in" (owner decision, 2026-12-07, no team review any
+  more): connect an existing site (`/auth/connect`, `connect_my_site` creates the
+  organization at once), a LevelUp code (`/auth/activate`), or no site yet
+  (LevelStudio / Start a project). A profile already filled opens on that choice.
+  `/dashboard` (layout, `getAccessState()` in `src/lib/auth/access.ts`) sends any
+  account without an organization back there; only a **rejected** request goes to
+  `/auth/pending`. Old pending requests stay in `access_requests` for HQ history.
 - **Staff review (never a blind click)** — *Review* opens a dialog with the request
   (account e-mail and whether it is confirmed, business, website given, phone, message,
   date) and **suggested matches**: websites whose primary domain / allowed origins equal

@@ -21,8 +21,11 @@ export function BillingView({
   organizationId,
   onlinePayments = [],
   staffPaymentProblems = [],
-  autopay = null
+  autopay = null,
+  initialPlan = null
 }: {
+  /** Plan picked on the pricing page: its payment (or request) opens at once. */
+  initialPlan?: string | null;
   organizationId: string;
   /** Square's public ids for the card fields when the automatic payment is set up (else null). */
   autopay?: SquareClientConfig | null;
@@ -56,6 +59,7 @@ export function BillingView({
         summary={summary}
         organizationId={organizationId}
         onlinePayments={onlinePayments}
+        initialPlan={initialPlan}
       />
       {summary.can_manage && (
         <div className='max-w-xl'>

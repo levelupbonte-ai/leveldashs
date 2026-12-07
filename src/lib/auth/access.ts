@@ -52,7 +52,12 @@ export async function getAccessState(session: DashboardSession): Promise<AccessS
   return 'onboarding';
 }
 
-/** Page an account without dashboard access belongs on. */
+/**
+ * Page an account without dashboard access belongs on. Nobody waits for the
+ * team any more (owner decision, 2026-12-07): onboarding offers to connect a
+ * site, enter a LevelUp code or create a site. Only a rejected request keeps
+ * its status page.
+ */
 export function noAccessPath(state: Exclude<AccessState, 'member'>): string {
-  return state === 'onboarding' ? ONBOARDING_PATH : PENDING_PATH;
+  return state === 'rejected' ? PENDING_PATH : ONBOARDING_PATH;
 }

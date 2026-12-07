@@ -1687,31 +1687,21 @@
       "metaDescription": "Your profile and your access to the LevelUp dashboard.",
       "title": "Finish setting up your account",
       "description": "A few details to personalize your workspace.",
-      "editTitle": "Edit your request",
-      "editDescription": "Update the details sent to the LevelUp team.",
-      "businessRequired": "Enter your business name.",
       "saveFailed": "We couldn’t save this. Please try again.",
-      "unverified": "Confirm your email address first.",
-      "sendFailed": "We couldn’t send your request. Please try again.",
-      "alreadyPending": "Your request is already being reviewed: your changes update it, you don’t start over.",
-      "accessIntro": "The dashboard is for LevelUp clients. Tell us about your business and we’ll review your access quickly.",
-      "business": "Business name",
-      "website": "Current website (optional)",
-      "phone": "Phone (optional)",
-      "project": "Your project (optional)",
-      "update": "Update my request",
-      "requestAccess": "Request access",
-      "cancel": "Cancel",
       "photo": "Photo or logo (optional)",
       "fullName": "Full name",
       "finish": "Finish",
       "continue": "Continue",
       "signedInAs": "Signed in as {email}.",
       "switchAccount": "Switch account",
-      "tooMany": "Too many attempts. Please wait a few minutes and try again.",
-      "haveCode": "LevelUp gave you an activation code? Enter it instead.",
       "connectSelf": "Connect my website myself",
-      "connectSelfHint": "Free, in two minutes: you paste one line in your site and it’s linked to your dashboard."
+      "connectSelfHint": "You already have a website (Wix, WordPress, Shopify…). Free, in two minutes: you paste one line in your site and it’s linked to your dashboard.",
+      "chooseIntro": "Last step: how do you want to use your dashboard?",
+      "builtByLevelUp": "My site was built by LevelUp",
+      "builtByLevelUpHint": "Enter the LevelUp code the team gave you.",
+      "noSite": "I don’t have a website yet",
+      "noSiteStudio": "Create a free site with LevelStudio",
+      "noSiteTeam": "Have the LevelUp team build it"
     },
     "pending": {
       "metaTitle": "Account under review",
@@ -5313,5 +5303,11 @@
       "redirects": "Too many redirects",
       "invalid_host": "Invalid site address"
     }
+  },
+  "planIntent": {
+    "title": "You picked the {plan} plan",
+    "description": "Your site starts on the free plan: statistics and messages. Activate {plan} to use everything it includes.",
+    "activate": "Activate {plan}",
+    "later": "Later"
   }
 }

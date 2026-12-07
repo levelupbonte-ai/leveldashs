@@ -61,7 +61,7 @@ Everything else serves that:
 | Custom systems / anything bigger | quote confirmed by the team | — |
 | Price of a portfolio project ("a site like this: from X USD", or on quote) + recommended plan | per project, set by the team | `public.showcase_projects` (price_mode, price_from, recommended_plan), edited in Case studies (dashboard and HQ) |
 | **Pro included with a website build** | the first **month** of Pro free, then the client picks a plan (or stays on Free) | showcase `src/lib/site-pricing.ts` (`PRO_MONTHS_INCLUDED`); applied as a 100 % Pro discount for 1 month in HQ > Billing > Discounts |
-| **Free** plan (key `free`) | 0: every new site starts here | `public.plans` |
+| **Free** plan (key `free`) | 0: every new site starts here. Statistics and messages only (hosting kept for free LevelStudio sites), no AI assistant, 100 MB storage (owner decision, 2026-12-07; migration `20261207120000`) | `public.plans` |
 | **Essential** plan (key `starter`) | 39 USD / month | `public.plans` |
 | **Pro** plan (key `pro`) | 99 USD / month | `public.plans` |
 | **Premium** plan (key `business`) | 199 USD / month | `public.plans` |
@@ -88,6 +88,22 @@ Everything else serves that:
 5. Portfolio projects show their price (or "on quote") and the plan we recommend,
    so a visitor knows what a site like this costs. Projects already bought by a
    client (Final Stop) and bespoke ones (Aurelia, Black Pater, LevelMovie) are on quote.
+
+## Picking a plan (owner decision, 2026-12-07)
+
+Account first, payment when the client needs it; nobody waits for the team.
+
+1. Every "Start with this plan" button on levelup-ecosystem.com (Free included)
+   goes to `dashboard.levelup-ecosystem.com/start?plan=<key>`. It remembers a paid
+   plan for a week (cookie `lu_plan`, only a wish) and sends the visitor to sign-up,
+   onboarding or Billing.
+2. After sign-up and the profile, onboarding asks how they get a site in: connect
+   an existing site (`/auth/connect`, instant), a LevelUp code for a site the team
+   built (`/auth/activate`), or no site yet (LevelStudio, or Start a project).
+   The old access request reviewed by the team is gone; only a rejected request
+   keeps its page.
+3. In the dashboard a banner offers "Activate Pro"; Billing `?plan=pro` opens its
+   payment at once. Until they pay, the organization is on Free.
 
 ## Rules
 

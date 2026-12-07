@@ -4,6 +4,7 @@ import { NotificationsPrompt } from '@/features/client-portal/components/notific
 import AppSidebar from '@/components/layout/app-sidebar';
 import Header from '@/components/layout/header';
 import { InfoSidebar } from '@/components/layout/info-sidebar';
+import { PlanIntentBanner } from '@/components/layout/plan-intent-banner';
 import { SetupChecklist } from '@/components/layout/setup-checklist';
 import { InfobarProvider } from '@/components/ui/infobar';
 import { SidebarInset, SidebarProvider } from '@/components/ui/sidebar';
@@ -87,6 +88,7 @@ export default async function DashboardLayout({ children }: { children: React.Re
           <SidebarInset id='main-content' tabIndex={-1} className='min-w-0 scroll-mt-16'>
             <Header />
             <SetupChecklist />
+            <PlanIntentBanner />
             <InfobarProvider defaultOpen={false} className='min-w-0'>
               <AccessGate>{children}</AccessGate>
               <InfoSidebar side='right' />

@@ -2,11 +2,7 @@ import { Metadata } from 'next';
 import { getTranslations } from 'next-intl/server';
 import { redirect } from 'next/navigation';
 import AuthShell from '@/features/auth/components/auth-shell';
-import {
-  PendingAccountView,
-  RejectedAccountView
-} from '@/features/auth/components/pending-account-view';
-import { PendingAutoRefresh } from '@/features/auth/components/pending-auto-refresh';
+import { RejectedAccountView } from '@/features/auth/components/pending-account-view';
 import { RecordLastMethod } from '@/features/auth/components/record-last-method';
 import { claimSiteOwnership } from '@/lib/access/server';
 import {
@@ -25,7 +21,7 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 // Where every sign-in (password, Google, passkey, e-mail link, /dashboard)
-// lands while the access request waits for the LevelUp team, or was rejected.
+// lands when the access request was rejected by the LevelUp team.
 export default async function Page() {
   const session = await getDashboardSession();
   if (!session) redirect(`/auth/sign-in?next=${encodeURIComponent(PENDING_PATH)}`);
@@ -40,28 +36,14 @@ export default async function Page() {
   // A pre-registered owner e-mail matches this (confirmed) account: linked now.
   if (await claimSiteOwnership(db)) redirect('/dashboard/site');
   const request = await getAccessRequest(session.user.id);
-  if (!request || request.status === 'approved') redirect(ONBOARDING_PATH);
+  // Nobody waits for the team any more: only a rejected request stays here.
+  if (request?.status !== 'rejected') redirect(ONBOARDING_PATH);
 
-  if (request.status === 'rejected') {
-    const tr = await getTranslations('auth.rejected');
-    return (
-      <AuthShell title={tr('title')} description={tr('description')}>
-        <RecordLastMethod />
-        <RejectedAccountView email={session.user.email} businessName={request.businessName} />
-      </AuthShell>
-    );
-  }
-
-  const t = await getTranslations('auth.pending');
+  const tr = await getTranslations('auth.rejected');
   return (
-    <AuthShell title={t('title')} description={t('description')}>
+    <AuthShell title={tr('title')} description={tr('description')}>
       <RecordLastMethod />
-      <PendingAutoRefresh />
-      <PendingAccountView
-        email={session.user.email}
-        businessName={request.businessName}
-        submittedAt={request.createdAt}
-      />
+      <RejectedAccountView email={session.user.email} businessName={request.businessName} />
     </AuthShell>
   );
 }
