@@ -13,6 +13,9 @@ const SITE = 'https://levelup-ecosystem.com';
 const DASHBOARD = 'https://dashboard.levelup-ecosystem.com';
 // Transparent star (public/email/logo.png, 144 px for sharp 36 px on retina).
 const LOGO = `${DASHBOARD}/email/logo.png`;
+// The "LevelUp / Ecosystem" signature of our client sites' footers, as a PNG
+// (mail apps don't show SVG): public/email/signature.png, 480 x 106.
+const SIGNATURE = `${DASHBOARD}/email/signature.png`;
 const SUPPORT = 'contact@levelup-ecosystem.com';
 
 const C = {
@@ -121,6 +124,7 @@ ${escapeHtml(help).replace(escapeHtml(SUPPORT), `<a href="mailto:${SUPPORT}" sty
 <a href="${SITE}" style="color:${C.muted};text-decoration:none">${escapeHtml(t('emails.layout.website'))}</a> &nbsp;·&nbsp; <a href="${DASHBOARD}" style="color:${C.muted};text-decoration:none">${escapeHtml(t('emails.layout.dashboard'))}</a><br>
 ${escapeHtml(reason)}<br>© ${year} LevelUp Ecosystem
 </td></tr>
+<tr><td align="center" style="padding:22px 16px 8px"><a href="${SITE}" style="text-decoration:none"><img src="${SIGNATURE}" width="110" height="24" alt="LevelUp Ecosystem" style="display:block;border:0;margin:0 auto"></a></td></tr>
 </table></td></tr></table></body></html>`;
 
   const text = [
