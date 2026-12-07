@@ -2277,7 +2277,7 @@
           "sort_order": "Les plus petits nombres apparaissent en premier. Vous pouvez aussi utiliser les flèches de la liste.",
           "price_mode": "« À partir de » affiche le prix de départ ; « Sur devis » invite à demander un devis.",
           "price_from": "Montant en dollars US, sans décimales. Obligatoire avec « À partir de ».",
-          "recommended_plan": "Le plan conseillé pour ce type de site. Pro est offert 3 mois avec chaque site.",
+          "recommended_plan": "Le plan conseillé pour ce type de site. Pro est offert le premier mois avec chaque site.",
           "price_note_en": "Une phrase courte, montrée sous le prix."
         }
       },

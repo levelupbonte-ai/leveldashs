@@ -16,6 +16,8 @@ Not products (owner decision, 2026-12-03):
 - **Dona** is the name and face of our AI everywhere (LevelStudio, the dashboard,
   client portals). It is part of the products, never sold on its own.
 - **Black Pater, Final Stop…** are clients and showcases.
+- **Website security checks** are not offered (owner decision, 2026-12-07): no
+  review or audit of a client's site is sold or promised.
 - **Templates and portfolio projects** (Aurelia, House of Vahn, ELIKIA…) show what
   we can build.
 
@@ -58,7 +60,7 @@ Everything else serves that:
 | Website build | **from 500 USD** (event pages from 250 USD), estimated from what the client picks in "Start a project" | showcase `src/lib/site-pricing.ts` |
 | Custom systems / anything bigger | quote confirmed by the team | — |
 | Price of a portfolio project ("a site like this: from X USD", or on quote) + recommended plan | per project, set by the team | `public.showcase_projects` (price_mode, price_from, recommended_plan), edited in Case studies (dashboard and HQ) |
-| **Pro included with a website build** | the first **3 months** of Pro free, then the client picks a plan (or stays on Free) | showcase `src/lib/site-pricing.ts` (`PRO_MONTHS_INCLUDED`); applied as a 100 % Pro discount for 3 months in HQ > Billing > Discounts |
+| **Pro included with a website build** | the first **month** of Pro free, then the client picks a plan (or stays on Free) | showcase `src/lib/site-pricing.ts` (`PRO_MONTHS_INCLUDED`); applied as a 100 % Pro discount for 1 month in HQ > Billing > Discounts |
 | **Free** plan (key `free`) | 0: every new site starts here | `public.plans` |
 | **Essential** plan (key `starter`) | 39 USD / month | `public.plans` |
 | **Pro** plan (key `pro`) | 99 USD / month | `public.plans` |
@@ -79,8 +81,9 @@ Everything else serves that:
 2. "I want this site for real": the project request reaches the team.
 3. The studio shows the estimate (from 500 USD: base + each chosen feature),
    an AI explanation and the recommended plan; the team confirms the quote.
-4. A built site comes with **3 months of Pro free** (owner decision, 2026-12-06:
-   no build price plus a subscription from day one). After that the client picks
+4. A built site comes with **1 month of Pro free** (owner decision, 2026-12-07,
+   replacing the 3 months decided on 2026-12-06: no build price plus a subscription
+   from day one). After that the client picks
    Essential, Pro or Premium, or stays on Free, billed in the dashboard.
 5. Portfolio projects show their price (or "on quote") and the plan we recommend,
    so a visitor knows what a site like this costs. Projects already bought by a

@@ -2277,7 +2277,7 @@
           "sort_order": "Lower numbers appear first. You can also use the arrows in the list.",
           "price_mode": "“From” shows the starting price; “On quote” asks visitors to request a quote.",
           "price_from": "Amount in US dollars, no cents. Required with “From”.",
-          "recommended_plan": "The plan we advise for this kind of site. Pro is free for 3 months with every website.",
+          "recommended_plan": "The plan we advise for this kind of site. Pro is free for the first month with every website.",
           "price_note_en": "One short sentence shown under the price."
         }
       },
