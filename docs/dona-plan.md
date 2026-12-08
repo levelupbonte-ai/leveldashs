@@ -1,7 +1,9 @@
 # Dona: one assistant for the whole ecosystem (plan)
 
-Owner request, 2026-12-08. Status: **plan, nothing built yet**. Start after the
-public launch.
+Owner request, 2026-12-08. Status: **plan, nothing built yet**. Owner decision
+the same day (`docs/offer.md`, Direction): the priority customer is a business
+that already has a website, and **Dona is the reason to pay**, so the visitor
+Dona is part of the launch product. The public launch waits for lot 2.
 
 Dona is the name and face of LevelUp's AI. Today she exists in three separate
 places that don't look alike:
@@ -137,12 +139,12 @@ Never hard-coded in a page.
 
 | Lot | What | Where | Done when |
 | --- | --- | --- | --- |
-| 0 | **Shared Dona look**: orb, colors, chat bubble, composer as a small design kit usable by the dashboard (React) and the widget (no React) | leveldashs + levelstudio | the orb and chat look the same in both |
-| 1 | **Dona in the dashboard**: Assistant renamed Dona, new look, floating button on every page, page-aware help | leveldashs | an owner can ask Dona from any page |
-| 2 | **Test on our own sites** (levelup-ecosystem.com, Black Pater, Final Stop): visitor widget in the tag, endpoint, protections, conversations in Messages. The Black Pater member assistant takes Dona's name and look | leveldashs, app.levelup-ecosystem, blackpater, Final-Stop | 2–4 weeks of real questions; cost per conversation measured; wrong answers fixed |
-| 3 | **Dona page for clients**: site brain, look, test chat, on/off, history and stats | leveldashs (HQ view in leveldashbord) | a client sets Dona up alone in 5 minutes |
+| 0 | **One story everywhere**: showcase, pricing and onboarding say the Direction of `docs/offer.md` (existing site + Dona + dashboard first, builds second, no AI-site-builder or security claims) | app.levelup-ecosystem, leveldashs | the owner can explain LevelUp in one sentence, and every page says the same |
+| 1 | **Shared Dona look**: orb, colors, chat bubble, composer as a small design kit usable by the dashboard (React) and the widget (no React) | leveldashs + levelstudio | the orb and chat look the same in both |
+| 2 | **Visitor Dona, tested on our own sites** (levelup-ecosystem.com, Black Pater, Final Stop): widget in the tag, endpoint, protections, conversations in Messages, minimal site brain (notes + look). The Black Pater member assistant takes Dona's name and look | leveldashs, app.levelup-ecosystem, blackpater, Final-Stop | 2 weeks of real questions; cost per conversation measured; wrong answers fixed. **Public launch after this lot** |
+| 3 | **Dona in the dashboard**: Assistant renamed Dona, new look, floating button on every page, page-aware help; full Dona page (site brain, look, test chat, history, stats) | leveldashs (HQ view in leveldashbord) | a client sets Dona up alone in 5 minutes |
 | 4 | **Open to every paid plan**: amounts in `public.plans`, offer and pricing page, onboarding step "Turn on Dona", tag docs | all | a new paying client gets Dona without the team |
-| 5 | **LevelStudio around Dona** (separate plan): Dona becomes the front door of LevelStudio; site drafts stay until Dona replaces them | levelstudio | owner decision when lot 4 is live |
+| 5 | **LevelStudio = Dona's workspace**: chat + canvas kept; Dona explains LevelUp, shows visuals and action plans, creates the LevelUp account, connects the site, creates public forms with a share link; site drafts stay possible but are no longer the center | levelstudio | a visitor goes from "what is this?" to a connected site with Dona, inside LevelStudio |
 
 Each lot ships alone, behind a feature flag, with tests (tenant isolation for
 any new table) and screenshots shown to the owner before merging.

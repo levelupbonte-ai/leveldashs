@@ -1,17 +1,41 @@
 # The LevelUp offer
 
-One sentence: **LevelUp builds and runs the websites of small businesses.**
+One sentence (owner decision, 2026-12-08): **LevelUp gives a business that
+already has a website Dona and one dashboard to run it: Dona answers its
+visitors, takes bookings and brings back every message, without rebuilding the
+site.** We can also build or redo the site, but that is the second product.
+
+## Direction (owner decision, 2026-12-08)
+
+- **Priority customer: businesses that already have a website** (Wix,
+  WordPress, Shopify, Webflow, HTML). The main product is the dashboard
+  subscription with Dona, self-serve: sign up, paste one line, pay the plan.
+  No team time needed to start.
+- **Dona is the reason to pay.** A connected site alone gets statistics, SEO
+  tags and hosted forms, which Wix or Shopify already give. What they don't
+  give: an assistant on the site that knows the business, answers visitors 24/7,
+  books appointments and passes messages to the owner. So the visitor Dona
+  (`docs/dona-plan.md`) is part of the launch product, not a later extra.
+- **LevelStudio becomes Dona's workspace**: the chat + canvas interface stays
+  (the owner likes it). There Dona explains LevelUp, shows visuals and action
+  plans, helps create a LevelUp account, connect a site, and create public forms
+  with a share link. She can still draft a site, but site generation is no
+  longer the center and is no longer advertised as "the AI builds your site".
+- **The portfolio and templates** (all made by the owner) stay as proof of
+  quality for the second product, website builds.
+- **One story on the showcase**: existing site + Dona + dashboard first, website
+  builds second, developers in the footer. No security claims (see below).
 
 ## What we sell: two things, nothing else
 
 | # | Product | Price | For whom |
 | --- | --- | --- | --- |
-| 1 | **A website built by the team** | from 500 USD, once | no site yet, or a site to redo |
-| 2 | **The dashboard subscription** | Free · 39 · 99 · 199 USD / month | **any** site: the ones we built **and existing sites** (Wix, WordPress, Shopify, Webflow, HTML) connected with the LevelUp tag |
+| 1 | **The dashboard subscription, with Dona** | Free · 39 · 99 · 199 USD / month | **existing sites first** (Wix, WordPress, Shopify, Webflow, HTML) connected with the LevelUp tag, and the sites we build |
+| 2 | **A website built by the team** | from 500 USD, once | no site yet, or a site to redo |
 
 Not products (owner decision, 2026-12-03):
 
-- **LevelStudio** is the free front door (an AI draft of the site), not a second
+- **LevelStudio** is Dona's free workspace (chat + canvas, see Direction above), not a second
   business. Credits (5 USD / 50) are a convenience.
 - **Dona** is the name and face of our AI everywhere (LevelStudio, the dashboard,
   client portals). It is part of the products, never sold on its own.
