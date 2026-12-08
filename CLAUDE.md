@@ -19,6 +19,7 @@ This is the LevelUp Ecosystem client dashboard (Next.js 16 + shadcn/ui).
 - **[docs/studio-credits.md](./docs/studio-credits.md)** — LevelStudio credits: welcome credits once, Square top-ups
 - **[docs/news.md](./docs/news.md)** — Official news for client portals (Black Pater): sources, daily refresh, AI cost, member access
 - **[docs/free-sites.md](./docs/free-sites.md)** — Free sites: publish from LevelStudio on a subdomain, connected to the dashboard (phase 1)
+- **[docs/dona-plan.md](./docs/dona-plan.md)** — PLAN (not built): one Dona everywhere, dashboard + floating visitor assistant via the tag, included in plans (no add-on)
 - **[docs/site-monitor.md](./docs/site-monitor.md)** — LevelUp Bot: checks every client site every 10 min, incidents, HQ alerts, Site health page
 - **[docs/database.md](./docs/database.md)** — Supabase schema, tenant model, RLS, migrations (`supabase/migrations`)
 
