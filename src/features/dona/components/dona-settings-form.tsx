@@ -70,7 +70,8 @@ export function DonaSettingsForm() {
         welcome_fr: f.text(200),
         notes: f.text(4000, { multiline: true }),
         web_search: z.boolean(),
-        files: z.boolean()
+        files: z.boolean(),
+        booking: z.boolean()
       }),
     [f]
   );
@@ -88,7 +89,8 @@ export function DonaSettingsForm() {
       welcome_fr: current.welcome_fr ?? '',
       notes: current.notes ?? '',
       web_search: current.web_search ?? true,
-      files: current.files ?? true
+      files: current.files ?? true,
+      booking: current.booking ?? true
     },
     validators: { onSubmit: schema },
     onSubmit: async ({ value: raw }) => {
@@ -106,7 +108,8 @@ export function DonaSettingsForm() {
           welcome_fr: empty(v.welcome_fr),
           notes: empty(v.notes),
           web_search: v.web_search,
-          files: v.files
+          files: v.files,
+          booking: v.booking
         });
       } catch {
         // toast shown by the mutation
@@ -117,6 +120,7 @@ export function DonaSettingsForm() {
   const positions = DONA_POSITIONS.map((p) => ({ value: p, label: t(`positions.${p}`) }));
   const noWeb = (state.web_limit ?? 0) <= 0;
   const noFiles = (state.files_limit ?? 0) <= 0;
+  const noBooking = !state.booking_plan;
   const percent = state.limit > 0 ? Math.min(100, (state.used / state.limit) * 100) : 0;
 
   return (
@@ -269,6 +273,21 @@ export function DonaSettingsForm() {
                         : state.files_pdf
                           ? t('files.hintPdf')
                           : t('files.hintImages')
+                    }
+                  />
+                )}
+              />
+              <form.AppField
+                name='booking'
+                children={(field) => (
+                  <field.SwitchField
+                    label={t('booking.label')}
+                    description={
+                      noBooking
+                        ? t('booking.noPlan')
+                        : state.booking_feature
+                          ? t('booking.hint')
+                          : t('booking.noFeature')
                     }
                   />
                 )}

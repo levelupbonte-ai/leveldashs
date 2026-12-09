@@ -252,3 +252,24 @@ Visitors attach a photo or a PDF to a question; Gemini reads it for that one ans
 - **Widget**: paperclip only when `get_dona_public` says `files: image|all`. Photos are re-encoded to JPEG (≤1600 px, ≤1.5 MB) with `createImageBitmap` + canvas (no blob:/data: URLs, so strict-CSP sites work); PDFs ≤2.5 MB. The file is never kept in sessionStorage, only its name. The privacy line adds "don't attach ID documents".
 - **Relay**: body up to 3.6 MB only with a file; `parseVisitorFile` checks size and the file's own first bytes (JPEG/PNG/WebP/PDF; a PDF announced as an image is refused); 10 files per IP per hour; `dona_visitor_open` returns `files` (amount left included); only Gemini reads files (`DONA_WEB_MODELS`), otherwise `file_unread`; `dona_visitor_file_used` counts after the answer is saved.
 - **Privacy note**: the file goes to Google's Gemini API. If the Gemini keys are on the free tier, Google may use the content to improve its products: use paid-tier keys before turning this on for a client whose visitors may send personal documents (Black Pater).
+
+## Booking in the chat (2026-12-13)
+
+Migration `20261213100000_dona_booking.sql`; relay and widget in app.levelup-ecosystem.
+
+- Plan limit `dona_booking` (1 = on): Pro and Premium. Owner switch `dona_settings.booking`
+  (on by default). The website must also have the `bookings` feature.
+- Dona gets today's date (business time), the bookable services (slug = name) and the next 7 days
+  of slots (`settings.booking.time_slots` inside `settings.hours.weekly`, else every 30 min of the
+  hours), plus `lead_time_hours`. Time zone: `settings.timezone`, else `America/Los_Angeles`.
+- She may add `"booking": {service, date, time}` to her JSON. The relay checks it against the
+  bundle (`checkBooking`: published service, real date, today to 60 days, one of the day's slots,
+  lead time) and only then returns a card.
+- The visitor types a name and an e-mail or phone **on the card** (never sent to the AI) and
+  confirms: `op: "book"` → relay checks again → `dona_visitor_book` (relay key only, Dona on,
+  booking allowed, 3 per visitor a day) → the usual `book_appointment`, then `source = 'dona'`.
+  Status stays `pending`: the business confirms. A taken slot returns `slot_taken`.
+- The owner sees it in Bookings and a short line in Messages ("[Booking requested: …]", no
+  contact details).
+- Black Pater and Final Stop keep their old self-hosted copy of `dona.js` until they pay: recopy
+  the current file before turning Dona on.

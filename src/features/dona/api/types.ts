@@ -35,6 +35,7 @@ export interface DonaSettings {
   web_search: boolean;
   /** Owner's switch: visitors may attach images (and PDFs on Premium). */
   files: boolean;
+  booking: boolean;
 }
 
 /** dona_get_settings: settings (null before the first save) and this month's amount. */
@@ -54,6 +55,8 @@ export interface DonaState {
   files_limit: number;
   files_used: number;
   files_pdf: boolean;
+  booking_plan: boolean;
+  booking_feature: boolean;
 }
 
 export const DONA_DEFAULTS: DonaSettings = {
@@ -68,7 +71,8 @@ export const DONA_DEFAULTS: DonaSettings = {
   welcome_fr: null,
   notes: null,
   web_search: true,
-  files: true
+  files: true,
+  booking: true
 };
 
 /** The bubble's colour. */
