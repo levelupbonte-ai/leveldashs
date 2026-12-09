@@ -5342,7 +5342,8 @@
       "green": "Vert",
       "rose": "Rose",
       "amber": "Ambre",
-      "slate": "Ardoise"
+      "slate": "Ardoise",
+      "custom": "Votre couleur"
     },
     "positions": {
       "right": "En bas à droite",
@@ -5364,6 +5365,37 @@
       "description": "À quoi ressemble la bulle sur votre site."
     },
     "knows": "Dona connaît déjà vos services et prix, votre FAQ, vos avis et vos coordonnées depuis ce tableau de bord. Corrigez-les ici et Dona est corrigée aussi. Quand elle n’est pas sûre, elle propose au visiteur de vous laisser un message.",
-    "saved": "Dona enregistrée."
+    "saved": "Dona enregistrée.",
+    "look": {
+      "icon": "Icône",
+      "iconHint": "Affichée dans la bulle sur votre site.",
+      "iconWithLogo": "Votre logo est utilisé dans la bulle ; l’icône est gardée pour plus tard.",
+      "logo": "Votre logo",
+      "logoHint": "Facultatif : remplace l’icône dans la bulle. Une image carrée rend mieux.",
+      "logoAdminOnly": "Seul un administrateur de votre organisation peut ajouter un logo.",
+      "icons": {
+        "dona": "Dona (LevelUp)",
+        "chat": "Bulle",
+        "messages": "Conversation",
+        "bot": "Chatbot",
+        "robot": "Robot",
+        "sparkles": "Étincelles",
+        "wand": "Baguette magique",
+        "headset": "Casque",
+        "help": "Aide",
+        "smile": "Sourire",
+        "heart": "Cœur",
+        "star": "Étoile",
+        "bolt": "Éclair",
+        "scissors": "Ciseaux",
+        "plane": "Avion",
+        "calendar": "Calendrier",
+        "home": "Maison",
+        "bag": "Sac de courses",
+        "briefcase": "Mallette",
+        "school": "Toque de diplômé",
+        "paw": "Patte"
+      }
+    }
   }
 }
