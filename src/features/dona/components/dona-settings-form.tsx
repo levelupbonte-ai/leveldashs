@@ -5,7 +5,8 @@ import { Alert, AlertDescription } from '@/components/ui/alert';
 import { Badge } from '@/components/ui/badge';
 import { buttonVariants } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
-import { FieldGroup } from '@/components/ui/field';
+import { BrandImageInput } from '@/components/brand-image-input';
+import { Field, FieldDescription, FieldGroup, FieldLabel } from '@/components/ui/field';
 import { Icons } from '@/components/icons';
 import { LoadingButton } from '@/components/ui/loading-button';
 import { Progress } from '@/components/ui/progress';
@@ -21,17 +22,16 @@ import * as z from 'zod';
 import { useSiteScope } from '@/features/site/components/use-site-scope';
 import { donaKeys, donaQueryOptions } from '../api/queries';
 import { saveDonaSettings } from '../api/service';
-import { DONA_ACCENTS, DONA_DEFAULTS, DONA_POSITIONS, type DonaSettings } from '../api/types';
-
-/** The accent swatches (same values as the widget, public/sdk/v1/dona.js). */
-const ACCENT_HEX: Record<(typeof DONA_ACCENTS)[number], string> = {
-  violet: '#7c3aed',
-  blue: '#2563eb',
-  green: '#059669',
-  rose: '#e11d48',
-  amber: '#d97706',
-  slate: '#334155'
-};
+import {
+  DONA_ACCENTS,
+  DONA_DEFAULTS,
+  DONA_POSITIONS,
+  donaAccentHex,
+  type DonaAccent,
+  type DonaSettings
+} from '../api/types';
+import { DONA_ICONS, type DonaIcon } from '../icons';
+import { DonaAccentPicker, DonaBubble, DonaIconPicker } from './dona-look';
 
 const empty = (s: string) => (s.trim() ? s.trim() : null);
 
@@ -61,7 +61,10 @@ export function DonaSettingsForm() {
       z.object({
         enabled: z.boolean(),
         name: f.text(40),
-        accent: f.oneOf(DONA_ACCENTS),
+        accent: f.oneOf([...DONA_ACCENTS, 'custom']),
+        accent_hex: f.hexColor(),
+        icon: f.oneOf(DONA_ICONS as [DonaIcon, ...DonaIcon[]]),
+        logo_url: z.string().nullable(),
         position: f.oneOf(DONA_POSITIONS),
         welcome_en: f.text(200),
         welcome_fr: f.text(200),
@@ -74,7 +77,10 @@ export function DonaSettingsForm() {
     defaultValues: {
       enabled: current.enabled,
       name: current.name,
-      accent: current.accent,
+      accent: current.accent as DonaAccent,
+      accent_hex: current.accent_hex ?? '',
+      icon: current.icon as DonaIcon,
+      logo_url: current.logo_url,
       position: current.position,
       welcome_en: current.welcome_en ?? '',
       welcome_fr: current.welcome_fr ?? '',
@@ -88,6 +94,9 @@ export function DonaSettingsForm() {
           enabled: v.enabled,
           name: v.name.trim() || 'Dona',
           accent: v.accent,
+          accent_hex: v.accent === 'custom' ? v.accent_hex || null : null,
+          icon: v.icon,
+          logo_url: v.logo_url,
           position: v.position,
           welcome_en: empty(v.welcome_en),
           welcome_fr: empty(v.welcome_fr),
@@ -99,7 +108,6 @@ export function DonaSettingsForm() {
     }
   });
 
-  const accents = DONA_ACCENTS.map((a) => ({ value: a, label: t(`accents.${a}`) }));
   const positions = DONA_POSITIONS.map((p) => ({ value: p, label: t(`positions.${p}`) }));
   const percent = state.limit > 0 ? Math.min(100, (state.used / state.limit) * 100) : 0;
 
@@ -139,20 +147,68 @@ export function DonaSettingsForm() {
                   />
                 )}
               />
-              <div className='grid gap-4 sm:grid-cols-2'>
-                <form.AppField
-                  name='accent'
-                  children={(field) => (
-                    <field.SelectField label={t('form.accent')} options={accents} />
-                  )}
-                />
-                <form.AppField
-                  name='position'
-                  children={(field) => (
-                    <field.SelectField label={t('form.position')} options={positions} />
-                  )}
-                />
-              </div>
+              <form.Subscribe
+                selector={(s) => ({
+                  accent: s.values.accent,
+                  hex: s.values.accent_hex,
+                  icon: s.values.icon,
+                  logo: s.values.logo_url
+                })}
+                children={(look) => {
+                  const color = donaAccentHex(look.accent, look.hex);
+                  return (
+                    <>
+                      <Field>
+                        <FieldLabel>{t('form.accent')}</FieldLabel>
+                        <DonaAccentPicker
+                          accent={look.accent}
+                          hex={look.hex}
+                          disabled={!scope.canEdit}
+                          onChange={(accent, hex) => {
+                            form.setFieldValue('accent', accent);
+                            form.setFieldValue('accent_hex', hex);
+                          }}
+                        />
+                      </Field>
+                      <Field>
+                        <FieldLabel>{t('look.icon')}</FieldLabel>
+                        <FieldDescription>
+                          {look.logo ? t('look.iconWithLogo') : t('look.iconHint')}
+                        </FieldDescription>
+                        <DonaIconPicker
+                          value={look.icon}
+                          color={color}
+                          disabled={!scope.canEdit}
+                          onChange={(icon) => form.setFieldValue('icon', icon)}
+                        />
+                      </Field>
+                      <Field>
+                        {scope.canAdmin ? (
+                          <BrandImageInput
+                            value={look.logo}
+                            onChange={(url) => form.setFieldValue('logo_url', url)}
+                            folder={`orgs/${scope.organizationId}`}
+                            label={t('look.logo')}
+                            fallback={look.logo ? '' : 'D'}
+                          />
+                        ) : (
+                          <>
+                            <FieldLabel>{t('look.logo')}</FieldLabel>
+                            <FieldDescription>{t('look.logoAdminOnly')}</FieldDescription>
+                          </>
+                        )}
+                        <FieldDescription>{t('look.logoHint')}</FieldDescription>
+                      </Field>
+                    </>
+                  );
+                }}
+              />
+              <form.AppField
+                name='position'
+                children={(field) => (
+                  <field.SelectField label={t('form.position')} options={positions} />
+                )}
+              />
               <form.AppField
                 name='welcome_en'
                 children={(field) => (
@@ -258,14 +314,11 @@ export function DonaSettingsForm() {
                       {v.welcome_en.trim() || t('form.welcomeEnPlaceholder')}
                     </span>
                   </div>
-                  <span
-                    aria-hidden='true'
-                    className={`absolute bottom-3 size-11 rounded-full shadow-lg ${
-                      v.position === 'left' ? 'left-3' : 'right-3'
-                    }`}
-                    style={{
-                      background: `radial-gradient(circle at 30% 30%, #fff8, transparent 55%), ${ACCENT_HEX[v.accent as keyof typeof ACCENT_HEX] ?? ACCENT_HEX.violet}`
-                    }}
+                  <DonaBubble
+                    color={donaAccentHex(v.accent, v.accent_hex)}
+                    icon={v.icon}
+                    logo={v.logo_url}
+                    className={`absolute bottom-3 ${v.position === 'left' ? 'left-3' : 'right-3'}`}
                   />
                 </div>
               )}

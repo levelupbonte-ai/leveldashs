@@ -5342,7 +5342,8 @@
       "green": "Green",
       "rose": "Rose",
       "amber": "Amber",
-      "slate": "Slate"
+      "slate": "Slate",
+      "custom": "Your colour"
     },
     "positions": {
       "right": "Bottom right",
@@ -5364,6 +5365,37 @@
       "description": "How the bubble looks on your site."
     },
     "knows": "Dona already knows your services and prices, FAQ, reviews and contact details from this dashboard. Fix them here and Dona is fixed too. When she isn’t sure, she offers the visitor to leave you a message.",
-    "saved": "Dona saved."
+    "saved": "Dona saved.",
+    "look": {
+      "icon": "Icon",
+      "iconHint": "Shown in the bubble on your website.",
+      "iconWithLogo": "Your logo is used in the bubble; the icon is kept for later.",
+      "logo": "Your logo",
+      "logoHint": "Optional: replaces the icon in the bubble. A square image looks best.",
+      "logoAdminOnly": "Only an administrator of your organization can add a logo.",
+      "icons": {
+        "dona": "Dona (LevelUp)",
+        "chat": "Chat bubble",
+        "messages": "Conversation",
+        "bot": "Chatbot",
+        "robot": "Robot",
+        "sparkles": "Sparkles",
+        "wand": "Magic wand",
+        "headset": "Headset",
+        "help": "Help",
+        "smile": "Smile",
+        "heart": "Heart",
+        "star": "Star",
+        "bolt": "Lightning",
+        "scissors": "Scissors",
+        "plane": "Plane",
+        "calendar": "Calendar",
+        "home": "Home",
+        "bag": "Shopping bag",
+        "briefcase": "Briefcase",
+        "school": "Graduation cap",
+        "paw": "Paw"
+      }
+    }
   }
 }

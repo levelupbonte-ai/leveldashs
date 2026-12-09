@@ -215,3 +215,20 @@ any new table) and screenshots shown to the owner before merging.
   (`liftMobile: 76` above its call/book bar). Their `connect-src` allows
   `https://levelup-ecosystem.com`. **When `sdk/v1/dona.js` changes, copy it
   to these two repos too.**
+
+### Look (2026-12-10)
+
+Every plan: 6 preset colours or the client's own colour (`accent = 'custom'`,
+`accent_hex`), one of 21 icons (`dona` = LevelUp's default, plus 20 generic
+Tabler icons, MIT: no third-party brand logos such as WhatsApp or Messenger),
+or the client's logo (organization admins upload it to the `brand` bucket,
+`orgs/<org id>/<ms>.webp`; `dona_save_settings` and the widget accept only
+that URL shape). Text and icons on the colour turn white or near-black for
+contrast (`donaOnAccent`, same rule in the widget). Migration
+`20261210100000_dona_look`. The icon table lives in
+`src/features/dona/icons.ts` **and** `public/sdk/v1/dona.js` (showcase), plus
+the database check: change all three together.
+
+Black Pater and Final Stop are **off** until they pay for Dona (owner,
+2026-12-09); Black Pater's amount is held at 0 by `private.dona_allowance`
+(delete that row when it pays).
