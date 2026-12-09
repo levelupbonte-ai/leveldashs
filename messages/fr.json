@@ -5373,6 +5373,12 @@
       "noPlan": "Inclus dès le forfait Pro (photos) et avec Premium (photos et PDF).",
       "month": "Fichiers lus ce mois-ci"
     },
+    "booking": {
+      "label": "Réservation dans le chat",
+      "hint": "Dona peut proposer un créneau selon vos horaires. Le visiteur vérifie la fiche, écrit son nom et un e-mail ou un téléphone, puis confirme : le rendez-vous arrive dans Réservations, en attente, marqué « Dona ». Dona ne réserve jamais seule.",
+      "noPlan": "Inclus dès le forfait Pro.",
+      "noFeature": "Activez d’abord la réservation en ligne pour ce site."
+    },
     "web": {
       "label": "Recherche sur Internet",
       "hint": "Dona peut chercher sur Internet (Google) pour les questions générales, comme les démarches, l’actualité ou la météo, et elle affiche ses sources. Les informations de votre entreprise passent toujours en premier : elle ne cherche jamais vos prix, vos horaires ou vos services sur Internet.",

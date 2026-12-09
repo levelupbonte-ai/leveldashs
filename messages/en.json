@@ -5373,6 +5373,12 @@
       "noPlan": "Included from the Pro plan (photos) and on Premium (photos and PDFs).",
       "month": "Files read this month"
     },
+    "booking": {
+      "label": "Booking in the chat",
+      "hint": "Dona can offer a time from your hours and slots. The visitor checks the card, types their name and an e-mail or phone, and confirms: the appointment lands in Bookings as pending, marked “Dona”. Dona never books on her own.",
+      "noPlan": "Included from the Pro plan.",
+      "noFeature": "Turn on online bookings for this website first."
+    },
     "web": {
       "label": "Web search",
       "hint": "Dona may search the web (Google) for general questions, like rules, news or weather, and shows her sources. Your business's information always comes first: she never searches the web for your prices, hours or services.",
