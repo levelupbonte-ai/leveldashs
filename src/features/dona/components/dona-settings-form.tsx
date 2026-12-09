@@ -69,7 +69,8 @@ export function DonaSettingsForm() {
         welcome_en: f.text(200),
         welcome_fr: f.text(200),
         notes: f.text(4000, { multiline: true }),
-        web_search: z.boolean()
+        web_search: z.boolean(),
+        files: z.boolean()
       }),
     [f]
   );
@@ -86,7 +87,8 @@ export function DonaSettingsForm() {
       welcome_en: current.welcome_en ?? '',
       welcome_fr: current.welcome_fr ?? '',
       notes: current.notes ?? '',
-      web_search: current.web_search ?? true
+      web_search: current.web_search ?? true,
+      files: current.files ?? true
     },
     validators: { onSubmit: schema },
     onSubmit: async ({ value: raw }) => {
@@ -103,7 +105,8 @@ export function DonaSettingsForm() {
           welcome_en: empty(v.welcome_en),
           welcome_fr: empty(v.welcome_fr),
           notes: empty(v.notes),
-          web_search: v.web_search
+          web_search: v.web_search,
+          files: v.files
         });
       } catch {
         // toast shown by the mutation
@@ -113,6 +116,7 @@ export function DonaSettingsForm() {
 
   const positions = DONA_POSITIONS.map((p) => ({ value: p, label: t(`positions.${p}`) }));
   const noWeb = (state.web_limit ?? 0) <= 0;
+  const noFiles = (state.files_limit ?? 0) <= 0;
   const percent = state.limit > 0 ? Math.min(100, (state.used / state.limit) * 100) : 0;
 
   return (
@@ -254,6 +258,21 @@ export function DonaSettingsForm() {
                   />
                 )}
               />
+              <form.AppField
+                name='files'
+                children={(field) => (
+                  <field.SwitchField
+                    label={t('files.label')}
+                    description={
+                      noFiles
+                        ? t('files.noPlan')
+                        : state.files_pdf
+                          ? t('files.hintPdf')
+                          : t('files.hintImages')
+                    }
+                  />
+                )}
+              />
             </FieldGroup>
             <form.Subscribe
               selector={(s) => s.isSubmitting}
@@ -297,6 +316,14 @@ export function DonaSettingsForm() {
                 <span className='text-muted-foreground'>{t('web.month')}</span>
                 <span className='font-medium tabular-nums'>
                   {t('status.used', { used: state.web_used, limit: state.web_limit })}
+                </span>
+              </div>
+            )}
+            {noFiles ? null : (
+              <div className='flex items-baseline justify-between text-sm'>
+                <span className='text-muted-foreground'>{t('files.month')}</span>
+                <span className='font-medium tabular-nums'>
+                  {t('status.used', { used: state.files_used, limit: state.files_limit })}
                 </span>
               </div>
             )}

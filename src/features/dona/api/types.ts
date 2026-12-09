@@ -33,6 +33,8 @@ export interface DonaSettings {
   notes: string | null;
   /** Owner's switch: Dona may search the web when the plan allows it. */
   web_search: boolean;
+  /** Owner's switch: visitors may attach images (and PDFs on Premium). */
+  files: boolean;
 }
 
 /** dona_get_settings: settings (null before the first save) and this month's amount. */
@@ -48,6 +50,10 @@ export interface DonaState {
   /** Answers with a web search this month (plan: 0 below Pro). */
   web_limit: number;
   web_used: number;
+  /** Files Dona may read this month (plan: 0 below Pro), and PDFs too (Premium). */
+  files_limit: number;
+  files_used: number;
+  files_pdf: boolean;
 }
 
 export const DONA_DEFAULTS: DonaSettings = {
@@ -61,7 +67,8 @@ export const DONA_DEFAULTS: DonaSettings = {
   welcome_en: null,
   welcome_fr: null,
   notes: null,
-  web_search: true
+  web_search: true,
+  files: true
 };
 
 /** The bubble's colour. */

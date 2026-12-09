@@ -5366,6 +5366,13 @@
     },
     "knows": "Dona already knows your services and prices, FAQ, reviews and contact details from this dashboard. Fix them here and Dona is fixed too. When she isn’t sure, she offers the visitor to leave you a message.",
     "saved": "Dona saved.",
+    "files": {
+      "label": "Files from visitors",
+      "hintImages": "Visitors may send Dona a photo (for example the haircut they want) and she answers about it. Files are read for the answer and never kept: only the file name shows in Messages. PDFs are included on Premium.",
+      "hintPdf": "Visitors may send Dona a photo or a PDF (2.5 MB at most) and she answers about it. Files are read for the answer and never kept: only the file name shows in Messages.",
+      "noPlan": "Included from the Pro plan (photos) and on Premium (photos and PDFs).",
+      "month": "Files read this month"
+    },
     "web": {
       "label": "Web search",
       "hint": "Dona may search the web (Google) for general questions, like rules, news or weather, and shows her sources. Your business's information always comes first: she never searches the web for your prices, hours or services.",
