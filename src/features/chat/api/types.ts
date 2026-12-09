@@ -4,7 +4,8 @@ import type { OrgRole } from '@/lib/auth/types';
 export type ConversationKind = 'team' | 'direct' | 'visitor';
 
 /** message: member message; note: internal staff note (visitor conversations); visitor: sent from the website. */
-export type MessageKind = 'message' | 'note' | 'visitor';
+/** `dona`: an answer of the visitor Dona on the website (docs/dona-plan.md). */
+export type MessageKind = 'message' | 'note' | 'visitor' | 'dona';
 
 export type VisitorStatus = 'open' | 'resolved' | 'archived';
 

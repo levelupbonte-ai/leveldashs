@@ -1,0 +1,198 @@
+# Dona: one assistant for the whole ecosystem (plan)
+
+Owner request, 2026-12-08. Status: **lot 2 built on 2026-12-09** (visitor
+Dona: migration `20261209100000_dona_visitor`, dashboard page
+`/dashboard/site/dona`, showcase `public/sdk/v1/dona.js` + `/api/v1/dona`;
+see *Lot 2 as built* at the end). Lots 1, 3, 4, 5 not started. Owner decision
+the same day (`docs/offer.md`, Direction): the priority customer is a business
+that already has a website, and **Dona is the reason to pay**, so the visitor
+Dona is part of the launch product. The public launch waits for lot 2.
+
+Dona is the name and face of LevelUp's AI. Today she exists in three separate
+places that don't look alike:
+
+| Where | Today | Code |
+| --- | --- | --- |
+| LevelStudio | Dona's chat (orb, chat shell, composer), builds site drafts | `levelstudio/src/dona/*` |
+| Client dashboard | "Assistant" page: reads the site, proposes actions as Authorize / Decline cards, opens support tickets | `src/features/assistant`, `/dashboard/site/assistant`, `/api/assistant` |
+| Black Pater portal | Member assistant with Google Search grounding, member dossier, owner notes | `/api/portal/assistant` |
+
+Shared already: the LevelUp brain (`ai_brain`, `src/lib/ai/brain.ts`, scopes
+`all / studio / dashboard / portal`), the AI router and key rotation
+(`src/lib/ai/router.ts`, `src/lib/ai/gemini.ts`), prompt-injection and secret
+filters (`src/lib/validation/prompt.ts`), usage counting (`ai_usage`,
+`assistant_consume`, plan limit `assistant_requests_month`).
+
+The goal: **one Dona, one look, everywhere**, including a floating Dona on our
+clients' own websites that answers their visitors.
+
+## 1. Rules (decided before anything is built)
+
+1. **No new subscription, no add-on.** Dona is included in the plans that
+   already exist (`docs/offer.md`: Free, Essential 39, Pro 99, Premium 199). Each
+   plan gives a monthly amount of Dona; a bigger plan gives more. Nothing is
+   sold "on the side". The offer stays: a site built by the team + the dashboard
+   subscription.
+2. **When the monthly amount runs out, the site never breaks.** The visitor
+   Dona becomes a plain "leave us a message" form (the message still reaches
+   Messages) and the owner sees "Dona is resting until <date>, or switch to Pro".
+3. **One Dona, not a catalog of assistants.** A client can adjust her (shown
+   name, color, welcome line, tone, what she knows), inside fixed limits so she
+   always looks like LevelUp quality. A small "by LevelUp" mark stays.
+4. **She only says what is true.** Visitor answers come only from the site's
+   data in the dashboard (services, prices, hours, FAQ, announcements, team,
+   reviews) and from the client's brain notes. When she doesn't know, she says
+   so and offers to pass the question to the team. Never invented prices, hours
+   or promises.
+5. **Visitor actions are small and safe**: book an appointment, join the
+   waitlist, leave a message. Nothing that changes the site, moves money, or
+   shows another customer's data. Owner-side actions keep the existing
+   Authorize / Decline cards.
+6. **Security as for every public write** (`docs/handoff.md` §2): allowed
+   origins only, rate limits, no secret in the browser, the lockdown switches
+   also stop Dona.
+
+## 2. The two faces
+
+### Dona for the owner (dashboard)
+
+- The current Assistant becomes **Dona**, with the LevelStudio look (orb,
+  chat shell, composer, streaming text) ported to the dashboard's shadcn
+  components.
+- A **floating Dona button on every dashboard page** (not only
+  `/dashboard/site/assistant`), opening a side panel. She knows which page the
+  owner is on ("how do I add a service?" → she explains and proposes the card).
+- Same tools and guards as today: RLS as the signed-in user, no customer
+  personal data sent to the AI, changes only after Authorize.
+- Free plan: the button shows what Dona does and "Available from Essential".
+- Counts against `assistant_requests_month` (Essential 200, Pro 600, Premium
+  1,500 today).
+
+### Dona for visitors (the client's website)
+
+- Loaded by the **LevelUp tag** (`levelup.js`), off by default; the owner turns
+  her on in the dashboard. No second script to paste.
+- Shown as the same floating orb in a corner, in a **Shadow DOM** so the site's
+  CSS can't break her and she can't break the site. Light (target under 40 KB,
+  no React in the visitor's page), loaded only after the page is ready, so the
+  site stays fast.
+- English and French at first (visitor's browser language).
+- Each conversation is saved as a **visitor conversation in Messages**
+  (`chat_conversations.kind = 'visitor'`), with Dona's replies marked as Dona, so
+  the owner reads what was asked and can take over.
+
+## 3. Dona's brain (two levels)
+
+| Level | Written by | Where | Exists? |
+| --- | --- | --- | --- |
+| LevelUp brain | the LevelUp team | dashboard AI brain page (HQ later) | yes (`ai_brain`) |
+| Site brain | the client | new **Dona** page in the client dashboard | to build |
+
+The site brain:
+
+- **What she knows on her own**, shown read-only so the owner can check it:
+  services and prices, hours, FAQ, announcements, team, address and contact,
+  pulled live from the dashboard data. Fix the data, and Dona is fixed.
+- **Notes**: things to know ("parking behind the shop", "no walk-ins on
+  Sunday"), things never to say, when to pass to a human. Same safety text as
+  the AI brain page: never put a password or private information here.
+- **Look**: shown name (default "Dona"), accent color (from a set of
+  palettes), welcome line, position (left / right), pages where she is hidden.
+- **Test her**: a preview chat in the dashboard before turning her on.
+- Order in the prompt: safety rules → LevelUp brain → site brain → site data →
+  conversation. The site brain can never override safety or the LevelUp brain.
+
+## 4. Visitor endpoint and protections
+
+- `POST https://dashboard.levelup-ecosystem.com/api/dona/visitor` (the AI keys
+  already live on the dashboard project). CORS only for the website's
+  `allowed_origins`.
+- Database function `dona_visitor_turn(p_website_id, p_visitor, …)`
+  (`SECURITY DEFINER`, `search_path = ''`): live website, plan allows Dona,
+  Dona turned on, origin allowed, monthly amount left, lockdown not active;
+  returns only the public site data she may use.
+- Limits: per visitor (hashed IP + random visitor id in `sessionStorage`, no
+  cookie): 20 messages per conversation, 3 conversations per hour; per site per
+  hour; message length 1,000 characters. Cloudflare Turnstile once a visitor
+  looks automated (`TURNSTILE_SECRET_KEY` exists already).
+- Existing filters on every turn: `looksLikeInjection`, `leaksInstructions`,
+  `redactSecrets`, no HTML in or out.
+- A global "pause visitor Dona" switch for HQ (cost or abuse), plus the
+  security watch counting Dona floods like other visitor writes.
+- `ai_usage` gets a `dona_visitor` feature; HQ > AI usage shows calls and cost
+  per client.
+
+## 5. Amounts per plan (to confirm after the test)
+
+Counted in **conversations** per month (easier for a client than messages).
+Starting guess, to replace with real costs measured in lot 2:
+
+| Plan | Dona for the owner | Dona for visitors |
+| --- | --- | --- |
+| Free | no (preview only) | no |
+| Essential | 200 requests | 100 conversations |
+| Pro | 600 requests | 500 conversations |
+| Premium | 1,500 requests | 2,000 conversations |
+
+Stored as plan limits (`dona_visitor_conversations_month`) in `public.plans`,
+written in `docs/offer.md`, shown on the pricing page from `levelup_offer()`.
+Never hard-coded in a page.
+
+## 6. Lots
+
+| Lot | What | Where | Done when |
+| --- | --- | --- | --- |
+| 0 | **One story everywhere**: showcase, pricing and onboarding say the Direction of `docs/offer.md` (existing site + Dona + dashboard first, builds second, no AI-site-builder or security claims) | app.levelup-ecosystem, leveldashs | the owner can explain LevelUp in one sentence, and every page says the same |
+| 1 | **Shared Dona look**: orb, colors, chat bubble, composer as a small design kit usable by the dashboard (React) and the widget (no React) | leveldashs + levelstudio | the orb and chat look the same in both |
+| 2 | **Visitor Dona, tested on our own sites** (levelup-ecosystem.com, Black Pater, Final Stop): widget in the tag, endpoint, protections, conversations in Messages, minimal site brain (notes + look). The Black Pater member assistant takes Dona's name and look | leveldashs, app.levelup-ecosystem, blackpater, Final-Stop | 2 weeks of real questions; cost per conversation measured; wrong answers fixed. **Public launch after this lot** |
+| 3 | **Dona in the dashboard**: Assistant renamed Dona, new look, floating button on every page, page-aware help; full Dona page (site brain, look, test chat, history, stats) | leveldashs (HQ view in leveldashbord) | a client sets Dona up alone in 5 minutes |
+| 4 | **Open to every paid plan**: amounts in `public.plans`, offer and pricing page, onboarding step "Turn on Dona", tag docs | all | a new paying client gets Dona without the team |
+| 5 | **LevelStudio = Dona's workspace**: chat + canvas kept; Dona explains LevelUp, shows visuals and action plans, creates the LevelUp account, connects the site, creates public forms with a share link; site drafts stay possible but are no longer the center | levelstudio | a visitor goes from "what is this?" to a connected site with Dona, inside LevelStudio |
+
+Each lot ships alone, behind a feature flag, with tests (tenant isolation for
+any new table) and screenshots shown to the owner before merging.
+
+## 7. Open questions for the owner
+
+1. The amounts in §5, once lot 2 gives the real cost.
+2. Can a client change the shown name ("Sofia from Final Stop") or only the
+   look? Recommended: yes to the name, with "by LevelUp" kept small.
+3. Does the Free plan get a taste (for example 20 visitor conversations) to
+   make people upgrade, or nothing?
+
+## 8. Lot 2 as built (2026-12-09)
+
+- **Database** (`20261209100000_dona_visitor.sql`): `public.dona_settings`
+  (one row per website: on/off, name, color, corner, welcome lines, owner
+  notes; members read with RLS, editors write with `dona_save_settings`),
+  `dona_get_settings`; plan limit `dona_visitor_conversations_month`;
+  `private.dona_allowance` (LevelUp's per-site amount, wins over the plan),
+  `private.dona_switch` (pause every visitor Dona), `private.dona_relay_keys`,
+  `private.dona_conversations` (quota, 20 turns per conversation, 3 new
+  conversations per visitor per hour). `chat_messages.kind` gains `dona`.
+- **Public**: `get_dona_public(site)` returns the look only when Dona may
+  talk (site live, owner switch on, amount > 0, no pause, no lockdown).
+- **Relay RPCs** (`dona_visitor_open`, `dona_visitor_record`,
+  `dona_visitor_contact`) require the relay key: only the showcase server
+  (`DONA_RELAY_KEY`, Vercel, Sensitive) can write Dona's answers or spend a
+  site's amount. Without the key, the tag never shows Dona.
+- **Showcase**: `/api/v1/dona` (IP and site windows, bundle cached 60 s, AI
+  task `assistant`), `src/lib/dona-visitor.ts` (rules, knowledge, parsing;
+  tests in `scripts/tests/dona-visitor.test.mjs`), `public/sdk/v1/dona.js`
+  (22 KB, no dependency), tag 1.6.0 loads it.
+- **Dashboard**: page *Dona on your site* (settings, preview, monthly usage);
+  Messages shows Dona's answers with an "AI assistant" badge. Staff still
+  answer visitors by e-mail (the visitor leaves it through "Leave a message").
+- **Not in lot 2**: booking from the chat (Dona explains how to book), HQ
+  view of the pause and allowances (SQL for now), Turnstile, Black Pater
+  member assistant renamed.
+
+### Turning it on (owner, once)
+
+1. Supabase SQL editor: `select private.dona_relay_key_new();` → copy the key.
+2. Vercel, project of levelup-ecosystem.com: add `DONA_RELAY_KEY` (Sensitive,
+   Production) with that key, then redeploy.
+3. For a test site on the Free plan (Final Stop):
+   `insert into private.dona_allowance (website_id, conversations_month, note)
+   values ('ws_d5e600b7dc2ec9a9', 100, 'lot 2 test');`
+4. Dashboard → Dona on your site → turn her on.

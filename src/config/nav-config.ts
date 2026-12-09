@@ -191,6 +191,15 @@ export const navGroups: NavGroup[] = [
         ]
       },
       {
+        // The visitor Dona on the client's own website (shown by the tag).
+        title: 'dona',
+        url: '/dashboard/site/dona',
+        icon: 'chat',
+        isActive: false,
+        items: [],
+        access: { requireWebsite: true }
+      },
+      {
         title: 'assistant',
         url: '/dashboard/site/assistant',
         icon: 'starMark',

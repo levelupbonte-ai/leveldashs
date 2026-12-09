@@ -1,0 +1,28 @@
+import type { SupabaseClient } from '@supabase/supabase-js';
+import { AppError } from '@/lib/errors';
+import { rpc } from '@/lib/supabase/rpc-error';
+import type { DonaSettings, DonaState } from './types';
+
+export async function getDonaState(db: SupabaseClient, websiteId: string): Promise<DonaState> {
+  return rpc<DonaState>(db.rpc('dona_get_settings', { p_website_id: websiteId }));
+}
+
+export async function saveDonaSettings(
+  db: SupabaseClient,
+  websiteId: string,
+  s: DonaSettings
+): Promise<DonaState> {
+  const { data, error } = await db.rpc('dona_save_settings', {
+    p_website_id: websiteId,
+    p_enabled: s.enabled,
+    p_name: s.name,
+    p_accent: s.accent,
+    p_position: s.position,
+    p_welcome_en: s.welcome_en,
+    p_welcome_fr: s.welcome_fr,
+    p_notes: s.notes
+  });
+  // Turning Dona on without a monthly amount (Free plan).
+  if (error?.code === 'PT402') throw new AppError('planLimitReached', { cause: error });
+  return rpc<DonaState>(Promise.resolve({ data, error }));
+}
