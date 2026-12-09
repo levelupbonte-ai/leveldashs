@@ -1,6 +1,9 @@
 # Dona: one assistant for the whole ecosystem (plan)
 
-Owner request, 2026-12-08. Status: **plan, nothing built yet**. Owner decision
+Owner request, 2026-12-08. Status: **lot 2 built on 2026-12-09** (visitor
+Dona: migration `20261209100000_dona_visitor`, dashboard page
+`/dashboard/site/dona`, showcase `public/sdk/v1/dona.js` + `/api/v1/dona`;
+see *Lot 2 as built* at the end). Lots 1, 3, 4, 5 not started. Owner decision
 the same day (`docs/offer.md`, Direction): the priority customer is a business
 that already has a website, and **Dona is the reason to pay**, so the visitor
 Dona is part of the launch product. The public launch waits for lot 2.
@@ -156,3 +159,40 @@ any new table) and screenshots shown to the owner before merging.
    look? Recommended: yes to the name, with "by LevelUp" kept small.
 3. Does the Free plan get a taste (for example 20 visitor conversations) to
    make people upgrade, or nothing?
+
+## 8. Lot 2 as built (2026-12-09)
+
+- **Database** (`20261209100000_dona_visitor.sql`): `public.dona_settings`
+  (one row per website: on/off, name, color, corner, welcome lines, owner
+  notes; members read with RLS, editors write with `dona_save_settings`),
+  `dona_get_settings`; plan limit `dona_visitor_conversations_month`;
+  `private.dona_allowance` (LevelUp's per-site amount, wins over the plan),
+  `private.dona_switch` (pause every visitor Dona), `private.dona_relay_keys`,
+  `private.dona_conversations` (quota, 20 turns per conversation, 3 new
+  conversations per visitor per hour). `chat_messages.kind` gains `dona`.
+- **Public**: `get_dona_public(site)` returns the look only when Dona may
+  talk (site live, owner switch on, amount > 0, no pause, no lockdown).
+- **Relay RPCs** (`dona_visitor_open`, `dona_visitor_record`,
+  `dona_visitor_contact`) require the relay key: only the showcase server
+  (`DONA_RELAY_KEY`, Vercel, Sensitive) can write Dona's answers or spend a
+  site's amount. Without the key, the tag never shows Dona.
+- **Showcase**: `/api/v1/dona` (IP and site windows, bundle cached 60 s, AI
+  task `assistant`), `src/lib/dona-visitor.ts` (rules, knowledge, parsing;
+  tests in `scripts/tests/dona-visitor.test.mjs`), `public/sdk/v1/dona.js`
+  (22 KB, no dependency), tag 1.6.0 loads it.
+- **Dashboard**: page *Dona on your site* (settings, preview, monthly usage);
+  Messages shows Dona's answers with an "AI assistant" badge. Staff still
+  answer visitors by e-mail (the visitor leaves it through "Leave a message").
+- **Not in lot 2**: booking from the chat (Dona explains how to book), HQ
+  view of the pause and allowances (SQL for now), Turnstile, Black Pater
+  member assistant renamed.
+
+### Turning it on (owner, once)
+
+1. Supabase SQL editor: `select private.dona_relay_key_new();` → copy the key.
+2. Vercel, project of levelup-ecosystem.com: add `DONA_RELAY_KEY` (Sensitive,
+   Production) with that key, then redeploy.
+3. For a test site on the Free plan (Final Stop):
+   `insert into private.dona_allowance (website_id, conversations_month, note)
+   values ('ws_d5e600b7dc2ec9a9', 100, 'lot 2 test');`
+4. Dashboard → Dona on your site → turn her on.

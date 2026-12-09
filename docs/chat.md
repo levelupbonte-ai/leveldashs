@@ -22,7 +22,7 @@ Migrations `20261025100000_chat_schema.sql`, `20261025100100_chat_member_rpcs.sq
 | --- | --- |
 | `chat_conversations` | `organization_id`, `kind` (`team` / `direct` / `visitor`), `title`, `direct_key` (the two user ids, sorted), `website_id` (visitor), `created_by`, `last_message_at`, `resolved_at`, `archived_at`, `source_submission_id` |
 | `chat_participants` | per user: `last_read_at`, `muted`, `role` (`member` / `staff`). Direct rows are created when the conversation opens; team and visitor rows on first read |
-| `chat_messages` | `conversation_id`, `organization_id`, `kind` (`message` / `note` / `visitor`), `sender_user_id` (null for visitors) or `sender_label`, `body_ciphertext`, `reply_to`, `client_id` (idempotent retries), `created_at`, `edited_at`, `deleted_at` |
+| `chat_messages` | `conversation_id`, `organization_id`, `kind` (`message` / `note` / `visitor` / `dona`: an answer of the visitor Dona, see dona-plan.md), `sender_user_id` (null for visitors and Dona) or `sender_label`, `body_ciphertext`, `reply_to`, `client_id` (idempotent retries), `created_at`, `edited_at`, `deleted_at` |
 | `chat_visitors` | visitor name, e-mail, phone of a visitor conversation (no client access: RPCs only) |
 
 ## Security

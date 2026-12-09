@@ -126,7 +126,8 @@
       "campaigns": "Campaigns",
       "promoCodes": "Promo codes",
       "siteConfig": "Remote settings",
-      "health": "Site health"
+      "health": "Site health",
+      "dona": "Dona on your site"
     }
   },
   "admin": {
@@ -3815,7 +3816,8 @@
       "note": "Internal note",
       "visitor": "Visitor",
       "replyDeleted": "Original message deleted",
-      "at": "{name}, {time}"
+      "at": "{name}, {time}",
+      "dona": "AI assistant"
     },
     "composer": {
       "label": "Write a message",
@@ -5309,5 +5311,59 @@
     "description": "Your site starts on the free plan: statistics and messages. Activate {plan} to use everything it includes.",
     "activate": "Activate {plan}",
     "later": "Later"
+  },
+  "dona": {
+    "page": {
+      "title": "Dona on your website",
+      "description": "Dona answers your visitors 24/7 from your own information, and every conversation lands in Messages."
+    },
+    "form": {
+      "title": "Your Dona",
+      "description": "Turn her on, give her your look and tell her what to know. Changes show on your site within a few minutes.",
+      "enabled": "Show Dona on my website",
+      "enabledHint": "She appears as a small bubble in a corner of every page that has the LevelUp tag.",
+      "enabledNoPlan": "Dona comes with the Essential, Pro and Premium plans.",
+      "name": "Name shown to visitors",
+      "nameHint": "Dona by default. You can give her your own name, for example “Sofia from Final Stop”.",
+      "accent": "Color",
+      "position": "Corner",
+      "welcomeEn": "Welcome line (English)",
+      "welcomeEnPlaceholder": "Hi! Ask me about our services, prices or hours.",
+      "welcomeFr": "Welcome line (French)",
+      "welcomeFrPlaceholder": "Bonjour ! Posez-moi vos questions sur nos services, prix ou horaires.",
+      "notes": "What Dona should know",
+      "notesPlaceholder": "Parking is behind the shop.\nNo walk-ins on Sundays.\nNever promise a discount: send those questions to us.",
+      "notesHint": "Extra facts and rules, in plain words. Visitors never see this text. Never write a password or private information here.",
+      "save": "Save"
+    },
+    "accents": {
+      "violet": "Violet",
+      "blue": "Blue",
+      "green": "Green",
+      "rose": "Rose",
+      "amber": "Amber",
+      "slate": "Slate"
+    },
+    "positions": {
+      "right": "Bottom right",
+      "left": "Bottom left"
+    },
+    "status": {
+      "title": "Status",
+      "live": "On",
+      "off": "Off",
+      "liveHint": "Dona is answering on your website.",
+      "offHint": "Dona is not shown on your website.",
+      "paused": "LevelUp has paused Dona for a moment. Visitors can still leave you a message.",
+      "month": "Conversations this month",
+      "used": "{used} / {limit}",
+      "upgrade": "See the plans"
+    },
+    "preview": {
+      "title": "Preview",
+      "description": "How the bubble looks on your site."
+    },
+    "knows": "Dona already knows your services and prices, FAQ, reviews and contact details from this dashboard. Fix them here and Dona is fixed too. When she isn’t sure, she offers the visitor to leave you a message.",
+    "saved": "Dona saved."
   }
 }

@@ -89,6 +89,7 @@ Everything else serves that:
 | **Essential** plan (key `starter`) | 39 USD / month | `public.plans` |
 | **Pro** plan (key `pro`) | 99 USD / month | `public.plans` |
 | **Premium** plan (key `business`) | 199 USD / month | `public.plans` |
+| **Dona on the client's site** (visitor conversations per month, included, never an add-on) | Free 0, Essential 100, Pro 500, Premium 2,000 (starting amounts, to confirm after the lot 2 test) | `public.plans.limits.dona_visitor_conversations_month` (migration `20261209100000`); a per-site allowance in `private.dona_allowance` wins |
 
 - Monthly plans are read from `public.plans` everywhere: the dashboard billing
   page, invoices and the public pricing page (`public.levelup_offer()`, which

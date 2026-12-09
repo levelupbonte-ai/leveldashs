@@ -54,7 +54,9 @@ export function MessageGroupView({
               'rounded-xl text-[0.7rem] font-medium',
               first.kind === 'visitor'
                 ? 'bg-muted text-foreground/70'
-                : 'bg-primary/15 text-primary'
+                : first.kind === 'dona'
+                  ? 'bg-violet-500/15 text-violet-700 dark:text-violet-300'
+                  : 'bg-primary/15 text-primary'
             )}
           >
             {initials(first.sender_name)}
@@ -81,6 +83,10 @@ export function MessageGroupView({
           ) : first.kind === 'visitor' ? (
             <span className='bg-muted rounded-full px-1.5 py-px text-[0.6rem] font-semibold'>
               {t('visitor')}
+            </span>
+          ) : first.kind === 'dona' ? (
+            <span className='rounded-full bg-violet-500/15 px-1.5 py-px text-[0.6rem] font-semibold text-violet-700 dark:text-violet-300'>
+              {t('dona')}
             </span>
           ) : null}
           <time dateTime={first.created_at} suppressHydrationWarning>

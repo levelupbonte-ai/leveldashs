@@ -126,7 +126,8 @@
       "campaigns": "Campagnes",
       "promoCodes": "Codes promo",
       "siteConfig": "Réglages à distance",
-      "health": "Santé du site"
+      "health": "Santé du site",
+      "dona": "Dona sur votre site"
     }
   },
   "admin": {
@@ -3815,7 +3816,8 @@
       "note": "Note interne",
       "visitor": "Visiteur",
       "replyDeleted": "Message d’origine supprimé",
-      "at": "{name}, {time}"
+      "at": "{name}, {time}",
+      "dona": "Assistante IA"
     },
     "composer": {
       "label": "Écrire un message",
@@ -5309,5 +5311,59 @@
     "description": "Votre site démarre avec le plan gratuit : statistiques et messages. Activez {plan} pour utiliser tout ce qu’il inclut.",
     "activate": "Activer {plan}",
     "later": "Plus tard"
+  },
+  "dona": {
+    "page": {
+      "title": "Dona sur votre site",
+      "description": "Dona répond à vos visiteurs 24h/24 à partir de vos propres informations, et chaque conversation arrive dans Messages."
+    },
+    "form": {
+      "title": "Votre Dona",
+      "description": "Allumez-la, donnez-lui votre style et dites-lui ce qu’elle doit savoir. Les changements apparaissent sur votre site en quelques minutes.",
+      "enabled": "Afficher Dona sur mon site",
+      "enabledHint": "Elle apparaît comme une petite bulle dans un coin de chaque page qui a la balise LevelUp.",
+      "enabledNoPlan": "Dona est incluse dans les forfaits Essentiel, Pro et Premium.",
+      "name": "Nom affiché aux visiteurs",
+      "nameHint": "Dona par défaut. Vous pouvez lui donner votre propre nom, par exemple « Sofia de Final Stop ».",
+      "accent": "Couleur",
+      "position": "Coin",
+      "welcomeEn": "Phrase d’accueil (anglais)",
+      "welcomeEnPlaceholder": "Hi! Ask me about our services, prices or hours.",
+      "welcomeFr": "Phrase d’accueil (français)",
+      "welcomeFrPlaceholder": "Bonjour ! Posez-moi vos questions sur nos services, prix ou horaires.",
+      "notes": "Ce que Dona doit savoir",
+      "notesPlaceholder": "Le stationnement est derrière la boutique.\nPas de clients sans rendez-vous le dimanche.\nNe jamais promettre de rabais : renvoyer ces questions vers nous.",
+      "notesHint": "Des faits et des règles en plus, avec des mots simples. Les visiteurs ne voient jamais ce texte. N’y écrivez jamais de mot de passe ni d’information privée.",
+      "save": "Enregistrer"
+    },
+    "accents": {
+      "violet": "Violet",
+      "blue": "Bleu",
+      "green": "Vert",
+      "rose": "Rose",
+      "amber": "Ambre",
+      "slate": "Ardoise"
+    },
+    "positions": {
+      "right": "En bas à droite",
+      "left": "En bas à gauche"
+    },
+    "status": {
+      "title": "État",
+      "live": "Allumée",
+      "off": "Éteinte",
+      "liveHint": "Dona répond sur votre site.",
+      "offHint": "Dona n’est pas affichée sur votre site.",
+      "paused": "LevelUp a mis Dona en pause un moment. Les visiteurs peuvent toujours vous laisser un message.",
+      "month": "Conversations ce mois-ci",
+      "used": "{used} / {limit}",
+      "upgrade": "Voir les forfaits"
+    },
+    "preview": {
+      "title": "Aperçu",
+      "description": "À quoi ressemble la bulle sur votre site."
+    },
+    "knows": "Dona connaît déjà vos services et prix, votre FAQ, vos avis et vos coordonnées depuis ce tableau de bord. Corrigez-les ici et Dona est corrigée aussi. Quand elle n’est pas sûre, elle propose au visiteur de vous laisser un message.",
+    "saved": "Dona enregistrée."
   }
 }

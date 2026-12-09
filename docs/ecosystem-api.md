@@ -71,6 +71,15 @@ document.addEventListener('levelup:ready', (e) => console.log(e.detail));
   `<div data-lu-campaign="name"></div>`. Text only, https links, schedule and
   pages set in the dashboard; daily view / click / close totals. Turn them off
   with `data-campaigns="off"`.
+- **Dona** (dashboard → Dona on your site): when the owner turns her on, the
+  `site` bundle carries `dona` (name, color, corner, welcome lines) and the
+  tag (1.6.0+) loads `/sdk/v1/dona.js` after the page: a floating chat in a
+  closed Shadow DOM that answers visitors from the site's public data and the
+  owner's notes. It calls `POST /api/v1/dona` (`op: "ask"` or `"contact"`);
+  that route relays to `dona_visitor_open` / `dona_visitor_record` /
+  `dona_visitor_contact`, which only accept the server's `DONA_RELAY_KEY`.
+  Every question and answer is saved in the client's Messages. Never shown
+  with `data-dona="off"` (levelup-ecosystem.com has its own Dona).
 - **Remote settings** (dashboard → Marketing → Remote settings): public values
   the site reads with `await LevelUp.config('launch.ends_at')` (or `config` in
   the site bundle on a server). Never a secret.
