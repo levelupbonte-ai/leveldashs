@@ -1,6 +1,6 @@
 # Dona: one assistant for the whole ecosystem (plan)
 
-Owner request, 2026-12-08. Status: **lot 2 built on 2026-12-09** (visitor
+Owner request, 2026-12-08. Status: **lot 2 built and live on 2026-12-09** (Final Stop on, Black Pater waits for its content) (visitor
 Dona: migration `20261209100000_dona_visitor`, dashboard page
 `/dashboard/site/dona`, showcase `public/sdk/v1/dona.js` + `/api/v1/dona`;
 see *Lot 2 as built* at the end). Lots 1, 3, 4, 5 not started. Owner decision
@@ -196,3 +196,22 @@ any new table) and screenshots shown to the owner before merging.
    `insert into private.dona_allowance (website_id, conversations_month, note)
    values ('ws_d5e600b7dc2ec9a9', 100, 'lot 2 test');`
 4. Dashboard → Dona on your site → turn her on.
+
+### Live (2026-12-09)
+
+- Relay key created by the owner (one active key) and set in Vercel; showcase
+  live with tag 1.6.0, `dona.js` and `/api/v1/dona` (showcase PRs #57, #58).
+- **Final Stop: on** (allowance 100/month). Live test: "how much is a skin
+  fade, open Sunday?" → "$35 … closed on Sunday", correct, and the
+  conversation is in Messages (`visitor` + `dona` rows).
+- **Black Pater: off on purpose.** The widget works there, but the site has
+  no services or FAQ in the dashboard (its prices live in its own code), so
+  Dona could only say "I don't have that information". Turn her on after the
+  formulas and an FAQ are in the dashboard, or written in Dona's notes.
+- **Sites with a strict CSP (`script-src 'self'`)** do not load the LevelUp
+  tag; they self-host a **copy** of the widget and a small loader that calls
+  `get_dona_public`: Black Pater `public/js/dona.js` + `public/js/levelup-dona.js`
+  (hidden on `/portal`), Final Stop `public/js/dona.js` + `src/lib/site/dona.ts`
+  (`liftMobile: 76` above its call/book bar). Their `connect-src` allows
+  `https://levelup-ecosystem.com`. **When `sdk/v1/dona.js` changes, copy it
+  to these two repos too.**
