@@ -31,6 +31,8 @@ export interface DonaSettings {
   welcome_en: string | null;
   welcome_fr: string | null;
   notes: string | null;
+  /** Owner's switch: Dona may search the web when the plan allows it. */
+  web_search: boolean;
 }
 
 /** dona_get_settings: settings (null before the first save) and this month's amount. */
@@ -43,6 +45,9 @@ export interface DonaState {
   paused: boolean;
   /** Dona shows on the website right now. */
   live: boolean;
+  /** Answers with a web search this month (plan: 0 below Pro). */
+  web_limit: number;
+  web_used: number;
 }
 
 export const DONA_DEFAULTS: DonaSettings = {
@@ -55,7 +60,8 @@ export const DONA_DEFAULTS: DonaSettings = {
   position: 'right',
   welcome_en: null,
   welcome_fr: null,
-  notes: null
+  notes: null,
+  web_search: true
 };
 
 /** The bubble's colour. */

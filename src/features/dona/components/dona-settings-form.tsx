@@ -68,7 +68,8 @@ export function DonaSettingsForm() {
         position: f.oneOf(DONA_POSITIONS),
         welcome_en: f.text(200),
         welcome_fr: f.text(200),
-        notes: f.text(4000, { multiline: true })
+        notes: f.text(4000, { multiline: true }),
+        web_search: z.boolean()
       }),
     [f]
   );
@@ -84,7 +85,8 @@ export function DonaSettingsForm() {
       position: current.position,
       welcome_en: current.welcome_en ?? '',
       welcome_fr: current.welcome_fr ?? '',
-      notes: current.notes ?? ''
+      notes: current.notes ?? '',
+      web_search: current.web_search ?? true
     },
     validators: { onSubmit: schema },
     onSubmit: async ({ value: raw }) => {
@@ -100,7 +102,8 @@ export function DonaSettingsForm() {
           position: v.position,
           welcome_en: empty(v.welcome_en),
           welcome_fr: empty(v.welcome_fr),
-          notes: empty(v.notes)
+          notes: empty(v.notes),
+          web_search: v.web_search
         });
       } catch {
         // toast shown by the mutation
@@ -109,6 +112,7 @@ export function DonaSettingsForm() {
   });
 
   const positions = DONA_POSITIONS.map((p) => ({ value: p, label: t(`positions.${p}`) }));
+  const noWeb = (state.web_limit ?? 0) <= 0;
   const percent = state.limit > 0 ? Math.min(100, (state.used / state.limit) * 100) : 0;
 
   return (
@@ -241,6 +245,15 @@ export function DonaSettingsForm() {
                   />
                 )}
               />
+              <form.AppField
+                name='web_search'
+                children={(field) => (
+                  <field.SwitchField
+                    label={t('web.label')}
+                    description={noWeb ? t('web.noPlan') : t('web.hint')}
+                  />
+                )}
+              />
             </FieldGroup>
             <form.Subscribe
               selector={(s) => s.isSubmitting}
@@ -279,6 +292,14 @@ export function DonaSettingsForm() {
               </span>
             </div>
             <Progress value={percent} aria-label={t('status.month')} />
+            {noWeb ? null : (
+              <div className='flex items-baseline justify-between text-sm'>
+                <span className='text-muted-foreground'>{t('web.month')}</span>
+                <span className='font-medium tabular-nums'>
+                  {t('status.used', { used: state.web_used, limit: state.web_limit })}
+                </span>
+              </div>
+            )}
             {noPlan ? (
               <Link
                 href='/dashboard/billing'
