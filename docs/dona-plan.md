@@ -232,3 +232,13 @@ the database check: change all three together.
 Black Pater and Final Stop are **off** until they pay for Dona (owner,
 2026-12-09); Black Pater's amount is held at 0 by `private.dona_allowance`
 (delete that row when it pays).
+
+## Web search (2026-12-11)
+
+Dona may search the web (Gemini + Google Search grounding) for **general** questions (rules and procedures, news, weather, places). The business's own facts always win: the prompt forbids searching for its prices, hours, services or policies, and a web result never changes them.
+
+- **Plan limit** `dona_web_searches_month`: Free 0, Essential 0, Pro 300, Premium 1,500. One count per answer that actually cited web sources (Google bills per search). Migration `20261211100000_dona_web.sql`.
+- **Owner switch**: `dona_settings.web_search` (on by default; "Recherche sur Internet" on the Dona page, with this month's count when the plan includes it).
+- **Relay** (`app.levelup-ecosystem`, `src/app/api/v1/dona/route.ts`): `dona_visitor_open` returns `web`; when true it tries `DONA_WEB_MODELS` (default `gemini-3.5-flash,gemini-3.1-flash-lite`) with the `googleSearch` tool, falls back to the usual route without the web, then calls `dona_visitor_web_used` (relay key) when sources were cited.
+- **Sources**: at most 3 https links under the answer in the widget (`.src`), titles only in the owner's Messages.
+- The self-hosted widget copies on Black Pater / Final Stop predate this too: recopy `public/sdk/v1/dona.js` when they pay.

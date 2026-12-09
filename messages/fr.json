@@ -5366,6 +5366,12 @@
     },
     "knows": "Dona connaît déjà vos services et prix, votre FAQ, vos avis et vos coordonnées depuis ce tableau de bord. Corrigez-les ici et Dona est corrigée aussi. Quand elle n’est pas sûre, elle propose au visiteur de vous laisser un message.",
     "saved": "Dona enregistrée.",
+    "web": {
+      "label": "Recherche sur Internet",
+      "hint": "Dona peut chercher sur Internet (Google) pour les questions générales, comme les démarches, l’actualité ou la météo, et elle affiche ses sources. Les informations de votre entreprise passent toujours en premier : elle ne cherche jamais vos prix, vos horaires ou vos services sur Internet.",
+      "noPlan": "Inclus dès le forfait Pro : Dona cherchera alors sur Internet pour les questions générales et affichera ses sources.",
+      "month": "Recherches web ce mois-ci"
+    },
     "look": {
       "icon": "Icône",
       "iconHint": "Affichée dans la bulle sur votre site.",
