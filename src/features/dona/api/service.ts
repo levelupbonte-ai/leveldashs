@@ -24,7 +24,8 @@ export async function saveDonaSettings(
     p_icon: s.icon,
     p_logo_url: s.logo_url,
     p_accent_hex: s.accent === 'custom' ? s.accent_hex : null,
-    p_web_search: s.web_search
+    p_web_search: s.web_search,
+    p_files: s.files
   });
   // Turning Dona on without a monthly amount (Free plan).
   if (error?.code === 'PT402') throw new AppError('planLimitReached', { cause: error });

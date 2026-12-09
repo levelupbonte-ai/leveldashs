@@ -242,3 +242,13 @@ Dona may search the web (Gemini + Google Search grounding) for **general** quest
 - **Relay** (`app.levelup-ecosystem`, `src/app/api/v1/dona/route.ts`): `dona_visitor_open` returns `web`; when true it tries `DONA_WEB_MODELS` (default `gemini-3.5-flash,gemini-3.1-flash-lite`) with the `googleSearch` tool, falls back to the usual route without the web, then calls `dona_visitor_web_used` (relay key) when sources were cited.
 - **Sources**: at most 3 https links under the answer in the widget (`.src`), titles only in the owner's Messages.
 - The self-hosted widget copies on Black Pater / Final Stop predate this too: recopy `public/sdk/v1/dona.js` when they pay.
+
+## Files from visitors (2026-12-12)
+
+Visitors attach a photo or a PDF to a question; Gemini reads it for that one answer. **LevelUp never stores the file**: it travels with the question to the relay and to Gemini, then is gone. The owner's Messages show only `[Image jointe : name]` / `[PDF joint : name]`. Nothing to scan, serve or delete.
+
+- **Plan limits**: `dona_files_month` Free 0, Essential 0, Pro 100, Premium 500; `dona_files_pdf` 1 on Premium only (Pro = photos only). Migration `20261212100000_dona_files.sql`.
+- **Owner switch**: `dona_settings.files` (on by default; "Fichiers des visiteurs" on the Dona page, with this month's count).
+- **Widget**: paperclip only when `get_dona_public` says `files: image|all`. Photos are re-encoded to JPEG (≤1600 px, ≤1.5 MB) with `createImageBitmap` + canvas (no blob:/data: URLs, so strict-CSP sites work); PDFs ≤2.5 MB. The file is never kept in sessionStorage, only its name. The privacy line adds "don't attach ID documents".
+- **Relay**: body up to 3.6 MB only with a file; `parseVisitorFile` checks size and the file's own first bytes (JPEG/PNG/WebP/PDF; a PDF announced as an image is refused); 10 files per IP per hour; `dona_visitor_open` returns `files` (amount left included); only Gemini reads files (`DONA_WEB_MODELS`), otherwise `file_unread`; `dona_visitor_file_used` counts after the answer is saved.
+- **Privacy note**: the file goes to Google's Gemini API. If the Gemini keys are on the free tier, Google may use the content to improve its products: use paid-tier keys before turning this on for a client whose visitors may send personal documents (Black Pater).

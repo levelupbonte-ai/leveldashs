@@ -5366,6 +5366,13 @@
     },
     "knows": "Dona connaît déjà vos services et prix, votre FAQ, vos avis et vos coordonnées depuis ce tableau de bord. Corrigez-les ici et Dona est corrigée aussi. Quand elle n’est pas sûre, elle propose au visiteur de vous laisser un message.",
     "saved": "Dona enregistrée.",
+    "files": {
+      "label": "Fichiers des visiteurs",
+      "hintImages": "Les visiteurs peuvent envoyer une photo à Dona (par exemple la coupe qu’ils veulent) et elle répond à son sujet. Les fichiers sont lus pour la réponse et jamais conservés : seul leur nom apparaît dans Messages. Les PDF sont inclus avec Premium.",
+      "hintPdf": "Les visiteurs peuvent envoyer à Dona une photo ou un PDF (2,5 Mo maximum) et elle répond à son sujet. Les fichiers sont lus pour la réponse et jamais conservés : seul leur nom apparaît dans Messages.",
+      "noPlan": "Inclus dès le forfait Pro (photos) et avec Premium (photos et PDF).",
+      "month": "Fichiers lus ce mois-ci"
+    },
     "web": {
       "label": "Recherche sur Internet",
       "hint": "Dona peut chercher sur Internet (Google) pour les questions générales, comme les démarches, l’actualité ou la météo, et elle affiche ses sources. Les informations de votre entreprise passent toujours en premier : elle ne cherche jamais vos prix, vos horaires ou vos services sur Internet.",
