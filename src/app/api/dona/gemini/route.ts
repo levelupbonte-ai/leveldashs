@@ -51,6 +51,9 @@ export async function POST(request: NextRequest) {
   if (ok !== true) return json(401, { error: 'unauthorized' });
 
   const { system, prompt, web, file, maxTokens } = parsed.data;
+  // Why each model failed (no question, no file): returned to the relay only, which logs it
+  // (this app strips console output in production).
+  const reasons: string[] = [];
   for (const model of MODELS) {
     try {
       const result = await geminiRotator.executeWithRotation(async (ai) => {
@@ -79,14 +82,10 @@ export async function POST(request: NextRequest) {
         return { text: (resp.text ?? '').trim(), chunks };
       }, 2);
       if (result.text) return json(200, result);
+      reasons.push(`${model}: empty answer`);
     } catch (err) {
-      // Which model failed and why, never the question or the file.
-      console.warn(
-        '[dona-gemini]',
-        model,
-        err instanceof Error ? err.message.slice(0, 160) : 'error'
-      );
+      reasons.push(`${model}: ${err instanceof Error ? err.message.slice(0, 160) : 'error'}`);
     }
   }
-  return json(502, { error: 'no_answer' });
+  return json(502, { error: 'no_answer', reasons });
 }
