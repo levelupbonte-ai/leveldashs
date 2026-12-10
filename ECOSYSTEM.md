@@ -111,6 +111,18 @@ dashboard ──▶ Supabase as the signed-in user (RLS)
   (`app.levelup-ecosystem/docs/showcase-cms.md`): update both.
 - If a permission prompt is refused or times out, do not work around it.
 - Never claim something works without checking it. Say what was not tested.
+- Design (owner decision, 2026-12-10), on every LevelUp site and screen:
+  - **No sparkle star for AI.** Never use the "sparkles" / magic-star / wand
+    icon (lucide `Sparkles`, `WandSparkles`, Tabler `IconSparkles`, the
+    characters ✨ ✦ ✧ ⭐) to mean AI or "magic", not even on an "Inspire me"
+    button. Pick a plain icon that says what the button does (lightbulb, eye,
+    bot, arrow, file). LevelStudio already strips these from generated sites
+    (`server/lib/aesthetics.ts`). The LevelUp logo star is the brand, not this.
+  - **No section numbers.** No "01 / 02 / 03", "T01", "Service 01" or I/II/III
+    in front of titles. A real step counter (1, 2, 3 in a "how it works" list)
+    is fine.
+  - Plans: show Free and Essential first, the rest behind "See all plans".
+    The highlighted plan is labelled "Recommended", never "Most chosen".
 - Black Pater and Final Stop do not get Dona until they pay (Black Pater's
   Dona allowance is set to 0). Their sites carry a copy of the old widget: when
   they pay, copy the new `dona.js` and allow the secure-card frame in their CSP.
