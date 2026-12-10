@@ -31,6 +31,7 @@ import { useAppForm } from '@/lib/form';
 import { createClient } from '@/lib/supabase/client';
 import { useFields } from '@/lib/validation/use-fields';
 import { aiBrainKeys, aiBrainQueryOptions } from '../api/queries';
+import { AiTemperatureCard } from './ai-temperature-card';
 import { deleteBrain, saveBrain, setBrainEnabled } from '../api/service';
 import {
   BRAIN_PRIORITIES,
@@ -89,6 +90,8 @@ export function AiBrainView() {
           {t('new')}
         </Button>
       </div>
+
+      <AiTemperatureCard />
 
       {data.length === 0 ? (
         <Empty className='border'>

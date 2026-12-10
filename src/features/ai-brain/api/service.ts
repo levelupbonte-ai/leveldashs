@@ -1,6 +1,6 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
 import { toAppError } from '@/lib/supabase/rpc-error';
-import type { BrainInput, BrainInstruction } from './types';
+import type { AiTemperature, AiTemperatureKey, BrainInput, BrainInstruction } from './types';
 
 // LevelUp staff only: RLS on ai_brain allows platform admins on a two-step
 // verified session (aal2); everyone else reads and writes nothing.
@@ -28,6 +28,25 @@ export async function saveBrain(db: SupabaseClient, id: string | null, input: Br
 
 export async function setBrainEnabled(db: SupabaseClient, id: string, enabled: boolean) {
   const { error } = await db.from('ai_brain').update({ enabled }).eq('id', id);
+  if (error) throw toAppError(error);
+}
+
+/** The AIs' temperatures (platform admins on aal2 only, by RLS). */
+export async function listTemperatures(db: SupabaseClient): Promise<AiTemperature[]> {
+  const { data, error } = await db.from('ai_settings').select('key, temperature');
+  if (error) throw toAppError(error);
+  return (data ?? []).map((r) => ({
+    key: r.key as AiTemperatureKey,
+    temperature: Number(r.temperature)
+  }));
+}
+
+export async function saveTemperature(
+  db: SupabaseClient,
+  key: AiTemperatureKey,
+  temperature: number
+) {
+  const { error } = await db.from('ai_settings').update({ temperature }).eq('key', key);
   if (error) throw toAppError(error);
 }
 
