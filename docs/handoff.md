@@ -1,4 +1,8 @@
-# Handoff: LevelUp Ecosystem (read this first)
+# Handoff: LevelUp Ecosystem (history)
+
+> The current overview is `ECOSYSTEM.md` at the root of this repo (same file in
+> every repo). This file keeps older details and history; where they differ,
+> `ECOSYSTEM.md` wins.
 
 State of the whole ecosystem as of 2026-11-02, for the next person or agent.
 Owner: LevelUp (US based, French speaking). English is the official language

@@ -16,11 +16,14 @@ site.** We can also build or redo the site, but that is the second product.
   give: an assistant on the site that knows the business, answers visitors 24/7,
   books appointments and passes messages to the owner. So the visitor Dona
   (`docs/dona-plan.md`) is part of the launch product, not a later extra.
-- **LevelStudio becomes Dona's workspace**: the chat + canvas interface stays
-  (the owner likes it). There Dona explains LevelUp, shows visuals and action
-  plans, helps create a LevelUp account, connect a site, and create public forms
-  with a share link. She can still draft a site, but site generation is no
-  longer the center and is no longer advertised as "the AI builds your site".
+- **LevelStudio is Dona's workspace, and she builds there again** (owner
+  decision, 2026-12-10, after testing: "Dona construit tellement bien, on le
+  laisse aussi pour les constructions"). The chat + preview interface stays.
+  A visitor describes the business or picks an example; Dona builds a preview,
+  an idea of the future site, and edits it on request. The team builds the real
+  site (product 2). The showcase links to it (menu, footer, the home prompt box
+  that opens LevelStudio with the brief). Say "Dona shows you an idea of your
+  future site", never "the AI builds your final site".
 - **The portfolio and templates** (all made by the owner) stay as proof of
   quality for the second product, website builds.
 - **One story on the showcase**: existing site + Dona + dashboard first, website
