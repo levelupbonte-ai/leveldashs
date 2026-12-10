@@ -5252,7 +5252,29 @@
     "turnedOn": "Instruction activée",
     "turnedOff": "Instruction désactivée",
     "mfaTitle": "Vérification en deux étapes requise",
-    "pageTitle": "Cerveau de l’IA"
+    "pageTitle": "Cerveau de l’IA",
+    "temperature": {
+      "title": "Température de l’IA",
+      "description": "La liberté de chaque IA dans ses réponses. Basse : des réponses stables et prévisibles. Haute : des réponses plus variées et créatives, avec plus de risque de s’écarter du sujet. Enregistrée quand tu relâches le curseur ; utilisée dès la prochaine réponse (en moins d’une minute).",
+      "saved": "Température enregistrée",
+      "levels": {
+        "steady": "stable",
+        "balanced": "équilibrée",
+        "creative": "créative"
+      },
+      "keys": {
+        "studio_chat": "Dona dans LevelStudio : conversation",
+        "studio_build": "Dona dans LevelStudio : création des sites",
+        "dona_site": "Dona sur levelup-ecosystem.com",
+        "dona_visitor": "Dona sur les sites des clients"
+      },
+      "hints": {
+        "studio_chat": "Réponses, questions et plans dans le chat du studio. Par défaut 0,6.",
+        "studio_build": "Design et textes des sites. Plus haut donne des designs plus audacieux. Par défaut 0,7.",
+        "dona_site": "L’assistante commerciale de la vitrine. Par défaut 0,4.",
+        "dona_visitor": "Réponses aux visiteurs des sites clients : garde-la basse pour qu’elle s’en tienne aux faits. Par défaut 0,3."
+      }
+    }
   },
   "monitor": {
     "about": "Le LevelUp Bot visite votre page d'accueil toutes les 10 minutes depuis nos serveurs : il vérifie que le site répond, à quelle vitesse, et quand son certificat de sécurité expire. Il ne compte pas comme un visiteur dans vos statistiques. Quand le site est hors ligne, l'équipe LevelUp est alertée.",

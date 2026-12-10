@@ -6,7 +6,7 @@ import { Suspense } from 'react';
 import PageContainer from '@/components/layout/page-container';
 import { MfaStepNotice } from '@/components/mfa-step-notice';
 import { Skeleton } from '@/components/ui/skeleton';
-import { aiBrainQueryOptions } from '@/features/ai-brain/api/queries';
+import { aiBrainQueryOptions, aiTemperaturesQueryOptions } from '@/features/ai-brain/api/queries';
 import { AiBrainView } from '@/features/ai-brain/components/ai-brain-view';
 import { requireDashboardSession } from '@/lib/auth/session';
 import { getQueryClient } from '@/lib/query-client';
@@ -29,7 +29,10 @@ export default async function AiBrainPage() {
   const verified = aal?.currentLevel === 'aal2';
 
   const queryClient = getQueryClient();
-  if (verified) void queryClient.prefetchQuery(aiBrainQueryOptions(db));
+  if (verified) {
+    void queryClient.prefetchQuery(aiBrainQueryOptions(db));
+    void queryClient.prefetchQuery(aiTemperaturesQueryOptions(db));
+  }
 
   return (
     <PageContainer pageTitle={t('pageTitle')} pageDescription={t('description')}>

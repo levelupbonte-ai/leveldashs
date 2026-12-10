@@ -312,3 +312,19 @@ never goes to the AI. Migration `20261215100000_dona_cards.sql`.
   not) and waitlist (open or closed).
 - Client sites with a strict CSP (Black Pater, Final Stop) must allow
   `frame-src https://dashboard.levelup-ecosystem.com` when Dona is turned on.
+
+## AI temperature (2026-12-10)
+
+The LevelUp team sets each AI's temperature in **AI brain** (staff, two-step
+verified): `public.ai_settings` (keys `studio_chat`, `studio_build`, `dona_site`,
+`dona_visitor`, 0 to 1.2). LevelStudio reads `ai_temperatures()` (service role),
+the showcase reads `dona_ai_temperatures(relay key)`; both cache it one minute
+and keep their defaults (0.6 / 0.7 / 0.4 / 0.3) on any failure. The LevelStudio
+planner uses the conversation value minus 0.1 (its answer is JSON).
+
+## Gemini keys for Dona (2026-12-10)
+
+Every Gemini key is in the LevelStudio project (`GEMINI_API_KEYS`), split in
+pools by `GEMINI_POOL_SPLIT` (studio 60, agents 25, site 15). Dona's relay
+(`/api/dona/gemini`) uses the `site` pool, so visitors never drain the studio's
+keys; a pool borrows the others only when all of its own keys rest.

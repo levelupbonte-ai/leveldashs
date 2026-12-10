@@ -15,6 +15,21 @@ export interface BrainInstruction {
   updated_at: string;
 }
 
+/** The AIs whose temperature the LevelUp team sets (ai_settings). */
+export const AI_TEMPERATURE_KEYS = [
+  'studio_chat',
+  'studio_build',
+  'dona_site',
+  'dona_visitor'
+] as const;
+export type AiTemperatureKey = (typeof AI_TEMPERATURE_KEYS)[number];
+export const AI_TEMPERATURE_MAX = 1.2;
+
+export interface AiTemperature {
+  key: AiTemperatureKey;
+  temperature: number;
+}
+
 export type BrainInput = Pick<
   BrainInstruction,
   'title' | 'body' | 'scope' | 'priority' | 'enabled'

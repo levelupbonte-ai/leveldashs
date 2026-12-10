@@ -5252,7 +5252,29 @@
     "turnedOn": "Instruction turned on",
     "turnedOff": "Instruction turned off",
     "mfaTitle": "Two-step verification needed",
-    "pageTitle": "AI brain"
+    "pageTitle": "AI brain",
+    "temperature": {
+      "title": "AI temperature",
+      "description": "How free each AI is in its answers. Low: steady, predictable answers. High: more varied and creative ones, with more risk of going off track. Saved when you release the slider; used from the next answer (within a minute).",
+      "saved": "Temperature saved",
+      "levels": {
+        "steady": "steady",
+        "balanced": "balanced",
+        "creative": "creative"
+      },
+      "keys": {
+        "studio_chat": "Dona in LevelStudio: conversation",
+        "studio_build": "Dona in LevelStudio: site creation",
+        "dona_site": "Dona on levelup-ecosystem.com",
+        "dona_visitor": "Dona on client websites"
+      },
+      "hints": {
+        "studio_chat": "Answers, questions and plans in the studio chat. Default 0.6.",
+        "studio_build": "Design and writing of the sites. Higher gives bolder designs. Default 0.7.",
+        "dona_site": "The sales assistant of the showcase site. Default 0.4.",
+        "dona_visitor": "Answers to visitors of client sites: keep it low so she sticks to the facts. Default 0.3."
+      }
+    }
   },
   "monitor": {
     "about": "The LevelUp Bot visits your home page every 10 minutes from our servers: it checks that the site answers, how fast, and when its security certificate expires. It does not count as a visitor in your analytics. When the site is down, the LevelUp team is alerted.",
