@@ -5379,12 +5379,6 @@
       "noPlan": "Included from the Pro plan.",
       "noFeature": "Turn on online bookings for this website first."
     },
-    "web": {
-      "label": "Web search",
-      "hint": "Dona may search the web (Google) for general questions, like rules, news or weather, and shows her sources. Your business's information always comes first: she never searches the web for your prices, hours or services.",
-      "noPlan": "Included from the Pro plan: Dona will then search the web for general questions and show her sources.",
-      "month": "Web searches this month"
-    },
     "look": {
       "icon": "Icon",
       "iconHint": "Shown in the bubble on your website.",

@@ -233,7 +233,17 @@ Black Pater and Final Stop are **off** until they pay for Dona (owner,
 2026-12-09); Black Pater's amount is held at 0 by `private.dona_allowance`
 (delete that row when it pays).
 
-## Web search (2026-12-11)
+## Web search (2026-12-11) — RETIRED
+
+**Retired (owner, 2026-12-10).** Google refused Search grounding (429) on every
+Gemini key. Both relays now pass `web = false`; the dashboard no longer shows
+the switch or the count. The database parts (plan limit, `dona_settings.web_search`,
+`dona_visitor_web_used`) stay unused. Gemini (photos, PDFs) is reached through
+LevelStudio, which holds the keys: `POST studio.levelup-ecosystem.com/api/dona/gemini`
+(relay key, `public.dona_relay_ok`); the dashboard's own endpoint was removed.
+
+What was built:
+
 
 Dona may search the web (Gemini + Google Search grounding) for **general** questions (rules and procedures, news, weather, places). The business's own facts always win: the prompt forbids searching for its prices, hours, services or policies, and a web result never changes them.
 
@@ -273,3 +283,11 @@ Migration `20261213100000_dona_booking.sql`; relay and widget in app.levelup-eco
   contact details).
 - Black Pater and Final Stop keep their old self-hosted copy of `dona.js` until they pay: recopy
   the current file before turning Dona on.
+
+## Site preview from the sales Dona (2026-12-10)
+
+On levelup-ecosystem.com, once a visitor has described their business, Dona
+may add the button "See my site preview" with a short `brief` (≤500 chars, the
+visitor's own facts). It opens `studio.levelup-ecosystem.com/studio?prompt=<brief>&send=1`:
+LevelStudio (Dona's workspace) makes a preview there. It is an idea, not the
+final site: the LevelUp team builds the real one ("Start a project").

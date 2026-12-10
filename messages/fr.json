@@ -5379,12 +5379,6 @@
       "noPlan": "Inclus dès le forfait Pro.",
       "noFeature": "Activez d’abord la réservation en ligne pour ce site."
     },
-    "web": {
-      "label": "Recherche sur Internet",
-      "hint": "Dona peut chercher sur Internet (Google) pour les questions générales, comme les démarches, l’actualité ou la météo, et elle affiche ses sources. Les informations de votre entreprise passent toujours en premier : elle ne cherche jamais vos prix, vos horaires ou vos services sur Internet.",
-      "noPlan": "Inclus dès le forfait Pro : Dona cherchera alors sur Internet pour les questions générales et affichera ses sources.",
-      "month": "Recherches web ce mois-ci"
-    },
     "look": {
       "icon": "Icône",
       "iconHint": "Affichée dans la bulle sur votre site.",

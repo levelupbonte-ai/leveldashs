@@ -118,7 +118,6 @@ export function DonaSettingsForm() {
   });
 
   const positions = DONA_POSITIONS.map((p) => ({ value: p, label: t(`positions.${p}`) }));
-  const noWeb = (state.web_limit ?? 0) <= 0;
   const noFiles = (state.files_limit ?? 0) <= 0;
   const noBooking = !state.booking_plan;
   const percent = state.limit > 0 ? Math.min(100, (state.used / state.limit) * 100) : 0;
@@ -254,15 +253,6 @@ export function DonaSettingsForm() {
                 )}
               />
               <form.AppField
-                name='web_search'
-                children={(field) => (
-                  <field.SwitchField
-                    label={t('web.label')}
-                    description={noWeb ? t('web.noPlan') : t('web.hint')}
-                  />
-                )}
-              />
-              <form.AppField
                 name='files'
                 children={(field) => (
                   <field.SwitchField
@@ -330,14 +320,6 @@ export function DonaSettingsForm() {
               </span>
             </div>
             <Progress value={percent} aria-label={t('status.month')} />
-            {noWeb ? null : (
-              <div className='flex items-baseline justify-between text-sm'>
-                <span className='text-muted-foreground'>{t('web.month')}</span>
-                <span className='font-medium tabular-nums'>
-                  {t('status.used', { used: state.web_used, limit: state.web_limit })}
-                </span>
-              </div>
-            )}
             {noFiles ? null : (
               <div className='flex items-baseline justify-between text-sm'>
                 <span className='text-muted-foreground'>{t('files.month')}</span>
