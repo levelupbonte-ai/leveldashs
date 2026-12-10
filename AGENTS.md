@@ -2,6 +2,8 @@
 
 This file provides essential information for AI coding agents working on this project. It contains project-specific details, conventions, and guidelines that complement the README.
 
+**Read `ECOSYSTEM.md` first**: the whole LevelUp ecosystem (what we sell, the repos, the four Donas, the rules, how to work with the owner). This file covers the dashboard only.
+
 ---
 
 ## Project Overview
