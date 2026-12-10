@@ -291,3 +291,24 @@ may add the button "See my site preview" with a short `brief` (≤500 chars, the
 visitor's own facts). It opens `studio.levelup-ecosystem.com/studio?prompt=<brief>&send=1`:
 LevelStudio (Dona's workspace) makes a preview there. It is an idea, not the
 final site: the LevelUp team builds the real one ("Start a project").
+
+## Secure cards: forms and waitlist (2026-12-10)
+
+Like the booking card, Dona only proposes; what the visitor types in a card
+never goes to the AI. Migration `20261215100000_dona_cards.sql`.
+
+- **Forms**: `dona_visitor_open` returns `forms` (the website's published forms,
+  name and type, at most 8). Dona may answer with `"form": "<public_id>"`
+  (kept only if it is one of them). The widget shows a card, then a secure view
+  with the hosted form `dashboard…/f/<id>/embed` in an iframe (allowed by the
+  form's `frame-ancestors`): answers go straight to Forms. The widget only
+  listens to `height` and `sent` from the dashboard origin and never follows
+  the form's redirect.
+- **Waitlist**: `waitlist` is true when the website has the waitlist feature and
+  it is open. The card takes a name and an e-mail or phone; the relay calls
+  `dona_visitor_waitlist` (relay key, 2 per visitor a day, then the usual
+  `join_waitlist`) and adds a note to Messages.
+- No new plan limit or switch: they follow the owner's own forms (published or
+  not) and waitlist (open or closed).
+- Client sites with a strict CSP (Black Pater, Final Stop) must allow
+  `frame-src https://dashboard.levelup-ecosystem.com` when Dona is turned on.
