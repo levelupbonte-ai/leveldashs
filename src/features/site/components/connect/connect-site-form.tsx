@@ -14,10 +14,7 @@ import { setActiveWebsite } from '@/lib/auth/actions';
 import { useAppForm } from '@/lib/form';
 import { createClient } from '@/lib/supabase/client';
 import { connectMySite } from '../../api/service';
-
-/** Plain check before the database's own (it also cleans "https://www.…/page"). */
-const DOMAIN =
-  /^(https?:\/\/)?(www\.)?([a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,63}(:\d+)?(\/.*)?$/i;
+import { SITE_ADDRESS } from '../../lib/link-proof';
 
 /**
  * "Connect your site": the name and address of a website the person already has.
@@ -41,7 +38,7 @@ export function ConnectSiteForm({ email, backHref }: { email: string; backHref: 
           .string()
           .trim()
           .max(200, { message: t('domainInvalid') })
-          .refine((v) => DOMAIN.test(v), { message: t('domainInvalid') })
+          .refine((v) => SITE_ADDRESS.test(v), { message: t('domainInvalid') })
       }),
     [t]
   );

@@ -364,7 +364,7 @@ opens to members of an organization or LevelUp staff (`src/app/dashboard/layout.
 - **Everyone else** lands on `/auth/onboarding`: profile (name, photo, legal terms),
   then "how do you get a site in" (owner decision, 2026-12-07, no team review any
   more): connect an existing site (`/auth/connect`, `connect_my_site` creates the
-  organization at once), a LevelUp code (`/auth/activate`), or no site yet
+  organization at once; the address then has to be proven, see `docs/ecosystem-api.md`), a LevelUp code (`/auth/activate`), or no site yet
   (LevelStudio / Start a project). A profile already filled opens on that choice.
   `/dashboard` (layout, `getAccessState()` in `src/lib/auth/access.ts`) sends any
   account without an organization back there; only a **rejected** request goes to

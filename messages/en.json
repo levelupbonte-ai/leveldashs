@@ -850,6 +850,8 @@
     "orgLimit": "You’ve reached the maximum number of organizations.",
     "createOrgFailed": "We couldn’t create the organization. Please try again.",
     "domainTaken": "This domain is already used by another website.",
+    "domainNotYours": "This address belongs to a platform, not to you. Enter the address of your own website.",
+    "linkManaged": "LevelUp manages this site’s address. Write to us to change it.",
     "invalidDomain": "This domain or website type isn’t valid.",
     "createFailed": "We couldn’t create it. Please try again.",
     "cancelInvitationFailed": "We couldn’t cancel this invitation.",
@@ -2809,10 +2811,35 @@
       "status": {
         "connectedTitle": "Your website is connected",
         "connectedBody": "We received a visit from {domain}. Messages, Google settings and promotions now go through your dashboard.",
-        "waitingTitle": "Waiting for your website",
-        "waitingBody": "Paste the line below in {domain}, then open your site once. This light turns green on its own.",
+        "waitingTitle": "Your site is verified, open it once",
+        "waitingBody": "Keep the line in {domain} and open your site once. This light turns green on its own.",
         "badgeOn": "Connected",
         "check": "Check again"
+      },
+      "verify": {
+        "title": "Prove that this site is yours",
+        "body": "Paste the line below in {domain}, publish your site, then press “Verify my site”. Nothing works until we find it there, so nobody can connect a site that isn’t theirs.",
+        "cta": "Verify my site",
+        "done": "{domain} is verified",
+        "missing": "We opened {domain} but did not find your line. Publish your site after pasting it, empty its cache if it has one, then try again.",
+        "moved": "{domain} sends visitors to another address. Use “Change the address” and enter the one that shows at the end.",
+        "unreachable": "We couldn’t open {domain}. Check the address, and that your site is online and starts with https.",
+        "stepTitle": "3. Verify your site",
+        "stepBody": "Once the line is published, press “Verify my site” at the top. We look for it on your home page.",
+        "dnsTitle": "You can’t paste the line?",
+        "dnsBody": "Add this TXT record where you bought your domain name instead, then press “Verify my site”. It can take up to an hour to show.",
+        "dnsName": "Name",
+        "dnsValue": "Value"
+      },
+      "change": {
+        "open": "Change the address",
+        "title": "Change the address of your site",
+        "body": "Your messages, settings and plan stay. {domain} stops working with LevelUp right away, and the new address has to be verified.",
+        "label": "New address",
+        "cancel": "Cancel",
+        "save": "Change the address",
+        "saved": "Your site’s address is now {domain}. Verify it to turn it on.",
+        "same": "Your site’s address is already {domain}."
       },
       "copy": {
         "title": "1. Copy this line",
@@ -2843,7 +2870,7 @@
           "name": "Shopify",
           "step1": "In your Shopify admin, open Online Store → Themes.",
           "step2": "Next to your theme, click “…” then “Edit code”.",
-          "step3": "Open layout/theme.liquid and paste the line just before </body>.",
+          "step3": "Open layout/theme.liquid and paste the line just before '</body>'.",
           "step4": "Click “Save”."
         },
         "webflow": {
@@ -2863,7 +2890,7 @@
         "html": {
           "name": "HTML",
           "step1": "Open each page of your site, or the shared footer file if you have one.",
-          "step2": "Paste the line just before </body>, then put the files back online."
+          "step2": "Paste the line just before '</body>', then put the files back online."
         }
       },
       "visit": {

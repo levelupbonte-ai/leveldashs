@@ -850,6 +850,8 @@
     "orgLimit": "Nombre maximum d’organisations atteint.",
     "createOrgFailed": "Impossible de créer l’organisation. Réessayez.",
     "domainTaken": "Ce domaine est déjà utilisé par un autre site.",
+    "domainNotYours": "Cette adresse appartient à une plateforme, pas à vous. Entrez l’adresse de votre propre site.",
+    "linkManaged": "LevelUp gère l’adresse de ce site. Écrivez-nous pour la changer.",
     "invalidDomain": "Domaine ou type de site invalide.",
     "createFailed": "Création impossible. Réessayez.",
     "cancelInvitationFailed": "Impossible d’annuler cette invitation.",
@@ -2809,10 +2811,35 @@
       "status": {
         "connectedTitle": "Votre site est connecté",
         "connectedBody": "Nous avons reçu une visite de {domain}. Les messages, les réglages Google et les promotions passent maintenant par votre tableau de bord.",
-        "waitingTitle": "En attente de votre site",
-        "waitingBody": "Collez la ligne ci-dessous dans {domain}, puis ouvrez votre site une fois. Ce voyant passe au vert tout seul.",
+        "waitingTitle": "Votre site est vérifié, ouvrez-le une fois",
+        "waitingBody": "Gardez la ligne dans {domain} et ouvrez votre site une fois. Ce voyant passe au vert tout seul.",
         "badgeOn": "Connecté",
         "check": "Vérifier"
+      },
+      "verify": {
+        "title": "Prouvez que ce site est à vous",
+        "body": "Collez la ligne ci-dessous dans {domain}, publiez votre site, puis appuyez sur « Vérifier mon site ». Rien ne fonctionne tant que nous ne l’y trouvons pas : personne ne peut connecter un site qui n’est pas le sien.",
+        "cta": "Vérifier mon site",
+        "done": "{domain} est vérifié",
+        "missing": "Nous avons ouvert {domain}, mais votre ligne n’y est pas. Publiez votre site après l’avoir collée, videz son cache s’il en a un, puis réessayez.",
+        "moved": "{domain} envoie les visiteurs vers une autre adresse. Utilisez « Changer l’adresse » et entrez celle qui s’affiche à la fin.",
+        "unreachable": "Nous n’avons pas pu ouvrir {domain}. Vérifiez l’adresse, et que votre site est en ligne et commence par https.",
+        "stepTitle": "3. Vérifiez votre site",
+        "stepBody": "Une fois la ligne publiée, appuyez sur « Vérifier mon site » en haut. Nous la cherchons sur votre page d’accueil.",
+        "dnsTitle": "Impossible de coller la ligne ?",
+        "dnsBody": "Ajoutez plutôt cet enregistrement TXT là où vous avez acheté votre nom de domaine, puis appuyez sur « Vérifier mon site ». Il peut mettre jusqu’à une heure à apparaître.",
+        "dnsName": "Nom",
+        "dnsValue": "Valeur"
+      },
+      "change": {
+        "open": "Changer l’adresse",
+        "title": "Changer l’adresse de votre site",
+        "body": "Vos messages, vos réglages et votre plan restent. {domain} cesse tout de suite de fonctionner avec LevelUp, et la nouvelle adresse devra être vérifiée.",
+        "label": "Nouvelle adresse",
+        "cancel": "Annuler",
+        "save": "Changer l’adresse",
+        "saved": "L’adresse de votre site est maintenant {domain}. Vérifiez-la pour l’activer.",
+        "same": "L’adresse de votre site est déjà {domain}."
       },
       "copy": {
         "title": "1. Copiez cette ligne",
@@ -2843,7 +2870,7 @@
           "name": "Shopify",
           "step1": "Dans l’administration Shopify, ouvrez Boutique en ligne → Thèmes.",
           "step2": "À côté de votre thème, cliquez sur « … » puis « Modifier le code ».",
-          "step3": "Ouvrez layout/theme.liquid et collez la ligne juste avant </body>.",
+          "step3": "Ouvrez layout/theme.liquid et collez la ligne juste avant '</body>'.",
           "step4": "Cliquez sur « Enregistrer »."
         },
         "webflow": {
@@ -2863,7 +2890,7 @@
         "html": {
           "name": "HTML",
           "step1": "Ouvrez chaque page de votre site, ou le fichier de pied de page commun si vous en avez un.",
-          "step2": "Collez la ligne juste avant </body>, puis remettez les fichiers en ligne."
+          "step2": "Collez la ligne juste avant '</body>', puis remettez les fichiers en ligne."
         }
       },
       "visit": {

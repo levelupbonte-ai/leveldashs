@@ -7,11 +7,12 @@ import {
   storedFileName,
   thumbPathFor
 } from '@/lib/media/paths';
-import { rpc, toAppError } from '@/lib/supabase/rpc-error';
-import { AppError, isMfaError } from '@/lib/errors';
+import { rpc } from '@/lib/supabase/rpc-error';
+import { AppError, isMfaError, type ErrorCode } from '@/lib/errors';
 import { PlanLimitError, planLimitFromDb } from '@/lib/plan-limit';
 import { fields } from '@/lib/validation/fields';
 import type { CollectionDef } from '../config/collections';
+import { linkErrorCode } from '../lib/link-errors';
 import { sanitizeRow } from '../components/item-form-schema';
 import {
   cleanJson,
@@ -613,7 +614,7 @@ export async function getWebsiteIntegration(
   const { data, error } = await db
     .from('websites')
     .select(
-      'id, name, status, primary_domain, allowed_origins, show_powered_by, tag_last_seen_at, tag_last_seen_origin, tag_version'
+      'id, name, status, site_type, primary_domain, domain_verified_at, allowed_origins, show_powered_by, tag_last_seen_at, tag_last_seen_origin, tag_version'
     )
     .eq('id', websiteId)
     .single();
@@ -693,15 +694,47 @@ export async function connectMySite(
   if (!error) return data as ConnectedSite;
   const limit = planLimitFromDb(error);
   if (limit) throw new PlanLimitError(limit, { cause: error });
-  const known: Record<string, ConstructorParameters<typeof AppError>[0]> = {
-    invalid_name: 'invalidValues',
-    invalid_domain: 'invalidDomain',
-    domain_taken: 'domainTaken',
-    email_unconfirmed: 'emailUnconfirmed',
-    too_many_sites: 'rateLimited',
-    not_authenticated: 'sessionExpired'
-  };
-  const code = known[error.message];
-  if (code) throw new AppError(code, { cause: error });
-  throw toAppError(error);
+  throw new AppError(linkErrorCode(error), { cause: error });
+}
+
+/** Moves a connected site to another address; the new one has to be proven again. */
+export async function changeSiteLink(
+  db: SupabaseClient,
+  websiteId: string,
+  domain: string
+): Promise<{ domain: string; changed: boolean }> {
+  const { data, error } = await db.rpc('change_my_site_link', {
+    p_website_id: websiteId,
+    p_domain: domain
+  });
+  if (error) throw new AppError(linkErrorCode(error), { cause: error });
+  return data as { domain: string; changed: boolean };
+}
+
+export type LinkCheck =
+  | { verified: true }
+  | { verified: false; reason: 'missing' | 'moved' | 'unreachable' };
+
+/** Asks LevelUp's server to look for the proof on the site's own address. */
+export async function verifySiteLink(websiteId: string): Promise<LinkCheck> {
+  const res = await fetch('/api/site/verify-link', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ websiteId })
+  }).catch((cause: unknown) => {
+    throw new AppError('network', { cause });
+  });
+  const body = (await res.json().catch(() => null)) as (LinkCheck & { error?: string }) | null;
+  if (res.ok && body) return body;
+  const known: ErrorCode[] = [
+    'domainTaken',
+    'domainNotYours',
+    'invalidDomain',
+    'rateLimited',
+    'forbidden',
+    'mfaRequired',
+    'sessionExpired',
+    'notReady'
+  ];
+  throw new AppError(known.find((code) => code === body?.error) ?? 'generic');
 }

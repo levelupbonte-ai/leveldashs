@@ -4,19 +4,25 @@ import { useQueryClient, useSuspenseQuery } from '@tanstack/react-query';
 import Link from 'next/link';
 import { useTranslations } from 'next-intl';
 import { useState } from 'react';
+import { toast } from 'sonner';
 import { Icons } from '@/components/icons';
 import { Badge } from '@/components/ui/badge';
 import { Button, buttonVariants } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+import { LoadingButton } from '@/components/ui/loading-button';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { useNow } from '@/features/insights/lib/use-now';
+import { useErrorMessage } from '@/hooks/use-error-message';
 import { createClient } from '@/lib/supabase/client';
 import { cn } from '@/lib/utils';
 import { integrationQueryOptions, siteKeys } from '../../api/queries';
-import { CodeBlock } from '../developers/code-block';
+import { verifySiteLink } from '../../api/service';
+import { dnsRecordName, dnsRecordValue } from '../../lib/link-proof';
+import { CodeBlock, CopyField } from '../developers/code-block';
 import { tagInstalled } from '../developers/overview';
 import { FORM_SNIPPET, tagSnippet } from '../developers/snippets';
 import { useSiteScope } from '../use-site-scope';
+import { ChangeLinkDialog } from './change-link-dialog';
 
 /** Where to paste the line, per site builder (steps are translated). */
 const PLATFORMS = ['wordpress', 'wix', 'shopify', 'webflow', 'squarespace', 'html'] as const;
@@ -31,10 +37,11 @@ const STEP_COUNT: Record<Platform, number> = {
 };
 
 /**
- * "Connect your site": the one line to paste in the site the person already has,
- * where to paste it on each site builder, and a light that turns green on the
- * first visit of their site (the LevelUp tag reports in). Waiting: re-checks
- * every 10 seconds.
+ * "Connect your site": the one line to paste in the site the person already has
+ * and where to paste it on each site builder. LevelUp's server then looks for
+ * that line (or a DNS record) on the address: it proves the site is theirs, and
+ * nothing works before. The light turns green on the first visit after that.
+ * The owner can move the site to another address at any time.
  */
 export function ConnectPanel() {
   const scope = useSiteScope();
@@ -42,19 +49,37 @@ export function ConnectPanel() {
   const db = createClient();
   const qc = useQueryClient();
   const now = useNow();
+  const errorMessage = useErrorMessage();
   const [checking, setChecking] = useState(false);
+  const [changing, setChanging] = useState(false);
+  const [problem, setProblem] = useState<string | null>(null);
   const { data: site } = useSuspenseQuery({
     ...integrationQueryOptions(db, scope.websiteId),
     refetchInterval: (query) =>
-      query.state.data && tagInstalled(query.state.data, Date.now()) ? false : 10_000
+      !query.state.data?.domain_verified_at || tagInstalled(query.state.data, Date.now())
+        ? false
+        : 10_000
   });
-  const connected = tagInstalled(site, now);
+  const verified = site.site_type !== 'connected' || !!site.domain_verified_at;
+  const connected = verified && tagInstalled(site, now);
+  const canChange = scope.canAdmin && site.site_type === 'connected';
   const domain = site.primary_domain ?? site.allowed_origins[0]?.replace(/^https?:\/\//, '') ?? '';
 
   async function checkNow() {
     setChecking(true);
-    await qc.invalidateQueries({ queryKey: siteKeys.integration(scope.websiteId) });
-    setChecking(false);
+    setProblem(null);
+    try {
+      if (!verified) {
+        const result = await verifySiteLink(scope.websiteId);
+        if (result.verified) toast.success(t('verify.done', { domain }));
+        else setProblem(t(`verify.${result.reason}`, { domain }));
+      }
+      await qc.invalidateQueries({ queryKey: siteKeys.integration(scope.websiteId) });
+    } catch (error) {
+      setProblem(errorMessage(error));
+    } finally {
+      setChecking(false);
+    }
   }
 
   return (
@@ -82,33 +107,50 @@ export function ConnectPanel() {
             </span>
             <div className='min-w-0 flex-1'>
               <p className='font-semibold'>
-                {connected ? t('status.connectedTitle') : t('status.waitingTitle')}
+                {connected
+                  ? t('status.connectedTitle')
+                  : verified
+                    ? t('status.waitingTitle')
+                    : t('verify.title')}
               </p>
-              <p className='text-muted-foreground text-sm'>
+              <p className='text-muted-foreground text-sm wrap-break-word'>
                 {connected
                   ? t('status.connectedBody', { domain: site.tag_last_seen_origin ?? domain })
-                  : t('status.waitingBody', { domain })}
+                  : verified
+                    ? t('status.waitingBody', { domain })
+                    : t('verify.body', { domain })}
               </p>
+              {problem && (
+                <p role='alert' className='text-destructive mt-2 text-sm wrap-break-word'>
+                  {problem}
+                </p>
+              )}
             </div>
-            {connected ? (
-              <Badge className='border-emerald-600/30 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300'>
-                {t('status.badgeOn')}
-              </Badge>
-            ) : (
-              <Button
-                variant='outline'
-                size='sm'
-                onClick={() => void checkNow()}
-                disabled={checking}
-              >
-                {checking ? (
-                  <Icons.spinner className='size-4 animate-spin' aria-hidden />
-                ) : (
-                  <Icons.refresh className='size-4' aria-hidden />
-                )}
-                {t('status.check')}
-              </Button>
-            )}
+            <div className='flex flex-wrap items-center gap-2'>
+              {canChange && (
+                <Button variant='outline' size='sm' onClick={() => setChanging(true)}>
+                  <Icons.edit className='size-4' aria-hidden />
+                  {t('change.open')}
+                </Button>
+              )}
+              {connected ? (
+                <Badge className='border-emerald-600/30 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300'>
+                  {t('status.badgeOn')}
+                </Badge>
+              ) : (
+                (verified || scope.canAdmin) && (
+                  <LoadingButton
+                    variant={verified ? 'outline' : 'default'}
+                    size='sm'
+                    onClick={() => void checkNow()}
+                    loading={checking}
+                  >
+                    <Icons.refresh className='size-4' aria-hidden />
+                    {verified ? t('status.check') : t('verify.cta')}
+                  </LoadingButton>
+                )
+              )}
+            </div>
           </CardContent>
         </Card>
 
@@ -166,11 +208,11 @@ export function ConnectPanel() {
           </CardContent>
         </Card>
 
-        {/* Step 3: open the site */}
+        {/* Step 3: prove the address, then open the site */}
         <Card>
           <CardHeader>
-            <CardTitle>{t('visit.title')}</CardTitle>
-            <CardDescription>{t('visit.body')}</CardDescription>
+            <CardTitle>{verified ? t('visit.title') : t('verify.stepTitle')}</CardTitle>
+            <CardDescription>{verified ? t('visit.body') : t('verify.stepBody')}</CardDescription>
           </CardHeader>
           {domain && (
             <CardContent>
@@ -186,6 +228,24 @@ export function ConnectPanel() {
             </CardContent>
           )}
         </Card>
+        {!verified && domain && (
+          <Card>
+            <CardHeader>
+              <CardTitle>{t('verify.dnsTitle')}</CardTitle>
+              <CardDescription>{t('verify.dnsBody')}</CardDescription>
+            </CardHeader>
+            <CardContent className='grid gap-3'>
+              <div className='space-y-1.5'>
+                <p className='text-xs font-medium'>{t('verify.dnsName')}</p>
+                <CopyField value={dnsRecordName(domain)} />
+              </div>
+              <div className='space-y-1.5'>
+                <p className='text-xs font-medium'>{t('verify.dnsValue')}</p>
+                <CopyField value={dnsRecordValue(site.id)} />
+              </div>
+            </CardContent>
+          </Card>
+        )}
       </div>
 
       <div className='space-y-6'>
@@ -225,6 +285,14 @@ export function ConnectPanel() {
           </CardContent>
         </Card>
       </div>
+      {canChange && (
+        <ChangeLinkDialog
+          websiteId={scope.websiteId}
+          domain={domain}
+          open={changing}
+          onOpenChange={setChanging}
+        />
+      )}
     </div>
   );
 }
