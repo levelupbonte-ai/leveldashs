@@ -147,7 +147,11 @@ export interface WebsiteIntegration {
   id: string;
   name: string;
   status: string;
+  /** 'connected': the owner's own site, whose address they manage and prove. */
+  site_type: string | null;
   primary_domain: string | null;
+  /** Null until the address is proven: the site is not live before. */
+  domain_verified_at: string | null;
   allowed_origins: string[];
   show_powered_by: boolean;
   tag_last_seen_at: string | null;

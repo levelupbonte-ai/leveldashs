@@ -27,6 +27,29 @@ There are three ways to connect a website, from the least to the most code:
 4. **Développeurs → État de l'installation** turns *Actif* after the first
    visit on the client's domain.
 
+### A connected site is proven before it works
+
+A site its owner connects on their own (`site_type = 'connected'`, `/auth/connect`) is
+not live until `websites.domain_verified_at` is set (migration `20261217100000`):
+
+- **Refused at once**: addresses nobody can own (social networks, marketplaces, search
+  engines, the bare domain of site builders). List in `private.clean_site_domain`.
+- **Proof**: *Verify my site* on Dashboard → Connect calls `POST /api/site/verify-link`.
+  LevelUp's server opens the address and looks for that site's own tag on the home page,
+  or for a TXT record `_levelup.<domain>` = `levelup-site=ws_…`. Redirects to another
+  name are not followed. Only the server key can record the proof (`site_link_verified`).
+  A tag visit is not a proof: its `Origin` header can be forged outside a browser. A tag
+  added by JavaScript (Google Tag Manager, `next/script`) is not in the page source: use
+  the TXT record.
+- **Before the proof**, `private.is_website_live` is false: no tag, forms, public content,
+  visits, uptime checks, and no site address in e-mails.
+- **An unproven address reserves nothing**: the real owner can still connect it. One
+  proven site per address (`websites_proven_domain_key`).
+- **Changing the address**: owners and admins, any time (`change_my_site_link`). Messages,
+  settings and plan stay; the old address stops working at once, the new one is proven again.
+
+Sites created or connected by LevelUp staff are trusted and keep their address under staff control.
+
 ## 2. LevelUp tag
 
 ```html
