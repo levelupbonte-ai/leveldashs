@@ -6,6 +6,10 @@ export const DEFAULT_THEME = 'vercel';
 
 export const THEMES = [
   {
+    name: 'Moderne',
+    value: 'modern'
+  },
+  {
     name: 'Terracotta',
     value: 'claude'
   },
