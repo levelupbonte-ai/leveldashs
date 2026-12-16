@@ -3487,7 +3487,14 @@
       "bookingsToday": "Bookings",
       "requestsToday": "Requests",
       "servedToday": "Walk-ins served",
-      "visitorsYesterday": "Visitors yesterday"
+      "visitorsYesterday": "Visitors yesterday",
+      "agenda": "Today’s agenda",
+      "agendaEmpty": "No bookings today.",
+      "agendaMore": "{count, plural, one {See # more booking} other {See # more bookings}}",
+      "next": "Next",
+      "dona": "Dona today",
+      "donaConversations": "Conversations",
+      "donaTurns": "{count, plural, one {# exchange} other {# exchanges}}"
     }
   },
   "assistant": {

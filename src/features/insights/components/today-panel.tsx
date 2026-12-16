@@ -4,13 +4,14 @@ import { useSuspenseQuery } from '@tanstack/react-query';
 import Link from 'next/link';
 import { useFormatter, useTranslations } from 'next-intl';
 import { Icons } from '@/components/icons';
+import { Badge } from '@/components/ui/badge';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { createClient } from '@/lib/supabase/client';
 import { minorToMajor, moneyFormat } from '@/features/payments/lib/money';
 import { useSiteScope } from '@/features/site/components/use-site-scope';
 import { todayQueryOptions } from '../api/queries';
-import type { SiteToday } from '../api/types';
-import { mainCurrency } from '../lib/today';
+import type { SiteToday, TodayAppointment } from '../api/types';
+import { mainCurrency, siteClock } from '../lib/today';
 import { percentChange } from '../lib/range';
 import { useNow } from '../lib/use-now';
 import { StatTile, type StatTileProps } from './stat-tile';
@@ -75,6 +76,28 @@ export function TodayPanelView({
           </h3>
           <DayNumbers today={data} has={has} tracked={tracked} />
         </section>
+        {(has('bookings') || data.agenda.length > 0) && (
+          <section aria-labelledby='agenda-title' className='space-y-2 lg:col-span-3'>
+            <h3 id='agenda-title' className='text-sm font-medium'>
+              {t('agenda')}
+            </h3>
+            <Agenda today={data} />
+          </section>
+        )}
+        {!!data.dona && data.dona.conversations > 0 && (
+          <section aria-labelledby='dona-title' className='space-y-2 self-start lg:col-span-2'>
+            <h3 id='dona-title' className='text-sm font-medium'>
+              {t('dona')}
+            </h3>
+            <StatTile
+              label={t('donaConversations')}
+              value={data.dona.conversations}
+              hint={t('donaTurns', { count: data.dona.turns })}
+              icon='chat'
+              href='/dashboard/site/dona'
+            />
+          </section>
+        )}
       </CardContent>
     </Card>
   );
@@ -244,5 +267,95 @@ function DayNumbers({ today, has, tracked }: { today: SiteToday; has: Has; track
         <StatTile key={tile.label} {...tile} />
       ))}
     </div>
+  );
+}
+
+const AGENDA_SHOWN = 8;
+
+/** Today's appointments in order; past ones fade, the next one is marked. */
+function Agenda({ today }: { today: SiteToday }) {
+  const t = useTranslations('insights.today');
+  const status = useTranslations('site.appointments.status');
+  const now = useNow();
+  const clock = siteClock(now, today.timezone);
+  const rows = today.agenda;
+
+  if (!rows.length) {
+    return (
+      <div className='text-muted-foreground flex items-center gap-2 rounded-lg border border-dashed p-4 text-sm'>
+        <Icons.calendar className='size-4 shrink-0' aria-hidden />
+        {t('agendaEmpty')}
+      </div>
+    );
+  }
+
+  const nextId = rows.find((a) => a.time.slice(0, 5) >= clock && a.status !== 'completed')?.id;
+  const shown = rows.slice(0, AGENDA_SHOWN);
+  return (
+    <div className='space-y-2'>
+      <ul className='divide-y rounded-lg border'>
+        {shown.map((a) => (
+          <AgendaRow
+            key={a.id}
+            a={a}
+            past={a.time.slice(0, 5) < clock}
+            next={a.id === nextId}
+            statusLabel={status(a.status)}
+            nextLabel={t('next')}
+          />
+        ))}
+      </ul>
+      {rows.length > AGENDA_SHOWN && (
+        <Link
+          href='/dashboard/site/appointments'
+          className='text-muted-foreground hover:text-foreground inline-flex items-center gap-1 text-xs underline-offset-4 hover:underline'
+        >
+          {t('agendaMore', { count: rows.length - AGENDA_SHOWN })}
+          <Icons.chevronRight className='size-3.5' aria-hidden />
+        </Link>
+      )}
+    </div>
+  );
+}
+
+function AgendaRow({
+  a,
+  past,
+  next,
+  statusLabel,
+  nextLabel
+}: {
+  a: TodayAppointment;
+  past: boolean;
+  next: boolean;
+  statusLabel: string;
+  nextLabel: string;
+}) {
+  const detail = [a.service_name, a.team_member_name].filter(Boolean).join(' · ');
+  return (
+    <li suppressHydrationWarning className={past && !next ? 'opacity-55' : undefined}>
+      <Link
+        href='/dashboard/site/appointments'
+        className='hover:bg-muted/40 focus-visible:bg-muted/40 flex min-h-12 items-center gap-3 px-3 py-2 transition outline-none'
+      >
+        <span className='w-12 shrink-0 text-sm font-semibold tabular-nums'>
+          {a.time.slice(0, 5)}
+        </span>
+        <span className='min-w-0 flex-1'>
+          <span className='block truncate text-sm font-medium'>{a.customer_name}</span>
+          {detail && <span className='text-muted-foreground block truncate text-xs'>{detail}</span>}
+        </span>
+        {a.price_label && (
+          <span className='text-muted-foreground hidden shrink-0 text-xs tabular-nums sm:block'>
+            {a.price_label}
+          </span>
+        )}
+        {next ? (
+          <Badge suppressHydrationWarning>{nextLabel}</Badge>
+        ) : (
+          <Badge variant={a.status === 'pending' ? 'outline' : 'secondary'}>{statusLabel}</Badge>
+        )}
+      </Link>
+    </li>
   );
 }
