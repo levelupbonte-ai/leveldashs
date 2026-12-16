@@ -6,6 +6,7 @@ import {
   getAnalyticsSummary,
   getOverviewStats,
   getRecentActivity,
+  getSiteToday,
   getSiteCapabilities,
   getVisitorCountries
 } from './service';
@@ -19,6 +20,7 @@ export const insightKeys = {
     [...insightKeys.all(websiteId), 'overview', days] as const,
   analytics: (websiteId: string, days: RangeDays) =>
     [...insightKeys.all(websiteId), 'analytics', days] as const,
+  today: (websiteId: string) => [...insightKeys.all(websiteId), 'today'] as const,
   activity: (websiteId: string) => [...insightKeys.all(websiteId), 'activity'] as const,
   log: (websiteId: string, page: number) => [...insightKeys.all(websiteId), 'log', page] as const,
   countries: (websiteId: string, days: RangeDays) =>
@@ -66,4 +68,13 @@ export const activityLogQueryOptions = (db: SupabaseClient, websiteId: string, p
     queryKey: insightKeys.log(websiteId, page),
     queryFn: () => getActivityLog(db, websiteId, page),
     staleTime: 30 * 1000
+  });
+
+/** Refreshed every minute: the to-do list and the day's numbers move during the day. */
+export const todayQueryOptions = (db: SupabaseClient, websiteId: string) =>
+  queryOptions({
+    queryKey: insightKeys.today(websiteId),
+    queryFn: () => getSiteToday(db, websiteId),
+    staleTime: 30 * 1000,
+    refetchInterval: 60 * 1000
   });

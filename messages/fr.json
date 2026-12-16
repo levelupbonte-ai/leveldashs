@@ -2984,7 +2984,8 @@
       "updated": "Dernière modification {date}",
       "neverUpdated": "Aucune modification de contenu pour l’instant.",
       "seeEverything": "Tout voir",
-      "details": "Détails"
+      "details": "Détails",
+      "followUp": "À suivre"
     },
     "analytics": {
       "privacy": "Respect de la vie privée : aucun cookie, aucune adresse IP ni donnée personnelle conservée.",
@@ -3465,6 +3466,28 @@
         "forms_archived": "Formulaire archivé",
         "support_ticket_created": "Ticket envoyé à LevelUp"
       }
+    },
+    "today": {
+      "title": "Aujourd’hui",
+      "todo": "À faire maintenant",
+      "numbers": "La journée en chiffres",
+      "allDone": "Tout est à jour. Rien n’attend de réponse.",
+      "since": "le plus ancien {when}",
+      "waitlist": "{count, plural, one {# personne en file d’attente} other {# personnes en file d’attente}}",
+      "members": "{count, plural, one {# membre attend une réponse} other {# membres attendent une réponse}}",
+      "bookings": "{count, plural, one {# rendez-vous à confirmer} other {# rendez-vous à confirmer}}",
+      "nextToday": "Prochain aujourd’hui à {time}",
+      "nextOn": "Prochain {date} à {time}",
+      "requests": "{count, plural, one {# nouvelle demande} other {# nouvelles demandes}}",
+      "paidToday": "Encaissé",
+      "payments": "{count, plural, one {# paiement} other {# paiements}}",
+      "noPaymentYet": "Aucun paiement pour l’instant",
+      "otherCurrencies": "{count, plural, one {+# devise} other {+# devises}}",
+      "vsLastWeek": "par rapport à la même heure la semaine dernière",
+      "bookingsToday": "Rendez-vous",
+      "requestsToday": "Demandes reçues",
+      "servedToday": "Clients servis",
+      "visitorsYesterday": "Visiteurs hier"
     }
   },
   "assistant": {
