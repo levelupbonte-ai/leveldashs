@@ -10,6 +10,7 @@ import { ChargesCard } from './charges-card';
 import { CurrentPlanCard } from './plan-card';
 import { PlanComparison } from './plan-comparison';
 import { PromoCodeCard } from './promo-code-card';
+import { RentalCard } from './rental-card';
 import { LimitMeters, UsagePanel } from './usage-cards';
 
 /**
@@ -44,6 +45,7 @@ export function BillingView({
         <CurrentPlanCard summary={summary} />
         <LimitMeters usage={summary.usage} />
       </div>
+      <RentalCard organizationId={organizationId} showMoney={summary.money !== null} />
       {autopay && summary.money && summary.can_manage && (
         <AutopayCard summary={summary} organizationId={organizationId} square={autopay} />
       )}

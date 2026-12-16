@@ -265,12 +265,24 @@ export async function buildChargePdf(
   y -= 30;
   const descLines = w.wrap(c.label, 10.5, 330, true);
   descLines.forEach((line, i) => w.text(line, M + 10, y - i * 14, { size: 10.5, bold: true }));
-  w.text(labels.money(c.base_amount, c.currency), amountX, y, { size: 10.5, align: 'right' });
+  // Several lines (a rental month: setup, plan, rent): each with its amount below the title.
+  const items = c.lines && c.lines.length > 1 ? c.lines.slice(0, 10) : null;
+  if (!items)
+    w.text(labels.money(c.base_amount, c.currency), amountX, y, { size: 10.5, align: 'right' });
   y -= descLines.length * 14;
   const sub = [labels.kind(c.kind), c.description].filter(Boolean).join(' · ');
   for (const line of w.wrap(sub, 9, 330).slice(0, 6)) {
     w.text(line, M + 10, y, { size: 9, color: MUTED });
     y -= 12;
+  }
+  if (items) {
+    y -= 6;
+    for (const item of items) {
+      const itemLines = w.wrap(item.label, 10, 330).slice(0, 3);
+      itemLines.forEach((line, i) => w.text(line, M + 10, y - i * 13, { size: 10 }));
+      w.text(labels.money(item.amount, c.currency), amountX, y, { size: 10, align: 'right' });
+      y -= itemLines.length * 13 + 4;
+    }
   }
   y -= 10;
   w.rule(y);

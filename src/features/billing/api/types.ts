@@ -88,6 +88,45 @@ export interface ChargeRow {
   payment_method: PaymentMethod | null;
   payment_reference: string | null;
   paid_amount: number | null;
+  /** What the invoice lists (cents); their sum is base_amount. Null: one line, the label. */
+  lines?: ChargeLine[] | null;
+  /** The rental month this charge pays ("mois n sur 24"). */
+  rental_month?: number | null;
+}
+
+export interface ChargeLine {
+  label: string;
+  amount: number;
+}
+
+/** Site sizes for a rental: Vitrine, Entreprise, Sur mesure. */
+export type RentalSize = 'showcase' | 'business' | 'custom';
+
+/** public.rental_status: the site rental, or null when the organization does not rent. */
+export interface RentalStatus {
+  size: RentalSize;
+  started_on: string;
+  months_to_own: number;
+  min_months: number;
+  setup_fee: number;
+  /** The rent of the site alone (cents); the plan is billed with it. */
+  monthly_amount: number;
+  plan_price: number;
+  plan_name: string | null;
+  /** Plan + rent while renting, the plan alone once the site is theirs. */
+  monthly_total: number;
+  currency: string;
+  months_paid: number;
+  current_month: number;
+  owned: boolean;
+  owned_at: string | null;
+  /** When the site is theirs if every month is paid on time. */
+  owns_on: string;
+  renting: boolean;
+  ended_at: string | null;
+  end_reason: 'owned' | 'left' | null;
+  can_leave: boolean;
+  buyout_amount: number;
 }
 
 export interface ActiveDiscount {

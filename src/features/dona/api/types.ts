@@ -81,6 +81,14 @@ export const DONA_LEVEL_PLAN: Record<DonaLevel, 'starter' | 'pro' | 'business'> 
   expert: 'business'
 };
 
+/**
+ * The plan that opens a level. While the site is rented, Essential does not
+ * include the visitor Dona: the first level comes with Pro.
+ */
+export function donaUpgradePlan(level: DonaLevel, renting = false): 'starter' | 'pro' | 'business' {
+  return renting && DONA_LEVEL_PLAN[level] === 'starter' ? 'pro' : DONA_LEVEL_PLAN[level];
+}
+
 /** How a level card shows: the one in use, one the plan allows, or one behind a bigger plan. */
 export function donaLevelStatus(
   level: DonaLevel,

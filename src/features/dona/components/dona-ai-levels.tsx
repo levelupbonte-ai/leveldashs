@@ -9,17 +9,18 @@ import { Progress } from '@/components/ui/progress';
 import { useErrorMessage } from '@/hooks/use-error-message';
 import { createClient } from '@/lib/supabase/client';
 import { cn } from '@/lib/utils';
-import { useMutation, useQueryClient, useSuspenseQuery } from '@tanstack/react-query';
+import { useMutation, useQuery, useQueryClient, useSuspenseQuery } from '@tanstack/react-query';
 import { useTranslations } from 'next-intl';
 import { toast } from 'sonner';
+import { rentalStatusQueryOptions } from '@/features/billing/api/queries';
 import { useSiteScope } from '@/features/site/components/use-site-scope';
 import { donaKeys, donaQueryOptions } from '../api/queries';
 import { setDonaLevel } from '../api/service';
 import {
-  DONA_LEVEL_PLAN,
   DONA_LEVELS,
   donaLevelRank,
   donaLevelStatus,
+  donaUpgradePlan,
   type DonaLevel,
   type DonaState
 } from '../api/types';
@@ -31,6 +32,8 @@ export function DonaAiLevels() {
   const scope = useSiteScope();
   const db = createClient();
   const { data: state } = useSuspenseQuery(donaQueryOptions(db, scope.websiteId));
+  // A rented site on Essential: Dona comes with Pro (the lock says so).
+  const { data: rental } = useQuery(rentalStatusQueryOptions(db, scope.organizationId));
   const t = useTranslations('dona.ai');
   const errorMessage = useErrorMessage();
   const queryClient = useQueryClient();
@@ -47,6 +50,7 @@ export function DonaAiLevels() {
   return (
     <DonaAiLevelsView
       state={state}
+      renting={rental?.renting === true}
       canEdit={scope.canEdit}
       pending={change.isPending ? change.variables : null}
       onChoose={(level) => change.mutate(level)}
@@ -57,11 +61,14 @@ export function DonaAiLevels() {
 /** Same page from plain data (no fetching), so it can be shown with any state. */
 export function DonaAiLevelsView({
   state,
+  renting = false,
   canEdit,
   pending,
   onChoose
 }: {
   state: DonaState;
+  /** The site is rented (not yet theirs). */
+  renting?: boolean;
   canEdit: boolean;
   pending: DonaLevel | null;
   onChoose: (level: DonaLevel) => void;
@@ -119,6 +126,7 @@ export function DonaAiLevelsView({
             <LevelCard
               key={level}
               level={level}
+              plan={donaUpgradePlan(level, renting)}
               status={donaLevelStatus(level, current, max)}
               canEdit={canEdit}
               pending={pending === level}
@@ -128,6 +136,13 @@ export function DonaAiLevelsView({
           ))}
         </CardContent>
       </Card>
+
+      {renting && max === 0 ? (
+        <p className='text-muted-foreground flex items-start gap-2 text-sm'>
+          <Icons.contract className='mt-0.5 size-4 shrink-0' />
+          <span>{t('rentalNote')}</span>
+        </p>
+      ) : null}
 
       <p className='text-muted-foreground flex items-start gap-2 text-sm'>
         <Icons.info className='mt-0.5 size-4 shrink-0' />
@@ -142,6 +157,7 @@ export function DonaAiLevelsView({
 
 function LevelCard({
   level,
+  plan,
   status,
   canEdit,
   pending,
@@ -149,6 +165,8 @@ function LevelCard({
   onChoose
 }: {
   level: DonaLevel;
+  /** The plan that opens this level for this organization. */
+  plan: 'starter' | 'pro' | 'business';
   status: 'current' | 'available' | 'locked';
   canEdit: boolean;
   pending: boolean;
@@ -180,7 +198,7 @@ function LevelCard({
           </span>
           <div>
             <p className='font-semibold'>{t(`levels.${level}.name`)}</p>
-            <p className='text-muted-foreground text-xs'>{tPlan(DONA_LEVEL_PLAN[level])}</p>
+            <p className='text-muted-foreground text-xs'>{tPlan(plan)}</p>
           </div>
         </div>
         {status === 'current' ? (
@@ -217,7 +235,7 @@ function LevelCard({
             href='/dashboard/billing'
             className={cn(buttonVariants({ variant: 'outline', size: 'sm' }), 'w-full')}
           >
-            {t('upgrade', { plan: tPlan(`${DONA_LEVEL_PLAN[level]}Name`) })}
+            {t('upgrade', { plan: tPlan(`${plan}Name`) })}
           </Link>
         ) : (
           <Button size='sm' className='w-full' disabled={!canEdit || busy} onClick={onChoose}>

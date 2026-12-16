@@ -1219,6 +1219,37 @@
         "unavailable": "Le formulaire de carte n’a pas pu se charger. Réessayez dans un instant.",
         "secure": "Sécurisé par Square : LevelUp ne voit jamais le numéro de votre carte."
       }
+    },
+    "rental": {
+      "title": "Location de votre site",
+      "month": "Mois {month} sur {total}",
+      "paid": "{paid} / {total} mois payés",
+      "ownsIn": "{count, plural, one {Votre site vous appartient dans # mois} other {Votre site vous appartient dans # mois}}",
+      "lastMonth": "Dernier mois : votre site vous appartient après ce paiement",
+      "ownsOn": "Si chaque mois est payé à temps, votre site vous appartient le {date}.",
+      "progressLabel": "Mois payés",
+      "eachMonth": "Chaque mois",
+      "planLine": "Abonnement {plan} : dashboard et hébergement",
+      "rentLine": "Location du site",
+      "afterOwned": "Une fois le site à vous, la location s’arrête : il reste l’abonnement {plan}.",
+      "planFallback": "LevelUp",
+      "commitment": "Engagement",
+      "commitmentLeft": "Engagement de {months} mois. Avant, le site est suspendu en cas d’arrêt ; votre nom de domaine reste à vous.",
+      "commitmentDone": "Engagement terminé : vous pouvez arrêter quand vous voulez. Votre nom de domaine reste à vous.",
+      "buyout": "{count, plural, one {Rachetez le dernier mois maintenant : {amount}.} other {Rachetez les # mois restants maintenant : {amount}.}}",
+      "buyoutButton": "Racheter mon site",
+      "buyoutSubject": "Rachat de mon site",
+      "size": {
+        "showcase": "Vitrine",
+        "business": "Entreprise",
+        "custom": "Sur mesure"
+      },
+      "owned": {
+        "title": "Votre site vous appartient",
+        "since": "Depuis le {date}.",
+        "paid": "Les 24 mois sont payés.",
+        "keeps": "Vous gardez le dashboard et l’hébergement avec l’abonnement {plan} : {amount} par mois."
+      }
     }
   },
   "info": {
@@ -5536,7 +5567,8 @@
       "lockedLabel": "Pas inclus dans votre forfait",
       "saved": "Niveau de Dona mis à jour",
       "fallback": "Si un modèle ne répond pas, Dona passe toute seule au niveau Rapide : elle ne reste jamais sans réponse.",
-      "viewer": "Seuls les éditeurs peuvent changer le niveau."
+      "viewer": "Seuls les éditeurs peuvent changer le niveau.",
+      "rentalNote": "Votre site est en location : Dona est incluse à partir du forfait Pro. Une fois le site à vous, l’abonnement Essential l’inclut."
     }
   }
 }

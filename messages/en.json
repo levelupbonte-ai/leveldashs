@@ -1219,6 +1219,37 @@
         "unavailable": "The card form could not load. Try again in a moment.",
         "secure": "Secured by Square: LevelUp never sees your card number."
       }
+    },
+    "rental": {
+      "title": "Your site rental",
+      "month": "Month {month} of {total}",
+      "paid": "{paid} / {total} months paid",
+      "ownsIn": "{count, plural, one {Your site is yours in # month} other {Your site is yours in # months}}",
+      "lastMonth": "Last month: your site is yours after this payment",
+      "ownsOn": "If every month is paid on time, your site is yours on {date}.",
+      "progressLabel": "Months paid",
+      "eachMonth": "Each month",
+      "planLine": "{plan} plan: dashboard and hosting",
+      "rentLine": "Site rental",
+      "afterOwned": "Once the site is yours, the rental stops: only the {plan} plan remains.",
+      "planFallback": "LevelUp",
+      "commitment": "Commitment",
+      "commitmentLeft": "{months}-month commitment. Stopping earlier suspends the site; your domain name stays yours.",
+      "commitmentDone": "Commitment complete: you can stop whenever you want. Your domain name stays yours.",
+      "buyout": "{count, plural, one {Buy out the last month now: {amount}.} other {Buy out the # remaining months now: {amount}.}}",
+      "buyoutButton": "Buy my site",
+      "buyoutSubject": "Buying out my site",
+      "size": {
+        "showcase": "Showcase",
+        "business": "Business",
+        "custom": "Custom"
+      },
+      "owned": {
+        "title": "Your site is yours",
+        "since": "Since {date}.",
+        "paid": "All 24 months are paid.",
+        "keeps": "You keep the dashboard and hosting with the {plan} plan: {amount} a month."
+      }
     }
   },
   "info": {
@@ -5536,7 +5567,8 @@
       "lockedLabel": "Not included in your plan",
       "saved": "Dona’s level updated",
       "fallback": "If a model does not answer, Dona switches to Fast on her own: she never leaves a visitor without an answer.",
-      "viewer": "Only editors can change the level."
+      "viewer": "Only editors can change the level.",
+      "rentalNote": "Your site is rented: Dona comes with the Pro plan. Once the site is yours, the Essential plan includes it."
     }
   }
 }

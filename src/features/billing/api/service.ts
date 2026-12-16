@@ -8,6 +8,7 @@ import type {
   BillingUsage,
   ChargeDocumentKind,
   RedeemResult,
+  RentalStatus,
   UpgradeRequestResult
 } from './types';
 
@@ -76,6 +77,16 @@ export async function getBillingSummary(
   });
   if (error) throw billingError(error, 'loadFailed');
   return data as BillingSummary;
+}
+
+/** The site rental (any member), or null when the organization does not rent. */
+export async function getRentalStatus(
+  db: SupabaseClient,
+  organizationId: string
+): Promise<RentalStatus | null> {
+  const { data, error } = await db.rpc('rental_status', { p_org: organizationId });
+  if (error) throw billingError(error, 'loadFailed');
+  return (data ?? null) as RentalStatus | null;
 }
 
 /** This period's consumption: storage, messages, assistant, team, websites. */
