@@ -353,6 +353,7 @@ BEGIN
         format('INSERT INTO public.organization_required_tasks (organization_id, task) VALUES (%L, %L)', o, 'profile'),
         format('INSERT INTO public.organization_billing (organization_id, plan_key, billing_note) VALUES (%L, %L, %L)', o, v_plan, m || ' billing note'),
         format('INSERT INTO public.billing_charges (organization_id, label, kind, base_amount, currency) VALUES (%L, %L, %L, %s, %L)', o, m || ' charge', 'one_off', num[k], 'usd'),
+        format('INSERT INTO public.organization_rentals (organization_id, started_on) VALUES (%L, current_date)', o),
         format('INSERT INTO public.discounts (organization_id, label, kind, value) VALUES (%L, %L, %L, 10)', o, m || ' discount', 'percent'),
         format('INSERT INTO public.discount_redemptions (discount_id, organization_id) SELECT id, organization_id FROM public.discounts WHERE organization_id = %L LIMIT 1', o),
         format('INSERT INTO public.plan_upgrade_requests (organization_id, plan_key, message) VALUES (%L, %L, %L)', o, v_plan, m || ' upgrade'),
