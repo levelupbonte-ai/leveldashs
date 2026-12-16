@@ -1,7 +1,7 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
 import { AppError } from '@/lib/errors';
 import { rpc } from '@/lib/supabase/rpc-error';
-import type { DonaSettings, DonaState } from './types';
+import type { DonaLevel, DonaSettings, DonaState } from './types';
 
 export async function getDonaState(db: SupabaseClient, websiteId: string): Promise<DonaState> {
   return rpc<DonaState>(db.rpc('dona_get_settings', { p_website_id: websiteId }));
@@ -29,6 +29,20 @@ export async function saveDonaSettings(
     p_booking: s.booking
   });
   // Turning Dona on without a monthly amount (Free plan).
+  if (error?.code === 'PT402') throw new AppError('planLimitReached', { cause: error });
+  return rpc<DonaState>(Promise.resolve({ data, error }));
+}
+
+/** Change Dona's brain level (editor and up; PT402 above the plan). */
+export async function setDonaLevel(
+  db: SupabaseClient,
+  websiteId: string,
+  level: DonaLevel
+): Promise<DonaState> {
+  const { data, error } = await db.rpc('dona_set_level', {
+    p_website_id: websiteId,
+    p_level: level
+  });
   if (error?.code === 'PT402') throw new AppError('planLimitReached', { cause: error });
   return rpc<DonaState>(Promise.resolve({ data, error }));
 }

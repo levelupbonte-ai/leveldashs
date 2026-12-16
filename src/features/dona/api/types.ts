@@ -57,6 +57,38 @@ export interface DonaState {
   files_pdf: boolean;
   booking_plan: boolean;
   booking_feature: boolean;
+  /** The level Dona uses now: the chosen one, lowered to the plan. */
+  level?: DonaLevel;
+  /** Highest level the plan allows: 0 none, 1 fast, 2 balanced, 3 expert. */
+  level_max?: number;
+}
+
+// ------------------------------------------------------------ brain level
+
+/** Dona's brain level (dona_settings.ai_level). The plan caps it; the database checks. */
+export const DONA_LEVELS = ['fast', 'balanced', 'expert'] as const;
+export type DonaLevel = (typeof DONA_LEVELS)[number];
+
+/** 1 fast, 2 balanced, 3 expert (same as private.dona_level_rank). */
+export function donaLevelRank(level: DonaLevel): number {
+  return DONA_LEVELS.indexOf(level) + 1;
+}
+
+/** The smallest plan that opens a level. */
+export const DONA_LEVEL_PLAN: Record<DonaLevel, 'starter' | 'pro' | 'business'> = {
+  fast: 'starter',
+  balanced: 'pro',
+  expert: 'business'
+};
+
+/** How a level card shows: the one in use, one the plan allows, or one behind a bigger plan. */
+export function donaLevelStatus(
+  level: DonaLevel,
+  current: DonaLevel | undefined,
+  max: number | undefined
+): 'current' | 'available' | 'locked' {
+  if (donaLevelRank(level) > (max ?? 0)) return 'locked';
+  return level === (current ?? 'fast') ? 'current' : 'available';
 }
 
 export const DONA_DEFAULTS: DonaSettings = {
