@@ -3487,7 +3487,14 @@
       "bookingsToday": "Rendez-vous",
       "requestsToday": "Demandes reçues",
       "servedToday": "Clients servis",
-      "visitorsYesterday": "Visiteurs hier"
+      "visitorsYesterday": "Visiteurs hier",
+      "agenda": "Agenda du jour",
+      "agendaEmpty": "Aucun rendez-vous aujourd’hui.",
+      "agendaMore": "{count, plural, one {Voir # autre rendez-vous} other {Voir les # autres rendez-vous}}",
+      "next": "Prochain",
+      "dona": "Dona aujourd’hui",
+      "donaConversations": "Conversations",
+      "donaTurns": "{count, plural, one {# échange} other {# échanges}}"
     }
   },
   "assistant": {
