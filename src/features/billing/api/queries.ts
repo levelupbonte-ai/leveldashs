@@ -1,6 +1,6 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
 import { queryOptions } from '@tanstack/react-query';
-import { getAutopay, getBillingSummary, getBillingUsage } from './service';
+import { getAutopay, getBillingSummary, getBillingUsage, getRentalStatus } from './service';
 
 export const billingKeys = {
   all: ['billing'] as const,
@@ -27,4 +27,11 @@ export const autopayQueryOptions = (db: SupabaseClient, organizationId: string) 
     queryKey: [...billingKeys.org(organizationId), 'autopay'] as const,
     queryFn: () => getAutopay(db, organizationId),
     staleTime: 15 * 1000
+  });
+
+export const rentalStatusQueryOptions = (db: SupabaseClient, organizationId: string) =>
+  queryOptions({
+    queryKey: [...billingKeys.org(organizationId), 'rental'] as const,
+    queryFn: () => getRentalStatus(db, organizationId),
+    staleTime: 60 * 1000
   });

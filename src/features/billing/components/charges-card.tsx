@@ -261,6 +261,7 @@ export function ChargesCard({
 
 function ChargeLabel({ charge }: { charge: ChargeRow }) {
   const t = useTranslations('billing.owe');
+  const format = useFormatter();
   return (
     <div className='min-w-0'>
       <p className='font-medium break-words'>{charge.label}</p>
@@ -270,6 +271,18 @@ function ChargeLabel({ charge }: { charge: ChargeRow }) {
         {t(`kind.${charge.kind}`)}
         {charge.description ? ` · ${charge.description}` : ''}
       </p>
+      {charge.lines && charge.lines.length > 1 ? (
+        <ul className='text-muted-foreground mt-1 space-y-0.5 text-xs'>
+          {charge.lines.map((line, i) => (
+            <li key={i} className='flex justify-between gap-3'>
+              <span className='break-words'>{line.label}</span>
+              <span className='shrink-0 tabular-nums'>
+                {formatMoney(format.number, line.amount, charge.currency)}
+              </span>
+            </li>
+          ))}
+        </ul>
+      ) : null}
     </div>
   );
 }

@@ -2,7 +2,13 @@
 import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
 import { DONA_ICONS } from '../icons';
-import { donaAccentHex, donaLevelRank, donaLevelStatus, donaOnAccent } from './types';
+import {
+  donaAccentHex,
+  donaLevelRank,
+  donaLevelStatus,
+  donaOnAccent,
+  donaUpgradePlan
+} from './types';
 
 describe('Dona look', () => {
   it('presets and custom colour', () => {
@@ -29,6 +35,12 @@ describe('Dona brain level', () => {
     assert.equal(donaLevelRank('fast'), 1);
     assert.equal(donaLevelRank('balanced'), 2);
     assert.equal(donaLevelRank('expert'), 3);
+  });
+  it('names the plan that opens a level (Pro for Dona while the site is rented)', () => {
+    assert.equal(donaUpgradePlan('fast'), 'starter');
+    assert.equal(donaUpgradePlan('fast', true), 'pro');
+    assert.equal(donaUpgradePlan('balanced', true), 'pro');
+    assert.equal(donaUpgradePlan('expert', true), 'business');
   });
   it('locks what the plan does not include', () => {
     // Essential (max 1)
