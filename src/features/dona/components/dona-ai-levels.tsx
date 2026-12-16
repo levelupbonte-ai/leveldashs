@@ -16,7 +16,6 @@ import { useSiteScope } from '@/features/site/components/use-site-scope';
 import { donaKeys, donaQueryOptions } from '../api/queries';
 import { setDonaLevel } from '../api/service';
 import {
-  DONA_LEVEL_MODELS,
   DONA_LEVEL_PLAN,
   DONA_LEVELS,
   donaLevelRank,
@@ -203,15 +202,6 @@ function LevelCard({
                 className={cn('h-1.5 w-5 rounded-full', i <= rank ? 'bg-primary' : 'bg-muted')}
               />
             ))}
-          </span>
-        </div>
-        <div className='flex items-start justify-between gap-3 text-xs'>
-          <span className='text-muted-foreground shrink-0'>{t('models')}</span>
-          <span className='text-right font-mono'>
-            {[
-              ...DONA_LEVEL_MODELS[level],
-              ...(level === 'fast' ? [] : [t('levels.fast.name')])
-            ].join(' → ')}
           </span>
         </div>
       </div>

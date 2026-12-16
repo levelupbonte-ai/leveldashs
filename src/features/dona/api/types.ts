@@ -74,13 +74,6 @@ export function donaLevelRank(level: DonaLevel): number {
   return DONA_LEVELS.indexOf(level) + 1;
 }
 
-/** The models each level runs, best first (the visitor Dona, src/lib/dona-visitor.ts on the main site). */
-export const DONA_LEVEL_MODELS: Record<DonaLevel, string[]> = {
-  fast: ['GPT-OSS 120B', 'DeepSeek'],
-  balanced: ['Gemini 3 Flash'],
-  expert: ['Gemini 3.5 Flash', 'Gemini 3 Flash']
-};
-
 /** The smallest plan that opens a level. */
 export const DONA_LEVEL_PLAN: Record<DonaLevel, 'starter' | 'pro' | 'business'> = {
   fast: 'starter',
