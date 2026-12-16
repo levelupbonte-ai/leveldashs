@@ -1,6 +1,7 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
 import { rpc } from '@/lib/supabase/rpc-error';
 import type {
+  SiteToday,
   ActivityItem,
   ActivityLogPage,
   AnalyticsSummary,
@@ -14,6 +15,11 @@ import type {
 
 export function getSiteCapabilities(db: SupabaseClient, websiteId: string) {
   return rpc<SiteCapabilities | null>(db.rpc('site_capabilities', { p_website_id: websiteId }));
+}
+
+/** What needs doing today, the agenda and the day in numbers (site_today). */
+export function getSiteToday(db: SupabaseClient, websiteId: string) {
+  return rpc<SiteToday>(db.rpc('site_today', { p_website_id: websiteId }));
 }
 
 export function getOverviewStats(db: SupabaseClient, websiteId: string, days: RangeDays) {

@@ -2984,7 +2984,8 @@
       "updated": "Last change {date}",
       "neverUpdated": "No content change yet.",
       "seeEverything": "See everything",
-      "details": "Details"
+      "details": "Details",
+      "followUp": "To follow up"
     },
     "analytics": {
       "privacy": "Privacy-friendly: no cookies, no IP address or personal data stored.",
@@ -3465,6 +3466,28 @@
         "forms_archived": "Form archived",
         "support_ticket_created": "Ticket sent to LevelUp"
       }
+    },
+    "today": {
+      "title": "Today",
+      "todo": "To do now",
+      "numbers": "The day in numbers",
+      "allDone": "All caught up. Nothing is waiting for an answer.",
+      "since": "oldest {when}",
+      "waitlist": "{count, plural, one {# person in the walk-in line} other {# people in the walk-in line}}",
+      "members": "{count, plural, one {# member is waiting for an answer} other {# members are waiting for an answer}}",
+      "bookings": "{count, plural, one {# booking to confirm} other {# bookings to confirm}}",
+      "nextToday": "Next today at {time}",
+      "nextOn": "Next {date} at {time}",
+      "requests": "{count, plural, one {# new request} other {# new requests}}",
+      "paidToday": "Paid",
+      "payments": "{count, plural, one {# payment} other {# payments}}",
+      "noPaymentYet": "No payment yet",
+      "otherCurrencies": "{count, plural, one {+# currency} other {+# currencies}}",
+      "vsLastWeek": "compared with the same time last week",
+      "bookingsToday": "Bookings",
+      "requestsToday": "Requests",
+      "servedToday": "Walk-ins served",
+      "visitorsYesterday": "Visitors yesterday"
     }
   },
   "assistant": {

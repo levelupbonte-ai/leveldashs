@@ -199,3 +199,51 @@ export interface ActivityLogPage {
   total: number;
   rows: ActivityLogEntry[];
 }
+
+/** public.site_today: the business day of one website (its own time zone). */
+export interface TodayMoney {
+  /** ISO 4217, lower case. */
+  currency: string;
+  /** Minor unit (cents). */
+  amount: number;
+  count: number;
+}
+
+export interface TodayAppointment {
+  id: string;
+  /** HH:MM:SS, business time. */
+  time: string;
+  customer_name: string;
+  service_name: string | null;
+  team_member_name: string | null;
+  status: 'pending' | 'confirmed' | 'completed' | 'no_show';
+  price_label: string | null;
+}
+
+export interface SiteToday {
+  /** YYYY-MM-DD in `timezone`. */
+  date: string;
+  timezone: string;
+  generated_at: string;
+  todo: {
+    /** null when the caller may not read the member inbox (below editor). */
+    member_messages: { waiting: number; oldest_at: string | null } | null;
+    requests: {
+      new: number;
+      oldest_at: string | null;
+      by_type: { form_type: string; count: number }[];
+    };
+    bookings_to_confirm: { count: number; next_date: string | null; next_time: string | null };
+    waitlist: { waiting: number; oldest_at: string | null };
+  };
+  agenda: TodayAppointment[];
+  numbers: {
+    paid_today: TodayMoney[];
+    paid_same_time_last_week: TodayMoney[];
+    bookings_today: number;
+    requests_today: number;
+    waitlist_served_today: number;
+    visitors_yesterday: number;
+  };
+  dona: { conversations: number; turns: number } | null;
+}

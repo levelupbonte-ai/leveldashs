@@ -19,6 +19,7 @@ import { fillDays, percentChange } from '../lib/range';
 import { DailyArea, DailyBars, VIZ_COLORS, VIZ_OTHER, type ChartSeries } from './charts';
 import { RangeTabs, useRange } from './range-tabs';
 import { StatTile, type StatTileProps } from './stat-tile';
+import { TodayPanel } from './today-panel';
 import { useFormTypeLabel } from './use-labels';
 import { useNow } from '../lib/use-now';
 
@@ -45,29 +46,32 @@ export function SiteDashboard() {
     (!!dataKey && (counts?.[dataKey] ?? 0) > 0);
 
   return (
-    <div
-      className={cn('space-y-6 transition-opacity', isPending && 'opacity-60')}
-      aria-busy={isPending}
-    >
-      <div className='flex flex-wrap items-center justify-between gap-3'>
-        <p className='text-muted-foreground text-sm'>{t('rangeHint', { count: stats.days })}</p>
-        <RangeTabs value={range} onChange={setRange} />
-      </div>
+    <div className='space-y-6'>
+      <TodayPanel has={(f) => has(f)} tracked={(counts?.traffic_days ?? 0) > 0} />
+      <div
+        className={cn('space-y-6 transition-opacity', isPending && 'opacity-60')}
+        aria-busy={isPending}
+      >
+        <div className='flex flex-wrap items-center justify-between gap-3'>
+          <p className='text-muted-foreground text-sm'>{t('rangeHint', { count: stats.days })}</p>
+          <RangeTabs value={range} onChange={setRange} />
+        </div>
 
-      <AttentionRow stats={stats} has={has} />
-      <KpiRow stats={stats} caps={caps} has={has} />
+        <AttentionRow stats={stats} has={has} />
+        <KpiRow stats={stats} caps={caps} has={has} />
 
-      <div className='grid grid-cols-1 gap-4 xl:grid-cols-2'>
-        <TrafficChart stats={stats} caps={caps} />
-        {has('payments', 'payments') && <RevenueChart stats={stats} />}
-        <SubmissionsChart stats={stats} />
-        {has('bookings', 'appointments') && <BookingsChart stats={stats} />}
-        {stats.studio && stats.studio.projects_total > 0 && <StudioChart stats={stats} />}
-      </div>
+        <div className='grid grid-cols-1 gap-4 xl:grid-cols-2'>
+          <TrafficChart stats={stats} caps={caps} />
+          {has('payments', 'payments') && <RevenueChart stats={stats} />}
+          <SubmissionsChart stats={stats} />
+          {has('bookings', 'appointments') && <BookingsChart stats={stats} />}
+          {stats.studio && stats.studio.projects_total > 0 && <StudioChart stats={stats} />}
+        </div>
 
-      <div className='grid grid-cols-1 gap-4 lg:grid-cols-2'>
-        <SiteHealthCard caps={caps} />
-        <WeeklySummaryCard />
+        <div className='grid grid-cols-1 gap-4 lg:grid-cols-2'>
+          <SiteHealthCard caps={caps} />
+          <WeeklySummaryCard />
+        </div>
       </div>
     </div>
   );
@@ -90,40 +94,21 @@ function TileGrid({ tiles }: { tiles: (StatTileProps | false | null | undefined)
 function AttentionRow({ stats, has }: { stats: OverviewStats; has: Has }) {
   const t = useTranslations('insights.overview');
   const pr = stats.project_requests;
+  // New requests, bookings to confirm and walk-ins are in the Today panel.
+  if (!pr && !(has('quotes') || stats.quotes.open > 0)) return null;
   return (
     <section aria-labelledby='attention-title' className='space-y-2'>
       <h2 id='attention-title' className='text-sm font-medium'>
-        {t('attention')}
+        {t('followUp')}
       </h2>
       <TileGrid
         tiles={[
-          {
-            label: t('newRequests'),
-            value: stats.submissions.new,
-            hint: t('openRequests', { count: stats.submissions.open }),
-            icon: 'inbox',
-            href: '/dashboard/site/requests'
-          },
           !!pr && {
             label: t('newProjectRequests'),
             value: pr.new,
             hint: t('qualifiedInRange', { count: pr.qualified }),
             icon: 'briefcase',
             href: '/dashboard/site/project-requests'
-          },
-          has('bookings', 'appointments') && {
-            label: t('toConfirm'),
-            value: stats.bookings.pending,
-            hint: t('today', { count: stats.bookings.today }),
-            icon: 'calendar',
-            href: '/dashboard/site/appointments'
-          },
-          has('waitlist', 'waitlist') && {
-            label: t('waitingNow'),
-            value: stats.waitlist.waiting,
-            hint: t('servedToday', { count: stats.waitlist.served_today }),
-            icon: 'hourglass',
-            href: '/dashboard/site/waitlist'
           },
           (has('quotes') || stats.quotes.open > 0) && {
             label: t('openQuotes'),

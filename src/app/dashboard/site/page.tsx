@@ -5,7 +5,8 @@ import { SitePage } from '@/features/site/components/site-page';
 import { SiteDashboard } from '@/features/insights/components/site-dashboard';
 import {
   capabilitiesQueryOptions,
-  overviewStatsQueryOptions
+  overviewStatsQueryOptions,
+  todayQueryOptions
 } from '@/features/insights/api/queries';
 import { rangeSearchParamsCache } from '@/lib/searchparams';
 
@@ -24,6 +25,7 @@ export default async function Page(props: { searchParams: Promise<SearchParams> 
       prefetch={(qc, db, websiteId) => {
         void qc.prefetchQuery(overviewStatsQueryOptions(db, websiteId, range));
         void qc.prefetchQuery(capabilitiesQueryOptions(db, websiteId));
+        void qc.prefetchQuery(todayQueryOptions(db, websiteId));
       }}
     >
       <SiteDashboard />
