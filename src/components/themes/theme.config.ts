@@ -10,6 +10,10 @@ export const THEMES = [
     value: 'modern'
   },
   {
+    name: 'Horizon',
+    value: 'horizon'
+  },
+  {
     name: 'Terracotta',
     value: 'claude'
   },
