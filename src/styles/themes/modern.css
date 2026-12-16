@@ -155,8 +155,11 @@
 }
 
 /* Cards: soft shadow, gentle lift when they are links. */
+/* Keep the card's 1px edge (drawn as a ring, i.e. a box-shadow) under the soft shadow. */
 [data-theme='modern'] [data-slot='card'] {
-  box-shadow: var(--shadow-sm);
+  box-shadow:
+    0 0 0 1px color-mix(in oklch, var(--foreground) 9%, transparent),
+    var(--shadow-sm);
   transition:
     box-shadow 0.2s ease,
     transform 0.2s ease,
@@ -164,7 +167,9 @@
 }
 [data-theme='modern'] a:hover > [data-slot='card'],
 [data-theme='modern'] a:focus-visible > [data-slot='card'] {
-  box-shadow: var(--shadow-md);
+  box-shadow:
+    0 0 0 1px color-mix(in oklch, var(--foreground) 12%, transparent),
+    var(--shadow-md);
   transform: translateY(-1px);
 }
 [data-theme='modern'].dark [data-slot='card'] {
