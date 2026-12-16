@@ -127,7 +127,8 @@
       "promoCodes": "Codes promo",
       "siteConfig": "Réglages à distance",
       "health": "Santé du site",
-      "dona": "Dona sur votre site"
+      "dona": "Dona sur votre site",
+      "ai": "IA"
     }
   },
   "admin": {
@@ -5488,6 +5489,55 @@
         "school": "Toque de diplômé",
         "paw": "Patte"
       }
+    },
+    "ai": {
+      "page": {
+        "title": "IA",
+        "description": "Choisissez le cerveau de Dona sur votre site. Plus le niveau est haut, plus ses réponses sont réfléchies."
+      },
+      "summary": {
+        "level": "Niveau utilisé",
+        "live": "En ligne",
+        "off": "Éteinte",
+        "month": "Conversations ce mois-ci",
+        "used": "{used} / {limit}",
+        "noPlan": "Non incluse dans votre forfait",
+        "settings": "Réglages de Dona"
+      },
+      "levelsTitle": "Cerveau de Dona",
+      "levelsDescription": "Votre forfait décide du niveau le plus haut. Vous pouvez changer quand vous voulez, sans frais.",
+      "levels": {
+        "fast": {
+          "name": "Rapide",
+          "description": "Réponses quasi instantanées. Idéal pour les questions simples : horaires, prix, services."
+        },
+        "balanced": {
+          "name": "Équilibré",
+          "description": "Plus de nuance et de contexte, pour les visiteurs qui posent des questions détaillées."
+        },
+        "expert": {
+          "name": "Expert",
+          "description": "Le plus réfléchi : longues questions, comparaisons et conseils personnalisés."
+        }
+      },
+      "plans": {
+        "starter": "Essential et plus",
+        "pro": "Pro et plus",
+        "business": "Premium",
+        "starterName": "Essential",
+        "proName": "Pro",
+        "businessName": "Premium"
+      },
+      "depth": "Réflexion",
+      "models": "Modèles",
+      "current": "Actuel",
+      "inUse": "En cours d’utilisation",
+      "choose": "Choisir ce niveau",
+      "upgrade": "Passer à {plan}",
+      "lockedLabel": "Pas inclus dans votre forfait",
+      "saved": "Niveau de Dona mis à jour",
+      "fallback": "Si un modèle ne répond pas, Dona passe toute seule au niveau Rapide : elle ne reste jamais sans réponse.",
+      "viewer": "Seuls les éditeurs peuvent changer le niveau."
     }
   }
 }

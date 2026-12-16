@@ -200,6 +200,15 @@ export const navGroups: NavGroup[] = [
         access: { requireWebsite: true }
       },
       {
+        // Dona's brain level (Rapide / Équilibré / Expert), capped by the plan.
+        title: 'ai',
+        url: '/dashboard/site/ai',
+        icon: 'brain',
+        isActive: false,
+        items: [],
+        access: { requireWebsite: true }
+      },
+      {
         title: 'assistant',
         url: '/dashboard/site/assistant',
         icon: 'starMark',

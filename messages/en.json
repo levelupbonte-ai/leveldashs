@@ -127,7 +127,8 @@
       "promoCodes": "Promo codes",
       "siteConfig": "Remote settings",
       "health": "Site health",
-      "dona": "Dona on your site"
+      "dona": "Dona on your site",
+      "ai": "AI"
     }
   },
   "admin": {
@@ -5488,6 +5489,55 @@
         "school": "Graduation cap",
         "paw": "Paw"
       }
+    },
+    "ai": {
+      "page": {
+        "title": "AI",
+        "description": "Choose Dona’s brain on your website. The higher the level, the more thoughtful her answers."
+      },
+      "summary": {
+        "level": "Level in use",
+        "live": "Live",
+        "off": "Off",
+        "month": "Conversations this month",
+        "used": "{used} / {limit}",
+        "noPlan": "Not included in your plan",
+        "settings": "Dona settings"
+      },
+      "levelsTitle": "Dona’s brain",
+      "levelsDescription": "Your plan sets the highest level. You can switch any time, at no cost.",
+      "levels": {
+        "fast": {
+          "name": "Fast",
+          "description": "Near-instant answers. Ideal for simple questions: hours, prices, services."
+        },
+        "balanced": {
+          "name": "Balanced",
+          "description": "More nuance and context, for visitors who ask detailed questions."
+        },
+        "expert": {
+          "name": "Expert",
+          "description": "The most thoughtful: long questions, comparisons and tailored advice."
+        }
+      },
+      "plans": {
+        "starter": "Essential and up",
+        "pro": "Pro and up",
+        "business": "Premium",
+        "starterName": "Essential",
+        "proName": "Pro",
+        "businessName": "Premium"
+      },
+      "depth": "Reasoning",
+      "models": "Models",
+      "current": "Current",
+      "inUse": "In use",
+      "choose": "Choose this level",
+      "upgrade": "Upgrade to {plan}",
+      "lockedLabel": "Not included in your plan",
+      "saved": "Dona’s level updated",
+      "fallback": "If a model does not answer, Dona switches to Fast on her own: she never leaves a visitor without an answer.",
+      "viewer": "Only editors can change the level."
     }
   }
 }
