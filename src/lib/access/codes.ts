@@ -113,6 +113,7 @@ export function isAccessFlowPath(path: string): boolean {
   return (
     path.startsWith('/auth/accept-invite') ||
     path.startsWith('/auth/activate') ||
-    path.startsWith('/auth/connect')
+    path.startsWith('/auth/connect') ||
+    path.startsWith('/auth/site-request')
   );
 }

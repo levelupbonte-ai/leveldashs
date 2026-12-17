@@ -358,6 +358,7 @@ BEGIN
         format('INSERT INTO public.discount_redemptions (discount_id, organization_id) SELECT id, organization_id FROM public.discounts WHERE organization_id = %L LIMIT 1', o),
         format('INSERT INTO public.plan_upgrade_requests (organization_id, plan_key, message) VALUES (%L, %L, %L)', o, v_plan, m || ' upgrade'),
         format('INSERT INTO public.access_requests (user_id, business_name, organization_id, phone) VALUES (%L, %L, %L, %L)', members[k], m || ' business', o, '+1555000300' || k),
+        format('INSERT INTO public.site_requests (user_id, site_slug, site_name, size, mode, business_name, phone) VALUES (%L, %L, %L, %L, %L, %L, %L)', u, m || '-site', m || ' site', 'showcase', 'rent', m || ' business', '+1555000400' || k),
         format('INSERT INTO public.legal_acceptances (user_id, version, source) VALUES (%L, %L, %L)', u, '2026-01-01', 'signup'),
         format('INSERT INTO public.contract_signatures (contract_id, organization_id, signer_email, signer_name, signer_title, consent, document_hash, user_id) VALUES (%L, %L, %L, %L, %L, true, %L, %L)', contracts[k], o, m || '-signer@test.local', 'Signer ' || m, 'CEO', repeat('a', 64), u),
         format('INSERT INTO storage.objects (bucket_id, name, owner) VALUES (%L, %L, %L)', 'media', o || '/' || w || '/' || m || '-file.jpg', u),
@@ -450,6 +451,7 @@ BEGIN
   results := results || pg_temp.judge('A: foreign hq_staff rows', pg_temp.foreign_rows('hq_staff', 'user_id', owners[1]), false, NULL, '^0$');
   results := results || pg_temp.judge('A: foreign legal_acceptances rows', pg_temp.foreign_rows('legal_acceptances', 'user_id', owners[1]), false, NULL, '^0$');
   results := results || pg_temp.judge('A: foreign access_requests rows', pg_temp.foreign_rows('access_requests', 'user_id', owners[1]), false, NULL, '^0$');
+  results := results || pg_temp.judge('A: foreign site_requests rows', pg_temp.foreign_rows('site_requests', 'user_id', owners[1]), false, NULL, '^0$');
   results := results || pg_temp.judge('A: foreign chat_participants rows', pg_temp.foreign_rows('chat_participants', 'user_id', owners[1]), false, NULL, '^0$');
   SELECT count(*) INTO n FROM public.studio_projects;
   results := results || (CASE WHEN n = 0 THEN 'PASS' ELSE 'FAIL' END || ' A sees no LevelStudio project (' || n || ')');
@@ -551,6 +553,8 @@ BEGIN
       ('admin_get_site_access', format('SELECT public.admin_get_site_access(%L)::text', sites[2]), true, NULL),
       ('admin_update_website', format('SELECT public.admin_update_website(%L, %L, NULL, NULL, NULL, NULL)::text', sites[2], 'suspended'), true, NULL),
       ('admin_list_access_requests', 'SELECT public.admin_list_access_requests()::text', true, NULL),
+      ('admin_list_site_requests', 'SELECT public.admin_list_site_requests()::text', true, NULL),
+      ('admin_review_site_request', format('SELECT public.admin_review_site_request(%L::uuid, true, %L)::text', gen_random_uuid(), 'evil'), true, NULL),
       ('admin_list_billing_orgs', 'SELECT public.admin_list_billing_orgs()::text', true, NULL),
       ('hq_get_client', format('SELECT public.hq_get_client(%L::uuid)::text', orgs[2]), true, NULL),
       ('hq_list_clients', 'SELECT public.hq_list_clients(NULL, NULL, NULL, 1, 20, NULL)::text', true, NULL),
