@@ -1538,6 +1538,38 @@
       "final_check": "Final checks",
       "ready": "Demo ready",
       "cancelled": "Cancelled"
+    },
+    "siteRequestSent": {
+      "subject": "Your request for the {site} site — LevelUp",
+      "title": "Request received",
+      "line1": "Thank you! Your request for the {site} site reached the LevelUp team.",
+      "rent1": "Setup fee: paid once, before we adapt the site.",
+      "rent2": "Every month: the site amount + your plan, hosting included.",
+      "rent3": "12-month commitment from the first monthly invoice; after that you can stop anytime.",
+      "rent4": "After 24 paid months, only your plan remains. Your domain name and your content stay yours.",
+      "buy1": "Buy at once: the price is on quote, the team sends it in its answer.",
+      "buy2": "Then only your monthly plan, hosting included. Code ownership follows Section 3 of the terms.",
+      "nothingToPay": "Nothing to pay now: we confirm everything with you before the first invoice.",
+      "site": "Site",
+      "how": "How",
+      "size": "Size",
+      "mode": {
+        "rent": "Rent",
+        "buy": "Buy at once"
+      },
+      "sizes": {
+        "showcase": "Showcase",
+        "business": "Business",
+        "custom": "Custom"
+      },
+      "cta": "Follow my request",
+      "terms": "Full terms: levelup-ecosystem.com/terms, Sections 5.8 (rent) and 5.1 (buy)."
+    },
+    "siteRequestTeam": {
+      "subject": "New \"I want this site\" request: {site} ({business})",
+      "title": "New site request",
+      "line": "{business} ({email}) wants this site.",
+      "cta": "Answer in HQ"
     }
   },
   "brandImage": {
@@ -1814,6 +1846,51 @@
       "activated": "Access activated. Opening your dashboard…",
       "signedInAs": "Signed in as {email}",
       "back": "Back"
+    },
+    "siteRequest": {
+      "metaTitle": "I want this site",
+      "title": "I want this site",
+      "description": "Tell us how you want this site. Nothing to pay now: the LevelUp team answers you by e-mail.",
+      "titleList": "My site requests",
+      "descriptionList": "Your \"I want this site\" requests and the LevelUp team's answers.",
+      "siteLabel": "The site",
+      "modeLabel": "How do you want this site?",
+      "modeRent": "Rent it",
+      "modeBuy": "Buy it at once",
+      "modeRentHint": "A setup fee once, then a monthly amount, hosting included. Terms: section 5.8.",
+      "modeBuyHint": "Price on quote: the team sends you the amount in its answer. Then only your monthly plan. Terms: Section 5.1.",
+      "sizeLabel": "Site size",
+      "sizeShowcase": "Showcase",
+      "sizeBusiness": "Business",
+      "sizeCustom": "Custom",
+      "businessName": "Your business name",
+      "businessRequired": "Enter your business name (2 characters minimum).",
+      "phone": "Phone (optional)",
+      "message": "Your message (optional)",
+      "messagePlaceholder": "Your business, what you want to change, your timing…",
+      "submit": "Send my request",
+      "nothingToPay": "Nothing to pay now. We confirm everything with you before the first invoice.",
+      "sent": "Request sent. The LevelUp team answers you here and by e-mail.",
+      "listTitle": "My requests",
+      "pendingHint": "Waiting for the LevelUp team's answer.",
+      "empty": "No request yet. Pick a site on levelup-ecosystem.com and click \"I want this site\".",
+      "signedInAs": "Signed in as {email}",
+      "backDashboard": "Back to the dashboard",
+      "backSite": "See the other sites",
+      "status": {
+        "pending": "Pending",
+        "accepted": "Accepted",
+        "declined": "Declined"
+      },
+      "modeShort": {
+        "rent": "Rent",
+        "buy": "Buy"
+      },
+      "sizeShort": {
+        "showcase": "Showcase",
+        "business": "Business",
+        "custom": "Custom"
+      }
     }
   },
   "profile": {
