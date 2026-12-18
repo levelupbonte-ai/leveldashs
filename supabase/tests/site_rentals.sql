@@ -60,7 +60,9 @@ BEGIN
   EXCEPTION WHEN OTHERS THEN
     results := results || (CASE WHEN SQLSTATE = '22023' THEN 'ok' ELSE 'FAIL ' || SQLSTATE END || ' minimum cannot exceed months to own');
   END;
-  j := public.admin_set_rental(org_r, (current_date - interval '3 months')::date, 'showcase');
+  -- Explicit 24 months / 12 minimum at 20 $ (the defaults are 15 / 0 since
+  -- 20261225100000_three_products_offer.sql, tested in rental_offer.sql).
+  j := public.admin_set_rental(org_r, (current_date - interval '3 months')::date, 'showcase', null, 2000, 24, 12);
   results := results || (CASE WHEN (j ->> 'months_to_own')::int = 24 AND (j ->> 'min_months')::int = 12
       AND (j ->> 'setup_fee')::int = 14900 AND (j ->> 'monthly_amount')::int = 2000
       AND (j ->> 'current_month')::int = 4 AND (j ->> 'months_paid')::int = 0
@@ -72,18 +74,18 @@ BEGIN
   -- (read as the test owner: the audit log is only readable by staff with a verified second factor)
   results := results || (CASE WHEN EXISTS (SELECT 1 FROM public.hq_audit_log WHERE action = 'billing.rental_set' AND target_id = org_r::text)
     THEN 'ok' ELSE 'FAIL' END || ' logged in HQ audit');
-  results := results || (CASE WHEN private.dona_monthly_limit(ws_r) = 0 AND private.dona_level_max(ws_r) = 0
+  results := results || (CASE WHEN private.dona_monthly_limit(ws_r) = 100 AND private.dona_level_max(ws_r) = 1
       AND private.dona_monthly_limit(ws_o) = 100
-    THEN 'ok' ELSE 'FAIL' END || ' renting on Essential: no Dona (other Essential client keeps 100)');
+    THEN 'ok' ELSE 'FAIL' END || ' renting on Essential: Dona included like any Essential client (100)');
 
-  -- The renter cannot turn Dona on.
+  -- The renter can turn Dona on (Essential includes it).
   EXECUTE 'SET LOCAL ROLE authenticated';
   PERFORM set_config('request.jwt.claims', json_build_object('sub', u_r, 'aal', 'aal2', 'role', 'authenticated')::text, true);
   BEGIN
     PERFORM public.dona_save_settings(ws_r, true, 'Dona', 'blue', 'right', null, null, null);
-    results := results || 'FAIL renter turned Dona on'::text;
+    results := results || 'ok renter on Essential can turn Dona on'::text;
   EXCEPTION WHEN OTHERS THEN
-    results := results || (CASE WHEN SQLSTATE = 'PT402' THEN 'ok' ELSE 'FAIL ' || SQLSTATE END || ' renter cannot turn Dona on (Pro needed)');
+    results := results || ('FAIL renter on Essential could not turn Dona on: ' || SQLSTATE);
   END;
   j := public.rental_status(org_r);
   results := results || (CASE WHEN (j ->> 'current_month')::int = 4 THEN 'ok' ELSE 'FAIL' END || ' owner reads the rental');

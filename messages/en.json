@@ -1247,7 +1247,7 @@
       "owned": {
         "title": "Your site is yours",
         "since": "Since {date}.",
-        "paid": "All 24 months are paid.",
+        "paid": "Every rental month is paid.",
         "keeps": "You keep the dashboard and hosting with the {plan} plan: {amount} a month."
       }
     }
@@ -1544,9 +1544,9 @@
       "title": "Request received",
       "line1": "Thank you! Your request for the {site} site reached the LevelUp team.",
       "rent1": "Setup fee: paid once, before we adapt the site.",
-      "rent2": "Every month: the site amount + your plan, hosting included.",
-      "rent3": "12-month commitment from the first monthly invoice; after that you can stop anytime.",
-      "rent4": "After 24 paid months, only your plan remains. Your domain name and your content stay yours.",
+      "rent2": "Every month: the site amount, hosting included. The dashboard and Dona are optional, billed apart.",
+      "rent3": "No commitment: you can stop anytime. If a payment is 15 days late, the site is paused until it is paid.",
+      "rent4": "After 15 paid months the site is yours: domain, content and design. You can pay the rest early, without penalty.",
       "buy1": "Buy at once: the price is on quote, the team sends it in its answer.",
       "buy2": "Then only your monthly plan, hosting included. Code ownership follows Section 3 of the terms.",
       "nothingToPay": "Nothing to pay now: we confirm everything with you before the first invoice.",

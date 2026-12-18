@@ -5,24 +5,34 @@ repos fit together, the rules that never bend, and how to work with the owner.
 The same file is kept in `leveldashs`, `app.levelup-ecosystem` and `levelstudio`;
 when you change it, change all three copies.
 
-Last updated: 2026-12-10.
+Last updated: 2026-12-18.
 
 ## 1. What LevelUp sells
 
-One sentence: **LevelUp gives a business Dona and one dashboard to run its
-website. Dona answers visitors 24/7, takes bookings and brings every message to
-the owner. We can also build the site.**
+Three products, always shown apart (owner decision, 2026-12-18): **Dona alone**
+on a site the client already has, **the platform** (dashboard, Dona, bookings)
+and **the website**, bought or rented until it is the client's.
 
 | # | Product | Price | Source of truth |
 | --- | --- | --- | --- |
-| 1 | Dashboard subscription with Dona (Free · Essential · Pro · Premium) | Free · 39 · 99 · 199 USD / month | `leveldashs/docs/offer.md` |
-| 2 | A website built by the team | from 500 USD, once | `leveldashs/docs/offer.md` |
+| 1 | Dona alone, on the client's own site | 29 USD / month | `leveldashs/docs/offer.md`, `public.levelup_offer()` |
+| 2 | The platform: Dashboard alone (no AI) · Essential (dashboard + Dona + bookings) · Pro · Custom · Free (messages only) | 29 · 49 · 99 USD / month · quote · 0 | same |
+| 3 | The website: Simple · Business · Custom | buy from 750 · 1,300 USD · quote; or rent 149 USD setup + 45 · 85 USD / month, the site is theirs after 15 payments | same |
 
-- **Dona** is the name and face of our AI everywhere. She is included in the
-  plans and is never sold on her own.
+- Every price comes from `public.levelup_offer()`; pages and the sales Dona
+  read it, nothing else may write a price. Show one price at a time, tied to one
+  product and one visitor path, never a shop-like grid, never "$45/mo" without
+  the 149 USD setup.
+- Website and dashboard are billed apart; Dona and the dashboard are optional
+  with a site. A site we built gets one month of the dashboard free as a trial.
+  Hosting is included in every plan for sites we built (and in the rent).
+- Premium (199 USD) and the "from 500 USD" build are retired for new clients;
+  existing clients keep their price and features (never changed without their
+  agreement). Names: Essential / Pro / Custom for plans, Simple / Business /
+  Custom for website sizes; never "Starter" or "Premium" on screen.
 - **LevelStudio** is Dona's free workspace: the visitor describes the business,
   Dona builds a preview, an idea of the future site, and can keep editing it on
-  request. The team builds the real site (product 2). Credits are a convenience.
+  request. The team builds the real site (product 3). Credits are a convenience.
 - Never invent a price, a number, a testimonial or a claim. Prices live only
   where `docs/offer.md` says.
 
@@ -121,8 +131,8 @@ dashboard ──▶ Supabase as the signed-in user (RLS)
   - **No section numbers.** No "01 / 02 / 03", "T01", "Service 01" or I/II/III
     in front of titles. A real step counter (1, 2, 3 in a "how it works" list)
     is fine.
-  - Plans: show Free and Essential first, the rest behind "See all plans".
-    The highlighted plan is labelled "Recommended", never "Most chosen".
+  - Plans: no toggles, no grid of every price; the visitor picks a path
+    first. The highlighted plan is labelled "Recommended", never "Most chosen".
 - Black Pater and Final Stop do not get Dona until they pay (Black Pater's
   Dona allowance is set to 0). Their sites carry a copy of the old widget: when
   they pay, copy the new `dona.js` and allow the secure-card frame in their CSP.

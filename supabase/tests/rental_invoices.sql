@@ -1,4 +1,5 @@
--- Site rental, part 2 (20261222100000_rental_sizes_invoices.sql): sizes and invoices.
+-- Site rental, part 2 (20261222100000_rental_sizes_invoices.sql, prices of
+-- 20261225100000_three_products_offer.sql): sizes and invoices.
 -- Runs in a transaction that always rolls back: synthetic orgs only.
 DO $t$
 DECLARE
@@ -26,24 +27,18 @@ BEGIN
   -- Sizes.
   j := public.admin_set_rental(org_r, current_date, 'showcase');
   results := results || (CASE WHEN j ->> 'size' = 'showcase' AND (j ->> 'setup_fee')::int = 14900
-      AND (j ->> 'monthly_amount')::int = 2000 AND (j ->> 'plan_price')::int = 3900
-      AND (j ->> 'monthly_total')::int = 5900
-    THEN 'ok' ELSE 'FAIL ' || j::text END || ' Vitrine: 149 $ + 20 $, total 59 $/month with Essential');
+      AND (j ->> 'monthly_amount')::int = 4500 AND (j ->> 'plan_price')::int = 4900
+      AND (j ->> 'monthly_total')::int = 9400 AND (j ->> 'months_to_own')::int = 15 AND (j ->> 'min_months')::int = 0
+    THEN 'ok' ELSE 'FAIL ' || j::text END || ' Simple: 149 $ + 45 $ x 15, total 94 $/month with Essential (optional)');
   j := public.admin_set_rental(org_r, current_date, 'business');
-  results := results || (CASE WHEN (j ->> 'setup_fee')::int = 24900 AND (j ->> 'monthly_amount')::int = 3500
-      AND (j ->> 'monthly_total')::int = 7400
-    THEN 'ok' ELSE 'FAIL ' || j::text END || ' Entreprise: 249 $ + 35 $, total 74 $/month');
+  results := results || (CASE WHEN (j ->> 'setup_fee')::int = 14900 AND (j ->> 'monthly_amount')::int = 8500
+      AND (j ->> 'monthly_total')::int = 13400
+    THEN 'ok' ELSE 'FAIL ' || j::text END || ' Business: 149 $ + 85 $, total 134 $/month with Essential');
   BEGIN
     PERFORM public.admin_set_rental(org_c, current_date, 'custom');
     results := results || 'FAIL custom without a quote accepted'::text;
   EXCEPTION WHEN OTHERS THEN
     results := results || (CASE WHEN SQLSTATE = '22023' THEN 'ok' ELSE 'FAIL ' || SQLSTATE END || ' Sur mesure needs a quote');
-  END;
-  BEGIN
-    PERFORM public.admin_set_rental(org_c, current_date, 'custom', 50000, 4000);
-    results := results || 'FAIL custom below 50 $ accepted'::text;
-  EXCEPTION WHEN OTHERS THEN
-    results := results || (CASE WHEN SQLSTATE = '22023' THEN 'ok' ELSE 'FAIL ' || SQLSTATE END || ' Sur mesure: 50 $/month minimum');
   END;
   j := public.admin_set_rental(org_c, current_date, 'custom', 59900, 6500);
   results := results || (CASE WHEN (j ->> 'setup_fee')::int = 59900 AND (j ->> 'monthly_amount')::int = 6500
@@ -61,14 +56,14 @@ BEGIN
 
   -- Month 1: setup + plan + rent, one invoice.
   c1 := public.admin_create_rental_charge(org_r);
-  results := results || (CASE WHEN (c1 ->> 'rental_month')::int = 1 AND (c1 ->> 'amount')::int = 14900 + 3900 + 2000
+  results := results || (CASE WHEN (c1 ->> 'rental_month')::int = 1 AND (c1 ->> 'amount')::int = 14900 + 4900 + 4500
       AND jsonb_array_length(c1 -> 'lines') = 3
       AND c1 -> 'lines' -> 0 ->> 'label' LIKE 'Mise en ligne%'
       AND c1 -> 'lines' -> 1 ->> 'label' = 'Abonnement Essential : dashboard et hébergement'
-      AND c1 -> 'lines' -> 2 ->> 'label' = 'Location du site Vitrine, mois 1 sur 24'
-      AND c1 ->> 'description' = 'Votre site vous appartient dans 23 mois'
+      AND c1 -> 'lines' -> 2 ->> 'label' = 'Location du site Vitrine, mois 1 sur 15'
+      AND c1 ->> 'description' = 'Votre site vous appartient dans 14 mois'
       AND c1 ->> 'kind' = 'setup' AND NOT (c1 ->> 'already')::boolean
-    THEN 'ok' ELSE 'FAIL ' || c1::text END || ' month 1: 149 + 39 + 20 = 208 $, 3 lines');
+    THEN 'ok' ELSE 'FAIL ' || c1::text END || ' month 1: 149 + 49 + 45 = 243 $, 3 lines');
   results := results || (CASE WHEN (public.admin_create_rental_charge(org_r) ->> 'id') = c1 ->> 'id'
     THEN 'ok' ELSE 'FAIL' END || ' asking again returns the same unpaid invoice');
 
@@ -104,17 +99,17 @@ BEGIN
   EXECUTE 'SET LOCAL ROLE authenticated';
   PERFORM set_config('request.jwt.claims', json_build_object('sub', u_admin, 'aal', 'aal2', 'role', 'authenticated')::text, true);
   c2 := public.admin_create_rental_charge(org_r);
-  results := results || (CASE WHEN (c2 ->> 'rental_month')::int = 2 AND (c2 ->> 'amount')::int = 5900
+  results := results || (CASE WHEN (c2 ->> 'rental_month')::int = 2 AND (c2 ->> 'amount')::int = 9400
       AND jsonb_array_length(c2 -> 'lines') = 2 AND c2 ->> 'kind' = 'subscription'
-      AND c2 -> 'lines' -> 1 ->> 'label' = 'Location du site Vitrine, mois 2 sur 24'
-    THEN 'ok' ELSE 'FAIL ' || c2::text END || ' month 2: 39 + 20 = 59 $, 2 lines');
+      AND c2 -> 'lines' -> 1 ->> 'label' = 'Location du site Vitrine, mois 2 sur 15'
+    THEN 'ok' ELSE 'FAIL ' || c2::text END || ' month 2: 49 + 45 = 94 $, 2 lines');
 
   -- A custom price agreed for the plan is used, and never erased.
   PERFORM public.admin_set_rental(org_p, current_date, 'business');
   c2 := public.admin_create_rental_charge(org_p);
-  results := results || (CASE WHEN (c2 ->> 'amount')::int = 24900 + 7900 + 3500
+  results := results || (CASE WHEN (c2 ->> 'amount')::int = 14900 + 7900 + 8500
       AND c2 -> 'lines' -> 1 ->> 'label' = 'Abonnement Pro : dashboard et hébergement'
-    THEN 'ok' ELSE 'FAIL ' || c2::text END || ' Pro at an agreed 79 $: 249 + 79 + 35');
+    THEN 'ok' ELSE 'FAIL ' || c2::text END || ' Pro at an agreed 79 $: 149 + 79 + 85');
   EXECUTE 'RESET ROLE';
   UPDATE public.billing_charges SET status = 'paid', paid_at = now() WHERE id = (c2 ->> 'id')::uuid;
   results := results || (CASE WHEN (SELECT custom_price FROM public.organization_billing WHERE organization_id = org_p) = 7900
@@ -135,15 +130,25 @@ BEGIN
       WHERE (c ->> 'rental_month')::int = 2 AND jsonb_array_length(c -> 'lines') = 2)
     THEN 'ok' ELSE 'FAIL' END || ' billing page receives the lines');
   j := public.rental_status(org_r);
-  results := results || (CASE WHEN (j ->> 'months_paid')::int = 1 AND (j ->> 'monthly_total')::int = 5900
+  results := results || (CASE WHEN (j ->> 'months_paid')::int = 1 AND (j ->> 'monthly_total')::int = 9400
       AND j ->> 'plan_name' = 'Essential'
-    THEN 'ok' ELSE 'FAIL ' || j::text END || ' client status: 1 paid, 59 $/month');
+    THEN 'ok' ELSE 'FAIL ' || j::text END || ' client status: 1 paid, 94 $/month');
   EXECUTE 'RESET ROLE';
 
   -- Once theirs, the rent stops: no more rental invoice, total = plan.
   UPDATE public.organization_rentals SET owned_at = now(), ended_at = now(), end_reason = 'owned' WHERE organization_id = org_r;
   j := private.rental_json(org_r);
-  results := results || (CASE WHEN (j ->> 'monthly_total')::int = 3900 THEN 'ok' ELSE 'FAIL ' || j::text END || ' owned: 39 $/month, the plan alone');
+  results := results || (CASE WHEN (j ->> 'monthly_total')::int = 4900 THEN 'ok' ELSE 'FAIL ' || j::text END || ' owned: 49 $/month, the plan alone');
+
+  -- A renter without a plan (Free) pays the rent alone: hosting is included.
+  UPDATE public.organization_billing SET plan_key = 'free' WHERE organization_id = org_c;
+  EXECUTE 'SET LOCAL ROLE authenticated';
+  PERFORM set_config('request.jwt.claims', json_build_object('sub', u_admin, 'aal', 'aal2', 'role', 'authenticated')::text, true);
+  c2 := public.admin_create_rental_charge(org_c);
+  results := results || (CASE WHEN (c2 ->> 'amount')::int = 59900 + 6500 AND jsonb_array_length(c2 -> 'lines') = 2
+      AND NOT EXISTS (SELECT 1 FROM jsonb_array_elements(c2 -> 'lines') l WHERE l ->> 'label' LIKE 'Abonnement%')
+    THEN 'ok' ELSE 'FAIL ' || c2::text END || ' renting on Free: setup + rent, no plan line');
+  EXECUTE 'RESET ROLE';
   EXECUTE 'SET LOCAL ROLE authenticated';
   PERFORM set_config('request.jwt.claims', json_build_object('sub', u_admin, 'aal', 'aal2', 'role', 'authenticated')::text, true);
   BEGIN
