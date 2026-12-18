@@ -29,19 +29,42 @@ site.** We can also build or redo the site, but that is the second product.
 - **One story on the showcase**: existing site + Dona + dashboard first, website
   builds second, developers in the footer. No security claims (see below).
 
-## What we sell: two things, nothing else
+## What we sell: three products (owner decision, 2026-12-18)
+
+Three different products, shown as such everywhere. Display rule: **one price
+visible at a time, always tied to one product and one visitor path**, never a
+shop-like grid of prices, no toggles inside plans.
 
 | # | Product | Price | For whom |
 | --- | --- | --- | --- |
-| 1 | **The dashboard subscription, with Dona** | Free · 39 · 99 · 199 USD / month | **existing sites first** (Wix, WordPress, Shopify, Webflow, HTML) connected with the LevelUp tag, and the sites we build |
-| 2 | **A website built by the team** | from 500 USD, once | no site yet, or a site to redo |
+| 1 | **Dona alone** (plan key `dona`) | 29 USD / month | a business that has its own site and only wants Dona: a quota of conversations, messages by e-mail, a simple list of conversations. No bookings, no statistics, no reviews, no full dashboard |
+| 2 | **The platform**: Dashboard alone (`dashboard`, no AI) · **Essential** (`starter`: dashboard + Dona + bookings) · **Pro** (`pro`: team, client e-mails, higher limits) · **Custom** (on quote: large AI volume, special needs) · **Free** (`free`: see your messages, nothing else; the fallback after a rental or a cancellation) | 29 · 49 · 99 USD / month · quote · 0 | sites we built and existing sites |
+| 3 | **The website**, bought or rented until it is yours | Simple from 750 USD, or 149 setup + 45 / month x 15 · Business from 1,300 USD, or 149 setup + 85 / month x 15 · Custom / e-commerce on quote | no site yet, or a site to redo |
+
+- Website and dashboard are two products billed apart: Dona and the dashboard
+  are optional with a site, never forced. A site we built gets **one month of
+  the dashboard free** as a trial; after that the client pays a plan or stays on Free.
+- **Hosting is included in every plan** (Free and Dona alone too) for a site we
+  built, and in the rent while renting. A site is only switched off by the
+  rental pause. Dona alone on a site hosted elsewhere does not host that site.
+- **Rental**: no commitment; a payment 15 days late pauses the site (reminders
+  on days 1, 7 and 14), paying again reactivates it; the site is the client's
+  (domain, content, design) only after the 15th payment; paying the balance
+  early makes it theirs at once, without penalty.
+- The source code of Dona and the dashboard is never included; a buy-out is
+  possible on request, paid, with a written contract.
+- **Premium** (key `business`, 199 USD) is no longer offered: `listed = false`
+  keeps it at its price for the organizations already on it. Existing clients
+  keep their price and features (never changed without their agreement).
+- Names: Essential / Pro / Custom only for the platform; Simple / Business /
+  Custom only for website sizes. "Starter" and "Premium" are not shown.
 
 Not products (owner decision, 2026-12-03):
 
 - **LevelStudio** is Dona's free workspace (chat + canvas, see Direction above), not a second
   business. Credits (5 USD / 50) are a convenience.
 - **Dona** is the name and face of our AI everywhere (LevelStudio, the dashboard,
-  client portals). It is part of the products, never sold on its own.
+  client portals). Since 2026-12-18 she is also sold alone (product 1).
 - **Black Pater, Final Stop…** are clients and showcases.
 - **Website security checks** are not offered (owner decision, 2026-12-07): no
   review or audit of a client's site is sold or promised.
@@ -80,39 +103,43 @@ Everything else serves that:
 
 ## Prices (the only ones)
 
+Every page of the main site and the sales Dona read them from
+`public.levelup_offer()` (migration `20261226100000_three_products_offer.sql`);
+nothing else may write a price.
+
 | What | Price | Where it lives |
 | --- | --- | --- |
+| Dona alone (key `dona`) | 29 USD / month | `public.plans` (listed = false until the dashboard limits it; set up by the team) |
+| Dashboard alone (key `dashboard`) | 29 USD / month | `public.plans` (same) |
+| **Essential** (key `starter`) | 49 USD / month, bookings included | `public.plans` |
+| **Pro** (key `pro`) | 99 USD / month | `public.plans` |
+| Custom plan | on quote | `levelup_offer().custom_plan` |
+| **Free** (key `free`) | 0 | `public.plans` |
+| Premium (key `business`) | 199 USD / month, existing clients only | `public.plans` (listed = false) |
+| Website, buy | Simple from 750 USD, Business from 1,300 USD, Custom on quote | `private.rental_size_prices` (`buy_from`) |
+| Website, rent | 149 USD setup + 45 (Simple) or 85 (Business) USD / month, 15 months to own; Custom on quote | `private.rental_size_prices`, `levelup_offer().rental` |
+| Rental rules | pause after 15 days late, reminders days 1 / 7 / 14, no early-payoff penalty, 1 month dashboard trial | `levelup_offer().rules` |
+| Dona conversations per month | Dona alone 100, Essential 100, Pro 500 (to confirm after measuring the real cost per conversation) | `public.plans.limits.dona_visitor_conversations_month`; a per-site allowance in `private.dona_allowance` wins |
 | AI draft in LevelStudio | free (60 credits once per account) | LevelStudio |
 | LevelStudio credits | 5 USD for 50 credits | `private.studio_credit_pack` |
-| Website build | **from 500 USD** (event pages from 250 USD), estimated from what the client picks in "Start a project" | showcase `src/lib/site-pricing.ts` |
-| Custom systems / anything bigger | quote confirmed by the team | — |
-| Price of a portfolio project ("a site like this: from X USD", or on quote) + recommended plan | per project, set by the team | `public.showcase_projects` (price_mode, price_from, recommended_plan), edited in Case studies (dashboard and HQ) |
-| **Pro included with a website build** | the first **month** of Pro free, then the client picks a plan (or stays on Free) | showcase `src/lib/site-pricing.ts` (`PRO_MONTHS_INCLUDED`); applied as a 100 % Pro discount for 1 month in HQ > Billing > Discounts |
-| **Free** plan (key `free`) | 0: every new site starts here. Statistics and messages only (hosting kept for free LevelStudio sites), no AI assistant, 100 MB storage (owner decision, 2026-12-07; migration `20261207120000`) | `public.plans` |
-| **Essential** plan (key `starter`) | 39 USD / month | `public.plans` |
-| **Pro** plan (key `pro`) | 99 USD / month | `public.plans` |
-| **Premium** plan (key `business`) | 199 USD / month | `public.plans` |
-| **Dona on the client's site** (visitor conversations per month, included, never an add-on) | Free 0, Essential 100, Pro 500, Premium 2,000 (starting amounts, to confirm after the lot 2 test) | `public.plans.limits.dona_visitor_conversations_month` (migration `20261209100000`); a per-site allowance in `private.dona_allowance` wins |
+| Price of a portfolio project + recommended plan | per project | `public.showcase_projects` (price_mode, price_from, recommended_plan) |
 
-- Monthly plans are read from `public.plans` everywhere: the dashboard billing
-  page, invoices and the public pricing page (`public.levelup_offer()`, which
-  returns the active, listed, paid plans). The three paid plans are the same on
-  the website and in the dashboard; change them only here and in `public.plans`.
 - `plans.listed = false` keeps a plan for the organizations already on it
   (renewals keep working) without offering it.
-- Retired: the paid human demo (19 USD, see `human-demo.md`), the 11 USD team
-  improvement (never built), the "Secure + Care" bundle and "Premium Care".
+- Retired: the "from 500 USD" build, the 24-month rental with a 12-month
+  commitment, Premium for new clients, the paid human demo (19 USD), the 11 USD
+  team improvement, "Secure + Care" and "Premium Care".
 
 ## The client journey
 
 1. Free draft in LevelStudio (or "Start a project" on the website).
 2. "I want this site for real": the project request reaches the team.
-3. The studio shows the estimate (from 500 USD: base + each chosen feature),
-   an AI explanation and the recommended plan; the team confirms the quote.
-4. A built site comes with **1 month of Pro free** (owner decision, 2026-12-07,
-   replacing the 3 months decided on 2026-12-06: no build price plus a subscription
-   from day one). After that the client picks
-   Essential, Pro or Premium, or stays on Free, billed in the dashboard.
+3. The studio shows the estimate (base + each chosen feature, from the website
+   prices above), an AI explanation and the recommended plan; the team confirms
+   the quote. The client buys the site or rents it (15 months to own).
+4. A built site comes with **1 month of the dashboard free** as a trial. After
+   that the client picks Dona alone, Dashboard, Essential or Pro, or stays on
+   Free, billed in the dashboard.
 5. Portfolio projects show their price (or "on quote") and the plan we recommend,
    so a visitor knows what a site like this costs. Projects already bought by a
    client (Final Stop) and bespoke ones (Aurelia, Black Pater, LevelMovie) are on quote.

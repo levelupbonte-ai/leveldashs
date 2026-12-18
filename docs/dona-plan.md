@@ -29,7 +29,7 @@ clients' own websites that answers their visitors.
 ## 1. Rules (decided before anything is built)
 
 1. **No new subscription, no add-on.** Dona is included in the plans that
-   already exist (`docs/offer.md`: Free, Essential 39, Pro 99, Premium 199). Each
+   already exist (`docs/offer.md`: Free, Dona alone 29, Dashboard 29, Essential 49, Pro 99). Each
    plan gives a monthly amount of Dona; a bigger plan gives more. Nothing is
    sold "on the side". The offer stays: a site built by the team + the dashboard
    subscription.
