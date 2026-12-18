@@ -61,7 +61,7 @@ BEGIN
     results := results || (CASE WHEN SQLSTATE = '22023' THEN 'ok' ELSE 'FAIL ' || SQLSTATE END || ' minimum cannot exceed months to own');
   END;
   -- Explicit 24 months / 12 minimum at 20 $ (the defaults are 15 / 0 since
-  -- 20261225100000_three_products_offer.sql, tested in rental_offer.sql).
+  -- 20261226100000_three_products_offer.sql, tested in rental_offer.sql).
   j := public.admin_set_rental(org_r, (current_date - interval '3 months')::date, 'showcase', null, 2000, 24, 12);
   results := results || (CASE WHEN (j ->> 'months_to_own')::int = 24 AND (j ->> 'min_months')::int = 12
       AND (j ->> 'setup_fee')::int = 14900 AND (j ->> 'monthly_amount')::int = 2000

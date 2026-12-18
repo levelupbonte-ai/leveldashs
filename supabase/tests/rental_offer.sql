@@ -1,5 +1,5 @@
 -- The public offer (20261223100000_rental_offer.sql, three products since
--- 20261225100000_three_products_offer.sql). Read-only; always rolls back.
+-- 20261226100000_three_products_offer.sql). Read-only; always rolls back.
 DO $t$
 DECLARE
   j jsonb;

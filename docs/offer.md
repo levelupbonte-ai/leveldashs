@@ -104,7 +104,7 @@ Everything else serves that:
 ## Prices (the only ones)
 
 Every page of the main site and the sales Dona read them from
-`public.levelup_offer()` (migration `20261225100000_three_products_offer.sql`);
+`public.levelup_offer()` (migration `20261226100000_three_products_offer.sql`);
 nothing else may write a price.
 
 | What | Price | Where it lives |

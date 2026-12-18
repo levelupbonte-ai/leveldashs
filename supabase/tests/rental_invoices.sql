@@ -1,5 +1,5 @@
 -- Site rental, part 2 (20261222100000_rental_sizes_invoices.sql, prices of
--- 20261225100000_three_products_offer.sql): sizes and invoices.
+-- 20261226100000_three_products_offer.sql): sizes and invoices.
 -- Runs in a transaction that always rolls back: synthetic orgs only.
 DO $t$
 DECLARE
