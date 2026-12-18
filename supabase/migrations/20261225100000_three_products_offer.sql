@@ -132,6 +132,9 @@ where key = 'starter';
 -- Premium: kept for the organizations already on it, no longer offered.
 update public.plans set listed = false where key = 'business';
 
+-- Portfolio projects no longer recommend Premium: Pro is the biggest plan on sale.
+update public.showcase_projects set recommended_plan = 'pro' where recommended_plan = 'business';
+
 -- Dona alone and Dashboard alone.
 insert into public.plans (key, name, description, price_monthly, currency, limits, features, sort_order, active, is_default, listed)
 values
