@@ -3,6 +3,8 @@ import type { SearchParams } from 'nuqs/server';
 import { getTranslations } from 'next-intl/server';
 import { SitePage } from '@/features/site/components/site-page';
 import { AnalyticsView } from '@/features/insights/components/analytics-view';
+import { metaPixelQueryOptions } from '@/features/site/api/queries';
+import { MetaPixelCard } from '@/features/site/components/meta-pixel-card';
 import { analyticsQueryOptions, countriesQueryOptions } from '@/features/insights/api/queries';
 import { rangeSearchParamsCache } from '@/lib/searchparams';
 
@@ -21,9 +23,13 @@ export default async function Page(props: { searchParams: Promise<SearchParams> 
       prefetch={(qc, db, websiteId) => {
         void qc.prefetchQuery(analyticsQueryOptions(db, websiteId, range));
         void qc.prefetchQuery(countriesQueryOptions(db, websiteId, range));
+        void qc.prefetchQuery(metaPixelQueryOptions(db, websiteId));
       }}
     >
-      <AnalyticsView />
+      <div className='space-y-6'>
+        <AnalyticsView />
+        <MetaPixelCard />
+      </div>
     </SitePage>
   );
 }

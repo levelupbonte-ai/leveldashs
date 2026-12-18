@@ -3021,6 +3021,32 @@
         "body": "Votre site est sur le plan gratuit. Passez à Essentiel, Pro ou Premium quand il vous faut plus.",
         "cta": "Voir les plans"
       }
+    },
+    "metaPixel": {
+      "title": "Pixel Meta",
+      "description": "Mesurez vos pubs Facebook et Instagram sur ce site.",
+      "proBadge": "Pro",
+      "on": "Actif",
+      "off": "En pause",
+      "locked": "Le Pixel Meta est inclus dans les forfaits Pro et Premium.",
+      "lockedSaved": "Votre forfait n’inclut plus le Pixel Meta : il est en pause. Votre ID de Pixel est conservé.",
+      "upgrade": "Voir les forfaits",
+      "what": {
+        "ads": "Voyez quelles pubs amènent des visites, des demandes et des réservations.",
+        "retarget": "Remontrez vos pubs aux personnes qui ont visité votre site.",
+        "events": "Envoyé à Meta : pages vues, demandes de formulaire (Lead) et réservations (Schedule). Jamais ce que les visiteurs écrivent.",
+        "consent": "Rien n’est envoyé avant que le visiteur accepte sur le bandeau cookies de votre site."
+      },
+      "idLabel": "ID du Pixel",
+      "idHelp": "Dans le Gestionnaire d’événements Meta : Sources de données › votre pixel › Paramètres. Chiffres seulement.",
+      "invalid": "Un ID de Pixel a de 10 à 20 chiffres.",
+      "enabled": "Charger le pixel sur mon site",
+      "privacy": "Mentionnez le Pixel Meta et ses cookies dans la politique de confidentialité de votre site. Vous êtes responsable de votre pixel et de vos pubs chez Meta.",
+      "adminOnly": "Seuls le propriétaire ou un admin de l’entreprise peuvent changer le pixel.",
+      "save": "Enregistrer",
+      "remove": "Retirer le pixel",
+      "saved": "Pixel Meta enregistré.",
+      "removed": "Pixel Meta retiré."
     }
   },
   "insights": {

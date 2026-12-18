@@ -3,6 +3,7 @@ import { infiniteQueryOptions, queryOptions } from '@tanstack/react-query';
 import type { CollectionDef } from '../config/collections';
 import type { MediaCursor, MediaFilters } from './types';
 import {
+  getMetaPixel,
   getSeoSettings,
   getWebsiteIntegration,
   listAppointments,
@@ -35,7 +36,8 @@ export const siteKeys = {
   blocks: (websiteId: string) => [...siteKeys.website(websiteId), 'blocks'] as const,
   overview: (websiteId: string) => [...siteKeys.website(websiteId), 'overview'] as const,
   integration: (websiteId: string) => [...siteKeys.website(websiteId), 'integration'] as const,
-  seo: (websiteId: string) => [...siteKeys.website(websiteId), 'seo'] as const
+  seo: (websiteId: string) => [...siteKeys.website(websiteId), 'seo'] as const,
+  metaPixel: (websiteId: string) => [...siteKeys.website(websiteId), 'meta-pixel'] as const
 };
 
 export const collectionQueryOptions = (db: SupabaseClient, def: CollectionDef, websiteId: string) =>
@@ -109,4 +111,10 @@ export const seoQueryOptions = (db: SupabaseClient, websiteId: string) =>
   queryOptions({
     queryKey: siteKeys.seo(websiteId),
     queryFn: () => getSeoSettings(db, websiteId)
+  });
+
+export const metaPixelQueryOptions = (db: SupabaseClient, websiteId: string) =>
+  queryOptions({
+    queryKey: siteKeys.metaPixel(websiteId),
+    queryFn: () => getMetaPixel(db, websiteId)
   });

@@ -215,6 +215,8 @@ BEGIN
       'get_public_waitlist', 'get_public_website', 'get_site_bundle', 'get_ticket_status', 'hq_sign_in_attempt',
       'join_waitlist', 'record_project_qualification', 'send_site_message', 'site_ingest_payment', 'submit_form',
       'submit_project_request', 'tag_ping', 'track_pageview',
+      -- Meta Pixel ID for the LevelUp tag (live site, plan Pro+)
+      'get_site_meta_pixel',
       -- e-mail campaigns: unsubscribe links (token) and the worker / webhook (worker key)
       'email_unsubscribe', 'email_unsubscribe_info', 'email_worker_due', 'email_worker_claim',
       'email_worker_record', 'email_ingest_event');
@@ -359,6 +361,7 @@ BEGIN
         format('INSERT INTO public.plan_upgrade_requests (organization_id, plan_key, message) VALUES (%L, %L, %L)', o, v_plan, m || ' upgrade'),
         format('INSERT INTO public.access_requests (user_id, business_name, organization_id, phone) VALUES (%L, %L, %L, %L)', members[k], m || ' business', o, '+1555000300' || k),
         format('INSERT INTO public.site_requests (user_id, site_slug, site_name, size, mode, business_name, phone) VALUES (%L, %L, %L, %L, %L, %L, %L)', u, m || '-site', m || ' site', 'showcase', 'rent', m || ' business', '+1555000400' || k),
+        format('INSERT INTO public.site_meta_pixels (website_id, organization_id, pixel_id) VALUES (%L, %L, %L)', w, o, '12345678901' || k),
         format('INSERT INTO public.legal_acceptances (user_id, version, source) VALUES (%L, %L, %L)', u, '2026-01-01', 'signup'),
         format('INSERT INTO public.contract_signatures (contract_id, organization_id, signer_email, signer_name, signer_title, consent, document_hash, user_id) VALUES (%L, %L, %L, %L, %L, true, %L, %L)', contracts[k], o, m || '-signer@test.local', 'Signer ' || m, 'CEO', repeat('a', 64), u),
         format('INSERT INTO storage.objects (bucket_id, name, owner) VALUES (%L, %L, %L)', 'media', o || '/' || w || '/' || m || '-file.jpg', u),

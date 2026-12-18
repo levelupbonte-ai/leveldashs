@@ -3021,6 +3021,32 @@
         "body": "Your site is on the free plan. Move to Essential, Pro or Premium when you need more.",
         "cta": "See the plans"
       }
+    },
+    "metaPixel": {
+      "title": "Meta Pixel",
+      "description": "Measure your Facebook and Instagram ads on this website.",
+      "proBadge": "Pro",
+      "on": "On",
+      "off": "Off",
+      "locked": "The Meta Pixel is included in the Pro and Premium plans.",
+      "lockedSaved": "Your plan no longer includes the Meta Pixel, so it is paused. Your Pixel ID is kept.",
+      "upgrade": "See the plans",
+      "what": {
+        "ads": "See which ads bring visits, requests and bookings.",
+        "retarget": "Show your ads again to people who visited your site.",
+        "events": "Sent to Meta: page views, form requests (Lead) and bookings (Schedule). Never what visitors type.",
+        "consent": "Nothing is sent before the visitor accepts on your site's cookie banner."
+      },
+      "idLabel": "Pixel ID",
+      "idHelp": "In Meta Events Manager: Data sources › your pixel › Settings. Numbers only.",
+      "invalid": "A Pixel ID has 10 to 20 digits.",
+      "enabled": "Load the pixel on my site",
+      "privacy": "Mention the Meta Pixel and its cookies in your site's privacy policy. You are responsible for your pixel and your ads at Meta.",
+      "adminOnly": "Only an owner or admin of this business can change the pixel.",
+      "save": "Save",
+      "remove": "Remove the pixel",
+      "saved": "Meta Pixel saved.",
+      "removed": "Meta Pixel removed."
     }
   },
   "insights": {

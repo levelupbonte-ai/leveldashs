@@ -738,3 +738,43 @@ export async function verifySiteLink(websiteId: string): Promise<LinkCheck> {
   ];
   throw new AppError(known.find((code) => code === body?.error) ?? 'generic');
 }
+
+/** The website's Meta Pixel (Pro and Premium) and whether its plan includes it. */
+export interface MetaPixelState {
+  allowed: boolean;
+  pixel: { pixel_id: string; enabled: boolean; updated_at: string } | null;
+}
+
+export async function getMetaPixel(db: SupabaseClient, websiteId: string): Promise<MetaPixelState> {
+  const [allowed, row] = await Promise.all([
+    db.rpc('meta_pixel_allowed', { p_website_id: websiteId }),
+    db
+      .from('site_meta_pixels')
+      .select('pixel_id, enabled, updated_at')
+      .eq('website_id', websiteId)
+      .maybeSingle()
+  ]);
+  if (allowed.error) fail(allowed.error);
+  if (row.error) fail(row.error);
+  return { allowed: allowed.data === true, pixel: row.data ?? null };
+}
+
+/** Save, switch or remove (empty ID) the Meta Pixel. Admins only (checked by the database). */
+export async function saveMetaPixel(
+  db: SupabaseClient,
+  websiteId: string,
+  pixelId: string,
+  enabled: boolean
+) {
+  const { error } = await db.rpc('set_site_meta_pixel', {
+    p_website_id: websiteId,
+    p_pixel_id: pixelId,
+    p_enabled: enabled
+  });
+  if (error) {
+    if (error.code === 'PT402') throw new AppError('forbidden', { cause: error });
+    if (error.code === 'PT403') throw new AppError('forbidden', { cause: error });
+    if (error.code === 'PT429') throw new AppError('rateLimited', { cause: error });
+    fail(error);
+  }
+}
