@@ -213,7 +213,7 @@ BEGIN
   WHERE s.nspname = 'public' AND has_function_privilege('anon', p.oid, 'EXECUTE')
     AND p.proname NOT IN ('book_appointment', 'create_project_handoff', 'get_organization_invitation',
       'get_public_waitlist', 'get_public_website', 'get_site_bundle', 'get_ticket_status', 'hq_sign_in_attempt',
-      'join_waitlist', 'record_project_qualification', 'send_site_message', 'site_ingest_payment', 'submit_form',
+      'join_waitlist', 'levelup_dona_brain', 'record_project_qualification', 'send_site_message', 'site_ingest_payment', 'submit_form',
       'submit_project_request', 'tag_ping', 'track_pageview',
       -- e-mail campaigns: unsubscribe links (token) and the worker / webhook (worker key)
       'email_unsubscribe', 'email_unsubscribe_info', 'email_worker_due', 'email_worker_claim',
