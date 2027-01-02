@@ -8,6 +8,7 @@ import { useTranslations } from 'next-intl';
 import { useMemo, useState } from 'react';
 import { toast } from 'sonner';
 import * as z from 'zod';
+import { goTo as navigateTo } from '@/lib/auth/hosts';
 
 export default function ResetPasswordForm() {
   const router = useRouter();
@@ -53,7 +54,7 @@ export default function ResetPasswordForm() {
         return;
       }
       toast.success(t('updated'));
-      router.replace('/dashboard/site');
+      navigateTo(router, '/dashboard/site');
       router.refresh();
     }
   });

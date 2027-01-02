@@ -29,6 +29,7 @@ import { GoogleSignInButton } from './google-sign-in-button';
 import { LegalConsentLabel } from './legal-consent-label';
 import { SignupEmailSent } from './signup-email-sent';
 import { TurnstileWidget, useCaptcha } from './turnstile';
+import { goTo as navigateTo } from '@/lib/auth/hosts';
 
 function LastUsedBadge() {
   const t = useTranslations('auth.form');
@@ -95,7 +96,7 @@ export default function UserAuthForm({
       window.location.assign(target);
       return;
     }
-    router.replace(target);
+    navigateTo(router, target);
     router.refresh();
   }
   const captcha = useCaptcha();
@@ -339,7 +340,7 @@ export default function UserAuthForm({
         password={sent.password}
         onResend={resend}
         onChangeEmail={() => setSent(null)}
-        onVerified={() => router.replace(onboardingUrl)}
+        onVerified={() => navigateTo(router, onboardingUrl)}
       />
     );
   }

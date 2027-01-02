@@ -9,6 +9,7 @@ import { useRouter } from 'next/navigation';
 import { useTranslations } from 'next-intl';
 import { useMemo, useState } from 'react';
 import * as z from 'zod';
+import { goTo as navigateTo } from '@/lib/auth/hosts';
 
 export default function MfaChallengeForm({ next }: { next?: string }) {
   const router = useRouter();
@@ -28,7 +29,7 @@ export default function MfaChallengeForm({ next }: { next?: string }) {
       window.location.assign(target);
       return;
     }
-    router.replace(target);
+    navigateTo(router, target);
     router.refresh();
   }
 

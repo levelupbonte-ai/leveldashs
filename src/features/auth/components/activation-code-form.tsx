@@ -13,6 +13,7 @@ import { FieldGroup } from '@/components/ui/field';
 import { formatActivationCode, normalizeActivationCode } from '@/lib/access/codes';
 import { setActiveWebsite } from '@/lib/auth/actions';
 import { useAppForm } from '@/lib/form';
+import { goTo as navigateTo } from '@/lib/auth/hosts';
 
 type Outcome =
   | 'invalid'
@@ -80,7 +81,7 @@ export function ActivationCodeForm({
         setOutcome('activated');
         if (json.websiteId) await setActiveWebsite(json.websiteId).catch(() => undefined);
         toast.success(t('success', { site: json.websiteName ?? '' }));
-        router.replace('/dashboard/site');
+        navigateTo(router, '/dashboard/site');
         router.refresh();
         return;
       }

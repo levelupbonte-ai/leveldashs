@@ -602,3 +602,19 @@ The left panel of `AuthShell` (`src/features/auth/components/auth-shell.tsx`) is
 - **Motion**: one `SceneClock` drives the deck; transforms/opacity only; paused off screen and in hidden tabs; `prefers-reduced-motion` shows the static star, the first template and the finished demo.
 - **Template screenshots**: `public/billboard/*.webp` (about 880 px wide, quality ~64, under 200 KB in total). To refresh one, re-capture the template's desktop home page, crop the top 1440x1800 and convert to webp at the same width, then keep the file name.
 - **Adding a template**: add an entry to `TEMPLATES` in `template-carousel.tsx` and its name/label in `messages/*.json` (`tpl*` keys); the carousel timing adapts to the count.
+
+## auth.levelup-ecosystem.com (single sign-in address)
+
+The same sign-in pages are also served at `https://auth.levelup-ecosystem.com`
+(`src/lib/auth/hosts.ts`, `src/proxy.ts`): `/` and `/sign-in` show `/auth/sign-in`,
+`/sign-up`, `/forgot-password`, `/mfa`… show the matching `/auth/*` page, `/auth/*`
+and `/api/*` are served as they are, and any other path is sent to
+`dashboard.levelup-ecosystem.com`. After a sign-in step, a destination outside the
+sign-in pages (e.g. `/dashboard/site`) is opened on the dashboard host with a full
+page load (`goTo` in `hosts.ts`). The session cookie is on `.levelup-ecosystem.com`,
+so one sign-in works for every app.
+
+Before the apps link here (owner, once): add `https://auth.levelup-ecosystem.com/**`
+to Supabase **Authentication → URL Configuration → Redirect URLs**, and
+`https://auth.levelup-ecosystem.com` to the Google OAuth client's **Authorized
+JavaScript origins** (Google sign-in button).
