@@ -19,8 +19,8 @@ const TEMPLATES = [
   },
   {
     id: 'resto',
-    name: 'Taste of Egypt Cafe',
-    host: 'resto.levelup-ecosystem.com',
+    name: 'Slice & Stack',
+    host: 'slicestack.levelstudio.page',
     src: '/billboard/resto.webp',
     label: 'tplResto'
   },
