@@ -22,6 +22,8 @@ import { NavGroup } from '@/types';
  */
 export const navGroups: NavGroup[] = [
   {
+    // Grouped like Cloudflare / Stripe: a few top entries, each section folds open.
+    // Every page keeps its own access rules; an empty section is hidden.
     label: 'mySite',
     items: [
       {
@@ -30,14 +32,6 @@ export const navGroups: NavGroup[] = [
         icon: 'dashboard',
         isActive: false,
         shortcut: ['s', 's'],
-        items: [],
-        access: { requireWebsite: true }
-      },
-      {
-        title: 'capabilities',
-        url: '/dashboard/site/capabilities',
-        icon: 'apps',
-        isActive: false,
         items: [],
         access: { requireWebsite: true }
       },
@@ -51,60 +45,57 @@ export const navGroups: NavGroup[] = [
         access: { requireWebsite: true }
       },
       {
-        title: 'payments',
-        url: '/dashboard/site/payments',
-        icon: 'creditCard',
+        // Everything that comes from the site's customers.
+        title: 'customers',
+        url: '#',
+        icon: 'teams',
         isActive: false,
-        shortcut: ['p', 'p'],
-        items: [],
-        access: { requireWebsite: true, feature: 'payments', data: 'payments' }
-      },
-      {
-        title: 'clientPortal',
-        url: '/dashboard/site/client-portal',
-        icon: 'lock',
-        isActive: false,
-        items: [],
-        access: { requireWebsite: true, role: 'editor', feature: 'client_portal' }
-      },
-      {
-        title: 'appointments',
-        url: '/dashboard/site/appointments',
-        icon: 'calendar',
-        isActive: false,
-        items: [],
-        access: { requireWebsite: true, feature: 'bookings', data: 'appointments' }
-      },
-      {
-        title: 'waitlist',
-        url: '/dashboard/site/waitlist',
-        icon: 'hourglass',
-        isActive: false,
-        items: [],
-        access: { requireWebsite: true, feature: 'waitlist', data: 'waitlist' }
-      },
-      {
-        title: 'projectRequests',
-        url: '/dashboard/site/project-requests',
-        icon: 'briefcase',
-        isActive: false,
-        items: [],
-        access: { requireWebsite: true, feature: 'project_requests' }
-      },
-      {
-        title: 'requests',
-        url: '/dashboard/site/requests',
-        icon: 'inbox',
-        isActive: false,
-        shortcut: ['f', 'f'],
-        items: [],
-        access: { requireWebsite: true }
+        access: { requireWebsite: true },
+        items: [
+          {
+            title: 'appointments',
+            url: '/dashboard/site/appointments',
+            icon: 'calendar',
+            access: { feature: 'bookings', data: 'appointments' }
+          },
+          {
+            title: 'requests',
+            url: '/dashboard/site/requests',
+            icon: 'inbox',
+            shortcut: ['f', 'f']
+          },
+          {
+            title: 'waitlist',
+            url: '/dashboard/site/waitlist',
+            icon: 'hourglass',
+            access: { feature: 'waitlist', data: 'waitlist' }
+          },
+          {
+            title: 'payments',
+            url: '/dashboard/site/payments',
+            icon: 'creditCard',
+            shortcut: ['p', 'p'],
+            access: { feature: 'payments', data: 'payments' }
+          },
+          {
+            title: 'clientPortal',
+            url: '/dashboard/site/client-portal',
+            icon: 'lock',
+            access: { role: 'editor', feature: 'client_portal' }
+          },
+          {
+            title: 'projectRequests',
+            url: '/dashboard/site/project-requests',
+            icon: 'briefcase',
+            access: { feature: 'project_requests' }
+          }
+        ]
       },
       {
         title: 'content',
         url: '#',
         icon: 'listDetails',
-        isActive: true,
+        isActive: false,
         access: { requireWebsite: true },
         items: [
           {
@@ -138,6 +129,9 @@ export const navGroups: NavGroup[] = [
             access: { feature: ['announcements', 'promotions', 'blog'], data: 'announcements' }
           },
           { title: 'faq', url: '/dashboard/site/faq', icon: 'help' },
+          // Forms LevelUp hosts for the site (built here, answers in Requests).
+          { title: 'forms', url: '/dashboard/site/forms', icon: 'forms' },
+          { title: 'media', url: '/dashboard/site/media', icon: 'media' },
           {
             title: 'showcaseTemplates',
             url: '/dashboard/site/templates',
@@ -159,119 +153,56 @@ export const navGroups: NavGroup[] = [
         ]
       },
       {
-        title: 'forms',
-        url: '/dashboard/site/forms',
-        icon: 'forms',
+        // Visitor Dona only (she talks to the site's visitors). The owner's own
+        // assistant is a header button, so the two are never confused.
+        title: 'donaHub',
+        url: '#',
+        icon: 'chat',
         isActive: false,
-        items: [],
-        // Forms LevelUp hosts for the site (built here, answers in Requests).
-        access: { requireWebsite: true }
+        access: { requireWebsite: true },
+        items: [
+          { title: 'dona', url: '/dashboard/site/dona', icon: 'chat' },
+          // Dona's brain level (Rapide / Équilibré / Expert), capped by the plan.
+          { title: 'ai', url: '/dashboard/site/ai', icon: 'brain' }
+        ]
       },
       {
-        title: 'emailCampaigns',
-        url: '/dashboard/site/email-campaigns',
-        icon: 'mail',
-        isActive: false,
-        items: [],
-        // Contacts are visible to every member (masked for viewers); editors draft,
-        // owners and admins send. The database enforces each role.
-        access: { requireWebsite: true }
-      },
-      {
-        // Shown on the website by the LevelUp tag; no code change on the site.
         title: 'marketing',
         url: '#',
         icon: 'speakerphone',
         isActive: false,
         access: { requireWebsite: true },
         items: [
+          // Contacts are visible to every member (masked for viewers); editors draft,
+          // owners and admins send. The database enforces each role.
+          { title: 'emailCampaigns', url: '/dashboard/site/email-campaigns', icon: 'mail' },
+          // Shown on the website by the LevelUp tag; no code change on the site.
           { title: 'campaigns', url: '/dashboard/site/campaigns', icon: 'speakerphone' },
           { title: 'promoCodes', url: '/dashboard/site/promo-codes', icon: 'discount' },
-          { title: 'siteConfig', url: '/dashboard/site/site-config', icon: 'adjustments' }
+          { title: 'seo', url: '/dashboard/site/seo', icon: 'trendingUp' }
         ]
       },
       {
-        // The visitor Dona on the client's own website (shown by the tag).
-        title: 'dona',
-        url: '/dashboard/site/dona',
-        icon: 'chat',
-        isActive: false,
-        items: [],
-        access: { requireWebsite: true }
-      },
-      {
-        // Dona's brain level (Rapide / Équilibré / Expert), capped by the plan.
-        title: 'ai',
-        url: '/dashboard/site/ai',
-        icon: 'brain',
-        isActive: false,
-        items: [],
-        access: { requireWebsite: true }
-      },
-      {
-        title: 'assistant',
-        url: '/dashboard/site/assistant',
-        icon: 'starMark',
-        isActive: false,
-        items: [],
-        access: { requireWebsite: true }
-      },
-      {
-        title: 'media',
-        url: '/dashboard/site/media',
-        icon: 'photo',
-        isActive: false,
-        items: [],
-        access: { requireWebsite: true }
-      },
-      {
-        title: 'seo',
-        url: '/dashboard/site/seo',
-        icon: 'trendingUp',
-        isActive: false,
-        items: [],
-        access: { requireWebsite: true }
-      },
-      {
-        title: 'health',
-        url: '/dashboard/site/health',
-        icon: 'activity',
-        isActive: false,
-        items: [],
-        access: { requireWebsite: true }
-      },
-      {
-        title: 'connect',
-        url: '/dashboard/site/connect',
-        icon: 'plug',
-        isActive: false,
-        items: [],
-        access: { requireWebsite: true }
-      },
-      {
-        title: 'developers',
-        url: '/dashboard/site/developers',
-        icon: 'code',
-        isActive: false,
-        items: [],
-        access: { requireWebsite: true }
-      },
-      {
-        title: 'activity',
-        url: '/dashboard/site/activity',
-        icon: 'activity',
-        isActive: false,
-        items: [],
-        // Who in the team changed what (owners and admins; the database checks).
-        access: { requireWebsite: true, role: 'admin' }
-      },
-      {
-        title: 'siteSettings',
-        url: '/dashboard/site/settings',
+        title: 'siteSettingsHub',
+        url: '#',
         icon: 'settings',
         isActive: false,
-        items: [],
-        access: { requireWebsite: true }
+        access: { requireWebsite: true },
+        items: [
+          { title: 'siteSettings', url: '/dashboard/site/settings', icon: 'settings' },
+          { title: 'capabilities', url: '/dashboard/site/capabilities', icon: 'apps' },
+          { title: 'connect', url: '/dashboard/site/connect', icon: 'plug' },
+          { title: 'health', url: '/dashboard/site/health', icon: 'activity' },
+          { title: 'siteConfig', url: '/dashboard/site/site-config', icon: 'adjustments' },
+          { title: 'developers', url: '/dashboard/site/developers', icon: 'code' },
+          // Who in the team changed what (owners and admins; the database checks).
+          {
+            title: 'activity',
+            url: '/dashboard/site/activity',
+            icon: 'notes',
+            access: { role: 'admin' }
+          }
+        ]
       }
     ]
   },

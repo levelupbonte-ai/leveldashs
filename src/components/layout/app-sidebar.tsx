@@ -73,10 +73,14 @@ export default function AppSidebar({ adminNav }: { adminNav?: NavGroup | null })
             <SidebarMenu>
               {group.items.map((item) => {
                 const Icon = item.icon ? Icons[item.icon] : Icons.logo;
+                // The section holding the current page starts open.
+                const holdsPage = !!item.items?.some(
+                  (sub) => pathname === sub.url || pathname.startsWith(`${sub.url}/`)
+                );
                 return item?.items && item?.items?.length > 0 ? (
                   <Collapsible
                     key={item.title}
-                    defaultOpen={item.isActive}
+                    defaultOpen={item.isActive || holdsPage}
                     render={<SidebarMenuItem />}
                   >
                     <CollapsibleTrigger
