@@ -17,6 +17,7 @@ import { createClient } from '@/lib/supabase/client';
 import { useFields } from '@/lib/validation/use-fields';
 import { AuthSteps } from './auth-steps';
 import { LegalConsentLabel } from './legal-consent-label';
+import { goTo as navigateTo } from '@/lib/auth/hosts';
 
 // No site connected yet: a free one in LevelStudio, or one built by the team.
 const STUDIO_URL = 'https://studio.levelup-ecosystem.com';
@@ -58,7 +59,7 @@ export default function OnboardingFlow({
   function goTo(target: string) {
     if (isExternalNext(target)) window.location.assign(target);
     else {
-      router.replace(target);
+      navigateTo(router, target);
       router.refresh();
     }
   }

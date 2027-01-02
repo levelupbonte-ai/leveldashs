@@ -11,6 +11,7 @@ import { Spinner } from '@/components/ui/spinner';
 import { emailsMatch, type InvitationPreview } from '@/lib/access/codes';
 import { setActiveOrganization } from '@/lib/auth/actions';
 import { SignOutButton } from './sign-out-button';
+import { goTo as navigateTo } from '@/lib/auth/hosts';
 
 type AcceptStatus =
   | 'accepted'
@@ -97,7 +98,7 @@ export function AcceptInviteView({
       toast.success(
         t('welcome', { organization: out.organizationName ?? details?.organization_name ?? '' })
       );
-      router.replace('/dashboard/site');
+      navigateTo(router, '/dashboard/site');
       router.refresh();
       return;
     }

@@ -381,3 +381,25 @@ describe('e-mail and file names', () => {
     assert.ok(safeFileName(`${'a'.repeat(300)}.jpeg`).length <= 120);
   });
 });
+
+describe('auth host destinations', () => {
+  it('keeps sign-in pages on auth.levelup-ecosystem.com and sends the rest to the dashboard', async () => {
+    const { appDestination } = await import('@/lib/auth/hosts');
+    const h = 'auth.levelup-ecosystem.com';
+    assert.equal(appDestination('/auth/onboarding', h), '/auth/onboarding');
+    assert.equal(appDestination('/sign-up?next=x', h), '/sign-up?next=x');
+    assert.equal(
+      appDestination('/dashboard/site', h),
+      'https://dashboard.levelup-ecosystem.com/dashboard/site'
+    );
+    assert.equal(appDestination('//evil.com', h), '//evil.com');
+    assert.equal(
+      appDestination('/dashboard/site', 'dashboard.levelup-ecosystem.com'),
+      '/dashboard/site'
+    );
+    assert.equal(
+      appDestination('https://studio.levelup-ecosystem.com/studio', h),
+      'https://studio.levelup-ecosystem.com/studio'
+    );
+  });
+});

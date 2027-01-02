@@ -1,4 +1,5 @@
 import { NextResponse, type NextRequest } from 'next/server';
+import { AUTH_ROOT_PAGES, DASHBOARD_ORIGIN, isAuthHost } from '@/lib/auth/hosts';
 import { updateSession } from '@/lib/supabase/proxy';
 
 const CODE = /^[A-Za-z0-9_-]{8,512}$/;
@@ -86,6 +87,32 @@ export async function proxy(request: NextRequest) {
       ].join('; ')
     );
     return response;
+  }
+  // auth.levelup-ecosystem.com: the sign-in pages only. "/" and "/sign-in" show
+  // /auth/sign-in (and so on for every sign-in page); /auth/* and /api/* are
+  // served as they are; any other path belongs to the dashboard host.
+  if (isAuthHost(host)) {
+    const page =
+      pathname === '/'
+        ? '/auth/sign-in'
+        : AUTH_ROOT_PAGES.test(pathname)
+          ? `/auth${pathname}`
+          : null;
+    if (page) {
+      const session = await updateSession(request);
+      if (session.headers.get('location')) return session;
+      const url = request.nextUrl.clone();
+      url.pathname = page;
+      const rewrite = NextResponse.rewrite(url, { request });
+      session.cookies.getAll().forEach((cookie) => rewrite.cookies.set(cookie));
+      return rewrite;
+    }
+    if (!pathname.startsWith('/auth') && !pathname.startsWith('/api/')) {
+      return NextResponse.redirect(
+        new URL(pathname + request.nextUrl.search, DASHBOARD_ORIGIN),
+        307
+      );
+    }
   }
   return updateSession(request);
 }
