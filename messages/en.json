@@ -102,7 +102,7 @@
       "seo": "SEO",
       "connect": "Connect your site",
       "developers": "Developers",
-      "siteSettings": "General",
+      "siteSettings": "Website settings",
       "organizations": "Organizations",
       "teamAccess": "Team & access",
       "chat": "Chat",
@@ -131,7 +131,9 @@
       "ai": "Intelligence",
       "customers": "Customers",
       "donaHub": "Dona",
-      "siteSettingsHub": "Settings"
+      "siteSettingsHub": "Settings",
+      "aiUsage": "Usage",
+      "general": "General"
     }
   },
   "admin": {
@@ -1979,6 +1981,14 @@
       "delete": "Delete",
       "deleteTitle": "Delete this passkey?",
       "deleteDescription": "It can no longer be used to sign in. Also remove it from the device’s password manager."
+    },
+    "menuLayout": {
+      "title": "Menu layout",
+      "description": "How the sidebar is organised. Saved on this browser.",
+      "grouped": "Grouped",
+      "groupedHint": "A few sections that fold open: Customers, Content, Dona, Marketing, Settings.",
+      "classic": "Classic",
+      "classicHint": "The previous menu, one line per page."
     }
   },
   "setup": {

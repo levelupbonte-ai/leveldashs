@@ -102,7 +102,7 @@
       "seo": "SEO",
       "connect": "Connecter le site",
       "developers": "Développeurs",
-      "siteSettings": "Général",
+      "siteSettings": "Paramètres du site",
       "organizations": "Organisations",
       "teamAccess": "Équipe & accès",
       "chat": "Messagerie",
@@ -131,7 +131,9 @@
       "ai": "Intelligence",
       "customers": "Clients",
       "donaHub": "Dona",
-      "siteSettingsHub": "Paramètres"
+      "siteSettingsHub": "Paramètres",
+      "aiUsage": "Consommation",
+      "general": "Général"
     }
   },
   "admin": {
@@ -1979,6 +1981,14 @@
       "delete": "Supprimer",
       "deleteTitle": "Supprimer cette passkey ?",
       "deleteDescription": "Elle ne pourra plus servir à vous connecter. Pensez aussi à la retirer du gestionnaire de mots de passe de l’appareil."
+    },
+    "menuLayout": {
+      "title": "Disposition du menu",
+      "description": "Comment le menu de gauche est organisé. Enregistré sur ce navigateur.",
+      "grouped": "Regroupé",
+      "groupedHint": "Quelques sections qui se déplient : Clients, Contenu, Dona, Marketing, Paramètres.",
+      "classic": "Classique",
+      "classicHint": "L’ancien menu, une ligne par page."
     }
   },
   "setup": {

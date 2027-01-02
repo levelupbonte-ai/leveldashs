@@ -1,5 +1,5 @@
 'use client';
-import { navGroups } from '@/config/nav-config';
+import { useLayoutNavGroups } from '@/hooks/use-nav-layout';
 import { KBarAnimator, KBarPortal, KBarPositioner, KBarProvider, KBarSearch } from 'kbar';
 import { Kbd } from '@/components/ui/kbd';
 import { useRouter } from 'next/navigation';
@@ -18,7 +18,8 @@ export default function KBar({
   adminNav?: NavGroup | null;
 }) {
   const router = useRouter();
-  const groups = useNavGroups(navGroups, adminNav);
+  const layoutGroups = useLayoutNavGroups();
+  const groups = useNavGroups(layoutGroups, adminNav);
   const filteredGroups = useFilteredNavGroups(groups);
   const navTitle = useNavTitle();
   const t = useTranslations('common.kbar');

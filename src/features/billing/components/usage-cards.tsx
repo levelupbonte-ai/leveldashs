@@ -166,7 +166,7 @@ export function UsagePanel({ usage }: { usage: BillingUsage }) {
   ];
 
   return (
-    <Card>
+    <Card id='usage' className='scroll-mt-20'>
       <CardHeader>
         <CardTitle>{t('title')}</CardTitle>
         <CardDescription>

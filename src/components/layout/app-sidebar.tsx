@@ -25,7 +25,7 @@ import {
   SidebarRail
 } from '@/components/ui/sidebar';
 import { UserAvatarProfile } from '@/components/user-avatar-profile';
-import { navGroups } from '@/config/nav-config';
+import { useLayoutNavGroups } from '@/hooks/use-nav-layout';
 import { ChatUnreadBadge } from '@/features/chat/components/chat-unread-badge';
 import { useMediaQuery } from '@/hooks/use-media-query';
 import { SignOutDialog } from '@/features/auth/components/sign-out-dialog';
@@ -49,7 +49,8 @@ export default function AppSidebar({ adminNav }: { adminNav?: NavGroup | null })
   // Billing: owners and admins (members see their plan from the page, not the menu).
   const showBilling = !!organization && (isPlatformAdmin || hasRole(organization.role, 'admin'));
   const router = useRouter();
-  const groups = useNavGroups(navGroups, adminNav);
+  const layoutGroups = useLayoutNavGroups();
+  const groups = useNavGroups(layoutGroups, adminNav);
   const filteredGroups = useFilteredNavGroups(groups);
   const navTitle = useNavTitle();
   const groupLabel = useNavGroupLabel();
