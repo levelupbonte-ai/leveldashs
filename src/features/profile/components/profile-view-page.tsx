@@ -19,6 +19,7 @@ import { BrandImageInput } from '@/components/brand-image-input';
 import { hasRole } from '@/lib/auth/types';
 import { PasskeysCard } from './passkeys-card';
 import { SecuritySection } from './security-section';
+import { MenuLayoutCard } from './menu-layout-card';
 
 export default function ProfileViewPage({
   passwordReset,
@@ -234,6 +235,7 @@ export default function ProfileViewPage({
         </CardContent>
       </Card>
       <div id='security' className='grid scroll-mt-20 gap-6 lg:col-span-2'>
+        <MenuLayoutCard />
         <SecuritySection />
         {passkeyEnabled && <PasskeysCard />}
       </div>

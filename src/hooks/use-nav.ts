@@ -62,11 +62,17 @@ export function useFilteredNavItems(items: NavItem[]) {
       return true;
     };
 
-    return items
-      .filter(allowed)
-      .map((item) =>
-        item.items && item.items.length > 0 ? { ...item, items: item.items.filter(allowed) } : item
-      );
+    return (
+      items
+        .filter(allowed)
+        .map((item) =>
+          item.items && item.items.length > 0
+            ? { ...item, items: item.items.filter(allowed) }
+            : item
+        )
+        // A folding section ('#') with no page left for this site is hidden.
+        .filter((item) => item.url !== '#' || (item.items?.length ?? 0) > 0)
+    );
   }, [items, activeOrg, activeWebsite, isPlatformAdmin, orgAccess, counts]);
 }
 

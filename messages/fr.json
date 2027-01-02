@@ -82,15 +82,15 @@
   "nav": {
     "groups": {
       "mySite": "Mon site",
-      "overview": "Aperçu",
+      "overview": "Espace de travail",
       "levelup": "LevelUp"
     },
     "items": {
       "siteOverview": "Vue d’ensemble",
-      "assistant": "Assistant IA",
+      "assistant": "Assistant",
       "appointments": "Rendez-vous",
       "waitlist": "File d’attente",
-      "requests": "Formulaires et demandes",
+      "requests": "Demandes",
       "content": "Contenu",
       "services": "Services",
       "team": "Équipe",
@@ -98,7 +98,7 @@
       "reviews": "Avis clients",
       "announcements": "Annonces",
       "faq": "FAQ",
-      "media": "Médiathèque",
+      "media": "Médias",
       "seo": "SEO",
       "connect": "Connecter le site",
       "developers": "Développeurs",
@@ -114,7 +114,7 @@
       "showcaseTemplates": "Modèles",
       "showcaseCaseStudies": "Études de cas",
       "showcaseSections": "Sections des pages",
-      "capabilities": "Tout sur mon site",
+      "capabilities": "Fonctionnalités",
       "analytics": "Statistiques",
       "payments": "Paiements",
       "projectRequests": "Demandes de projet",
@@ -125,10 +125,15 @@
       "marketing": "Marketing",
       "campaigns": "Campagnes",
       "promoCodes": "Codes promo",
-      "siteConfig": "Réglages à distance",
+      "siteConfig": "Configuration à distance",
       "health": "Santé du site",
-      "dona": "Dona sur votre site",
-      "ai": "IA"
+      "dona": "Sur votre site",
+      "ai": "Intelligence",
+      "customers": "Clients",
+      "donaHub": "Dona",
+      "siteSettingsHub": "Paramètres",
+      "aiUsage": "Consommation",
+      "general": "Général"
     }
   },
   "admin": {
@@ -1976,6 +1981,14 @@
       "delete": "Supprimer",
       "deleteTitle": "Supprimer cette passkey ?",
       "deleteDescription": "Elle ne pourra plus servir à vous connecter. Pensez aussi à la retirer du gestionnaire de mots de passe de l’appareil."
+    },
+    "menuLayout": {
+      "title": "Disposition du menu",
+      "description": "Comment le menu de gauche est organisé. Enregistré sur ce navigateur.",
+      "grouped": "Regroupé",
+      "groupedHint": "Quelques sections qui se déplient : Clients, Contenu, Dona, Marketing, Paramètres.",
+      "classic": "Classique",
+      "classicHint": "L’ancien menu, une ligne par page."
     }
   },
   "setup": {

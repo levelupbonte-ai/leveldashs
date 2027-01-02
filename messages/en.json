@@ -82,15 +82,15 @@
   "nav": {
     "groups": {
       "mySite": "My website",
-      "overview": "Overview",
+      "overview": "Workspace",
       "levelup": "LevelUp"
     },
     "items": {
       "siteOverview": "Overview",
-      "assistant": "AI assistant",
+      "assistant": "Assistant",
       "appointments": "Appointments",
       "waitlist": "Waitlist",
-      "requests": "Forms & requests",
+      "requests": "Requests",
       "content": "Content",
       "services": "Services",
       "team": "Team",
@@ -98,7 +98,7 @@
       "reviews": "Reviews",
       "announcements": "Announcements",
       "faq": "FAQ",
-      "media": "Media library",
+      "media": "Media",
       "seo": "SEO",
       "connect": "Connect your site",
       "developers": "Developers",
@@ -114,21 +114,26 @@
       "showcaseTemplates": "Templates",
       "showcaseCaseStudies": "Case studies",
       "showcaseSections": "Page sections",
-      "capabilities": "Everything on my site",
+      "capabilities": "Features",
       "analytics": "Analytics",
       "payments": "Payments",
       "projectRequests": "Project requests",
       "emailCampaigns": "Email campaigns",
       "clientPortal": "Client portal",
-      "activity": "Activity log",
+      "activity": "Audit log",
       "forms": "Forms",
       "marketing": "Marketing",
       "campaigns": "Campaigns",
       "promoCodes": "Promo codes",
-      "siteConfig": "Remote settings",
+      "siteConfig": "Remote config",
       "health": "Site health",
-      "dona": "Dona on your site",
-      "ai": "AI"
+      "dona": "On your website",
+      "ai": "Intelligence",
+      "customers": "Customers",
+      "donaHub": "Dona",
+      "siteSettingsHub": "Settings",
+      "aiUsage": "Usage",
+      "general": "General"
     }
   },
   "admin": {
@@ -1976,6 +1981,14 @@
       "delete": "Delete",
       "deleteTitle": "Delete this passkey?",
       "deleteDescription": "It can no longer be used to sign in. Also remove it from the device’s password manager."
+    },
+    "menuLayout": {
+      "title": "Menu layout",
+      "description": "How the sidebar is organised. Saved on this browser.",
+      "grouped": "Grouped",
+      "groupedHint": "A few sections that fold open: Customers, Content, Dona, Marketing, Settings.",
+      "classic": "Classic",
+      "classicHint": "The previous menu, one line per page."
     }
   },
   "setup": {
